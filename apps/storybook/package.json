@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@mirumo/arcade-ui": "workspace:*",
+    "@mirumo/catppuccin-ui": "workspace:*",
+    "@mirumo/feat-ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

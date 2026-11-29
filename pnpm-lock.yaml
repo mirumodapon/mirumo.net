@@ -352,6 +352,12 @@ importers:
       '@mirumo/arcade-ui':
         specifier: workspace:*
         version: link:../../packages/arcade-ui
+      '@mirumo/catppuccin-ui':
+        specifier: workspace:*
+        version: link:../../packages/catppuccin-ui
+      '@mirumo/feat-ui':
+        specifier: workspace:*
+        version: link:../../packages/feat-ui
       react:
         specifier: 'catalog:'
         version: 19.3.1
