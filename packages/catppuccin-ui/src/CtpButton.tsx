@@ -35,7 +35,7 @@ export function CtpButton({
       )}
       {...props}
     >
-      {prefix && <CtpIcon name={prefix} className="ctp:text-base" />}
+      {prefix && <CtpIcon name={prefix} className="ctp:text-[1rem]" />}
       {children}
     </button>
   )
