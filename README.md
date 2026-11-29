@@ -9,11 +9,12 @@
 
 這是一個 pnpm workspace：
 
-| 路徑                 | 套件                | 內容                        |
-| -------------------- | ------------------- | --------------------------- |
-| `apps/home`          | `@mirumo/home`      | 首頁（Vite + React）        |
-| `apps/storybook`     | `@mirumo/storybook` | 元件展示與文件              |
-| `packages/arcade-ui` | `@mirumo/arcade-ui` | 街機風格的 React 元件與樣式 |
+| 路徑                 | 套件                | 內容                           |
+| -------------------- | ------------------- | ------------------------------ |
+| `apps/home`          | `@mirumo/home`      | 首頁（Vite + React）           |
+| `apps/sm`            | `@mirumo/sm`        | 全螢幕大字訊息（Vite + React） |
+| `apps/storybook`     | `@mirumo/storybook` | 元件展示與文件                 |
+| `packages/arcade-ui` | `@mirumo/arcade-ui` | 街機風格的 React 元件與樣式    |
 
 ## 開始
 
@@ -24,6 +25,9 @@ pnpm install
 
 # 首頁，打開 http://localhost:5173
 pnpm --filter @mirumo/home dev
+
+# 大字訊息，打開 http://localhost:5174
+pnpm --filter @mirumo/sm dev
 
 # Storybook，打開 http://localhost:6006
 pnpm --filter @mirumo/storybook dev
@@ -39,6 +43,7 @@ pnpm typecheck       # 所有套件的 TypeScript 檢查
 pnpm test            # 所有套件的測試（Vitest）
 
 pnpm --filter @mirumo/home build        # 輸出到 apps/home/dist/
+pnpm --filter @mirumo/sm build          # 輸出到 apps/sm/dist/
 pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-static/
 ```
 
@@ -117,6 +122,26 @@ export default {
 | 重新抓取天氣           | 雙擊 `UPDATED` 後面的時間 | 雙點同一處        |
 | 顯示隱藏的標題列       | 游標停在畫面上方 2 秒     | 按住畫面上方 2 秒 |
 | 打開設定               | 移到右下角後點齒輪        | 點右下角的齒輪    |
+
+## 大字訊息 `apps/sm`
+
+輸入的文字會自動縮放到填滿整個畫面，適合拿來舉牌或投影。內容存在網址裡，複製網址就能分享。
+
+| 參數 | 內容                                   | 範例                    |
+| ---- | -------------------------------------- | ----------------------- |
+| `t`  | 文字，輸入時自動更新                   | `?t=HELLO`              |
+| `c`  | 文字顏色（任何 CSS 顏色）              | `&c=%23ffd23f`          |
+| `b`  | 背景顏色                               | `&b=black`              |
+| `s`  | 自訂 CSS，套用在訊息文字上             | `&s=font-weight%3Abold` |
+| `d`  | 設為 `1` 時，`%D`、`%T` 換成日期與時間 | `&d=1`                  |
+
+右下角滑鼠移過去會出現齒輪（觸控裝置上一直顯示），點開設定對話框可以調整上面所有的選項，改動會同步寫回網址。
+
+- **日期與時間**：`%D` 顯示為 `2026/11/30`，`%T` 顯示為 `14:05:09`，每秒更新。編輯文字時會顯示原本的 `%D`、`%T`。
+- **自訂 CSS**：寫成宣告即可，例如 `font-weight: 900; font-style: italic;`。文字縮放會把這些樣式算進去。
+- **介面語言**：繁體中文或英文，存在瀏覽器（localStorage）而不是網址裡；沒設定過時跟隨瀏覽器語言。
+
+樣式直接使用 Tailwind，不依賴 arcade-ui 的主題；icon 一樣使用 Tabler webfont。
 
 ## 元件庫 `@mirumo/arcade-ui`
 
