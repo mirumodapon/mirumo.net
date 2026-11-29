@@ -144,7 +144,7 @@ export function ExplorePage({
                         </span>
                       </h2>
                     )}
-                    <ul className="ctp:grid ctp:gap-4 ctp:sm:grid-cols-2 ctp:lg:grid-cols-3">
+                    <ul className="ctp:grid ctp:grid-cols-1 ctp:gap-4 ctp:sm:grid-cols-2 ctp:lg:grid-cols-3">
                       {section.items.map((app) => (
                         <AppCard
                           key={app.slug ?? `${app.name}-${app.url}`}
