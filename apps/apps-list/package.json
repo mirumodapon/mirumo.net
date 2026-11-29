@@ -6,22 +6,12 @@
   "scripts": {
     "dev": "vite --port 5174",
     "build": "vite build",
-    "typecheck": "tsc",
-    "test": "vitest run"
+    "typecheck": "tsc"
   },
   "dependencies": {
-    "@mirumo/catppuccin-ui": "workspace:*",
-    "@mirumo/feat-ui": "workspace:*",
-    "react": "catalog:",
-    "react-dom": "catalog:"
+    "@mirumo/explore": "workspace:*"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "catalog:",
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "catalog:",
-    "tailwindcss": "catalog:",
-    "vite": "catalog:",
-    "vitest": "catalog:"
+    "vite": "catalog:"
   }
 }

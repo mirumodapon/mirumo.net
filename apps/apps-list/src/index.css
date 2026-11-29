@@ -1,9 +1,0 @@
-@import '@mirumo/catppuccin-ui/index.css';
-
-body {
-  @apply ctp:min-h-dvh ctp:bg-base ctp:font-sans ctp:text-text ctp:antialiased;
-}
-
-::selection {
-  background: color-mix(in srgb, var(--ctp-color-mauve) 30%, transparent);
-}

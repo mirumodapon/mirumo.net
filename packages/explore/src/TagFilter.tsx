@@ -6,15 +6,24 @@ export type TagFilterProps = {
   selected: readonly string[]
   onToggle: (tag: string) => void
   onClear: () => void
+  label: string
+  clearLabel: string
 }
 
-export function TagFilter({ tags, selected, onToggle, onClear }: TagFilterProps) {
+export function TagFilter({
+  tags,
+  selected,
+  onToggle,
+  onClear,
+  label,
+  clearLabel,
+}: TagFilterProps) {
   if (tags.length === 0) return null
   return (
     <div
       className="ctp:flex ctp:flex-wrap ctp:items-center ctp:gap-2"
       role="group"
-      aria-label="標籤"
+      aria-label={label}
     >
       {tags.map(({ tag, count }) => {
         const active = selected.includes(tag)
@@ -31,7 +40,7 @@ export function TagFilter({ tags, selected, onToggle, onClear }: TagFilterProps)
       })}
       {selected.length > 0 && (
         <CtpButton variant="danger" prefix="x" onClick={onClear}>
-          清除標籤
+          {clearLabel}
         </CtpButton>
       )}
     </div>

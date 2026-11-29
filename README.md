@@ -18,6 +18,7 @@
 | `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                     |
 | `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式        |
 | `packages/catppuccin-ui` | `@mirumo/catppuccin-ui` | Catppuccin 主題的 React 元件與樣式 |
+| `packages/explore`       | `@mirumo/explore`       | 可重複使用的 Apps 清單頁面         |
 | `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 UI hooks      |
 | `packages/react-hooks`   | `@mirumo/react-hooks`   | 與 UI 無關的 React hooks           |
 
@@ -233,7 +234,23 @@ GitHub Actions（`.github/workflows/`）：
 
 ## Apps 清單
 
-**內容**：清單寫在 `apps/apps-list/apps.config.ts`，每個 app 有名稱、網址、說明、[Tabler](https://tabler.io/icons) 圖示、標籤與 badge。
+頁面本身在 `packages/explore`（`@mirumo/explore`），`apps/apps-list` 只有一份設定檔 `apps.config.ts`。
+
+**設定**：標題、副標題、分頁標題與 app 清單，每個 app 有名稱、網址、說明、[Tabler](https://tabler.io/icons) 圖示、標籤與 badge。介面文字預設是繁體中文，可以用 `labels` 換掉其中任何一項。
+
+```ts
+import { defineExplore } from '@mirumo/explore'
+
+export default defineExplore({
+  title: 'Apps',
+  subtitle: 'Mirumo 的應用',
+  documentTitle: 'APPS · MIRUMO.NET',
+  labels: { empty: '找不到符合的 app' },
+  apps: [/* … */],
+})
+```
+
+每個 app 的寫法：
 
 ```ts
 {
@@ -249,4 +266,6 @@ GitHub Actions（`.github/workflows/`）：
 - **搜尋**：比對名稱、說明、網址、標籤與 badge，不分大小寫；用空白分開的每個字都要符合。
 - **標籤**：可以多選，只顯示同時帶有所有選取標籤的 app。搜尋與標籤會寫進網址（`?q=…&tag=…`），可以直接分享。
 - **Badge**：`NEW`、`BETA`、`WIP`、`HOT`、`DEPRECATED` 有預設顏色，其他文字是 mauve；也可以用 `{ label, color }` 指定 Catppuccin 的任一個 accent 色。
-- **主題**：[Catppuccin](https://catppuccin.com/)，亮色 Latte、暗色 Mocha。預設跟隨系統，右上角可以切換，選擇存在 localStorage。
+- **主題**：[Catppuccin](https://catppuccin.com/)（`@mirumo/catppuccin-ui`），亮色 Latte、暗色 Mocha。預設跟隨系統，右上角可以切換，選擇存在 localStorage 的 `explore:theme`。
+
+**再做一個清單**：複製 `apps/apps-list` 整個資料夾，改 `package.json` 的 `name` 與 `apps.config.ts` 就好。`index.html`、`vite.config.ts`、`tsconfig.json` 每個清單都一樣，不用改。
