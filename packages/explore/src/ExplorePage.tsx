@@ -5,6 +5,7 @@ import { AppCard } from './AppCard'
 import {
   countTags,
   filterApps,
+  groupByCatalog,
   hasContent,
   sortApps,
   type ContentItem,
@@ -50,6 +51,7 @@ export function ExplorePage({
   )
   const visible = useMemo(() => filterApps(items, { query, tags }), [items, query, tags])
   const tagCounts = useMemo(() => countTags(items, visible), [items, visible])
+  const sections = useMemo(() => groupByCatalog(visible), [visible])
 
   useEffect(() => {
     const search = writeFilter({ query, tags, item: selected?.slug })
@@ -131,18 +133,32 @@ export function ExplorePage({
             />
 
             {visible.length > 0 ? (
-              <ul className="ctp:grid ctp:gap-4 ctp:sm:grid-cols-2 ctp:lg:grid-cols-3">
-                {visible.map((app) => (
-                  <AppCard
-                    key={app.slug ?? `${app.name}-${app.url}`}
-                    app={app}
-                    itemHref={(item) => writeFilter({ query, tags, item })}
-                    selectedTags={tags}
-                    onToggleTag={toggleTag}
-                    onOpen={(item) => go({ query, tags, item })}
-                  />
+              <div className="ctp:flex ctp:flex-col ctp:gap-10">
+                {sections.map((section) => (
+                  <section key={section.catalog ?? ''} className="ctp:flex ctp:flex-col ctp:gap-4">
+                    {section.catalog && (
+                      <h2 className="ctp:flex ctp:items-baseline ctp:gap-2 ctp:text-lg ctp:font-bold ctp:text-text">
+                        {section.catalog}
+                        <span className="ctp:text-sm ctp:font-normal ctp:text-overlay1">
+                          {section.items.length}
+                        </span>
+                      </h2>
+                    )}
+                    <ul className="ctp:grid ctp:gap-4 ctp:sm:grid-cols-2 ctp:lg:grid-cols-3">
+                      {section.items.map((app) => (
+                        <AppCard
+                          key={app.slug ?? `${app.name}-${app.url}`}
+                          app={app}
+                          itemHref={(item) => writeFilter({ query, tags, item })}
+                          selectedTags={tags}
+                          onToggleTag={toggleTag}
+                          onOpen={(item) => go({ query, tags, item })}
+                        />
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </ul>
+              </div>
             ) : (
               <CtpEmptyState>{labels.empty}</CtpEmptyState>
             )}

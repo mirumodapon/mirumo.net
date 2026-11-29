@@ -53,6 +53,7 @@ export function toContentMeta(file: string, data: Record<string, unknown>): Cont
   if (order !== undefined && typeof order !== 'number') fail(file, '`order` must be a number')
   const meta: ContentMeta = { slug, name: optionalString(file, data, 'name') ?? slug }
   const description = optionalString(file, data, 'description')
+  const catalog = optionalString(file, data, 'catalog')
   const icon = optionalString(file, data, 'icon')
   const url = optionalString(file, data, 'url')
   if (description !== undefined) meta.description = description
@@ -61,6 +62,7 @@ export function toContentMeta(file: string, data: Record<string, unknown>): Cont
   if (tags !== undefined) meta.tags = tags as string[]
   if (badges !== undefined) meta.badges = badges as AppBadge[]
   if (order !== undefined) meta.order = order as number
+  if (catalog !== undefined) meta.catalog = catalog
   return meta
 }
 

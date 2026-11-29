@@ -1,6 +1,7 @@
 export {
   countTags,
   filterApps,
+  groupByCatalog,
   hasContent,
   hasTags,
   matchesQuery,
@@ -12,6 +13,7 @@ export type {
   AppBadge,
   AppEntry,
   AppFilter,
+  CatalogSection,
   ContentItem,
   ExploreItem,
   ResolvedBadge,

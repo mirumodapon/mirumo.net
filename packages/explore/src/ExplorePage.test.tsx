@@ -91,4 +91,39 @@ describe('ExplorePage', () => {
     )
     expect(html).toContain('Travel Billing')
   })
+
+  it('puts items of the same catalog in one titled section', () => {
+    const html = renderToStaticMarkup(
+      <ExplorePage
+        config={{
+          ...config,
+          apps: [
+            { name: 'A', url: '#a', catalog: '工具' },
+            { name: 'B', url: '#b' },
+            { name: 'C', url: '#c', catalog: '工具' },
+          ],
+        }}
+      />,
+    )
+    expect(html.match(/<section/g)).toHaveLength(2)
+    expect(html).toMatch(/<h2[^>]*>工具<span[^>]*>2<\/span><\/h2>/)
+    expect(html.indexOf('>C<')).toBeLessThan(html.indexOf('>B<'))
+  })
+
+  it('hides sections left empty by the filter', () => {
+    const html = renderToStaticMarkup(
+      <ExplorePage
+        config={{
+          ...config,
+          apps: [
+            { name: 'Alpha', url: '#a', catalog: '工具' },
+            { name: 'Beta', url: '#b', catalog: '遊戲' },
+          ],
+        }}
+        initialFilter={{ query: 'alpha', tags: [] }}
+      />,
+    )
+    expect(html).toContain('工具')
+    expect(html).not.toContain('遊戲')
+  })
 })

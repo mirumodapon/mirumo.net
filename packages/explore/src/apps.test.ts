@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { countTags, filterApps, matchesQuery, resolveBadge, sortApps, type AppEntry } from './apps'
+import {
+  countTags,
+  filterApps,
+  groupByCatalog,
+  matchesQuery,
+  resolveBadge,
+  sortApps,
+  type AppEntry,
+} from './apps'
 import { readFilter, writeFilter } from './urlState'
 
 const blog: AppEntry = {
@@ -96,5 +104,24 @@ describe('sortApps', () => {
     const d = { name: 'd', url: '#', order: -1 }
     const e = { name: 'e', url: '#', order: 2 }
     expect(sortApps([a, b, c, d, e]).map((app) => app.name)).toEqual(['d', 'b', 'e', 'a', 'c'])
+  })
+})
+
+describe('groupByCatalog', () => {
+  it('keeps one section per catalog in the order they first appear', () => {
+    const a = { name: 'a', url: '#', catalog: '工具' }
+    const b = { name: 'b', url: '#' }
+    const c = { name: 'c', url: '#', catalog: '遊戲' }
+    const d = { name: 'd', url: '#', catalog: '工具' }
+    const e = { name: 'e', url: '#', catalog: '' }
+    expect(groupByCatalog([a, b, c, d, e])).toEqual([
+      { catalog: '工具', items: [a, d] },
+      { items: [b, e] },
+      { catalog: '遊戲', items: [c] },
+    ])
+  })
+
+  it('finds an item by its catalog', () => {
+    expect(matchesQuery({ name: 'x', url: '#', catalog: 'Games' }, 'games')).toBe(true)
   })
 })

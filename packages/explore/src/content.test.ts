@@ -45,6 +45,7 @@ describe('toContentMeta', () => {
       tags: ['a'],
       badges: ['NEW', { label: 'v2', color: 'sky' }],
       order: 3,
+      catalog: '文件',
       extra: true,
     }
     expect(toContentMeta('/x/guide.md', data)).toEqual({
@@ -56,6 +57,7 @@ describe('toContentMeta', () => {
       tags: ['a'],
       badges: ['NEW', { label: 'v2', color: 'sky' }],
       order: 3,
+      catalog: '文件',
     })
   })
   it('names the file and field when a value has the wrong type', () => {

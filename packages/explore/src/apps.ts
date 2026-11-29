@@ -12,6 +12,7 @@ export type AppEntry = {
   tags?: string[]
   badges?: AppBadge[]
   order?: number
+  catalog?: string
 }
 
 export type ExploreItem = Omit<AppEntry, 'url'> & {
@@ -48,6 +49,7 @@ function haystack(app: ExploreItem): string {
     app.name,
     app.description ?? '',
     app.url ?? '',
+    app.catalog ?? '',
     ...(app.tags ?? []),
     ...(app.badges ?? []).map((badge) => resolveBadge(badge).label),
   ]
@@ -89,4 +91,19 @@ export function countTags(
 
 export function sortApps<T extends ExploreItem>(apps: readonly T[]): T[] {
   return [...apps].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
+}
+
+export type CatalogSection<T extends ExploreItem> = { catalog?: string; items: T[] }
+
+export function groupByCatalog<T extends ExploreItem>(items: readonly T[]): CatalogSection<T>[] {
+  const sections = new Map<string | undefined, T[]>()
+  for (const item of items) {
+    const key = item.catalog || undefined
+    const section = sections.get(key)
+    if (section) section.push(item)
+    else sections.set(key, [item])
+  }
+  return [...sections].map(([catalog, sectionItems]) =>
+    catalog === undefined ? { items: sectionItems } : { catalog, items: sectionItems },
+  )
 }
