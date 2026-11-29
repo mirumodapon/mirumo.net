@@ -41,5 +41,8 @@ jobs:
       - name: Build home
         run: pnpm --filter @mirumo/home build
 
+      - name: Build apps list
+        run: pnpm --filter @mirumo/apps-list build
+
       - name: Build Storybook
         run: pnpm --filter @mirumo/storybook build
