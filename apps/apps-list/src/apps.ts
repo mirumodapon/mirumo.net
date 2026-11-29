@@ -1,21 +1,6 @@
-export const accents = [
-  'rosewater',
-  'flamingo',
-  'pink',
-  'mauve',
-  'red',
-  'maroon',
-  'peach',
-  'yellow',
-  'green',
-  'teal',
-  'sky',
-  'sapphire',
-  'blue',
-  'lavender',
-] as const
+import type { CtpAccent } from '@mirumo/catppuccin-ui'
 
-export type Accent = (typeof accents)[number]
+export type Accent = CtpAccent
 
 export type AppBadge = string | { label: string; color: Accent }
 

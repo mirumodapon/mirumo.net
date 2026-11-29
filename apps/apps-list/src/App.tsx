@@ -1,9 +1,9 @@
+import { CtpEmptyState, CtpSearchField, CtpThemeToggle } from '@mirumo/catppuccin-ui'
 import { useThemeMode } from '@mirumo/feat-ui'
 import { useEffect, useMemo, useState } from 'react'
 import { AppCard } from './AppCard'
 import { countTags, filterApps, type AppEntry, type AppFilter } from './apps'
 import { TagFilter } from './TagFilter'
-import { ThemeToggle } from './ThemeToggle'
 import { writeFilter } from './urlState'
 
 export type AppProps = { apps: readonly AppEntry[]; initialFilter?: AppFilter }
@@ -27,29 +27,22 @@ export function App({ apps, initialFilter = { query: '', tags: [] } }: AppProps)
     )
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-10 sm:px-6">
-      <header className="flex items-center justify-between gap-4">
+    <main className="ctp:mx-auto ctp:flex ctp:max-w-5xl ctp:flex-col ctp:gap-6 ctp:px-4 ctp:py-10 ctp:sm:px-6">
+      <header className="ctp:flex ctp:items-center ctp:justify-between ctp:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-ctp-text">Apps</h1>
-          <p className="text-sm text-ctp-subtext0">Mirumo 的應用</p>
+          <h1 className="ctp:text-2xl ctp:font-bold ctp:text-text">Apps</h1>
+          <p className="ctp:text-sm ctp:text-subtext0">Mirumo 的應用</p>
         </div>
-        <ThemeToggle mode={theme} onChange={setTheme} />
+        <CtpThemeToggle mode={theme} onChange={setTheme} />
       </header>
 
-      <label className="flex items-center gap-2 rounded-xl border border-ctp-surface1 bg-ctp-mantle px-3 py-2 transition focus-within:border-ctp-mauve">
-        <i className="ti ti-search text-lg text-ctp-overlay1" aria-hidden="true" />
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="搜尋名稱、說明、標籤或 badge"
-          aria-label="搜尋 apps"
-          className="min-w-0 flex-1 bg-transparent text-ctp-text outline-none placeholder:text-ctp-overlay0"
-        />
-        <span className="text-xs text-ctp-overlay1">
-          {visible.length} / {apps.length}
-        </span>
-      </label>
+      <CtpSearchField
+        value={query}
+        onChange={setQuery}
+        placeholder="搜尋名稱、說明、標籤或 badge"
+        aria-label="搜尋 apps"
+        suffix={`${visible.length} / ${apps.length}`}
+      />
 
       <TagFilter
         tags={tagCounts}
@@ -59,7 +52,7 @@ export function App({ apps, initialFilter = { query: '', tags: [] } }: AppProps)
       />
 
       {visible.length > 0 ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="ctp:grid ctp:gap-4 ctp:sm:grid-cols-2 ctp:lg:grid-cols-3">
           {visible.map((app) => (
             <AppCard
               key={`${app.name}-${app.url}`}
@@ -70,10 +63,7 @@ export function App({ apps, initialFilter = { query: '', tags: [] } }: AppProps)
           ))}
         </ul>
       ) : (
-        <p className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-ctp-surface1 py-16 text-ctp-overlay1">
-          <i className="ti ti-mood-empty text-3xl" aria-hidden="true" />
-          找不到符合的 app
-        </p>
+        <CtpEmptyState>找不到符合的 app</CtpEmptyState>
       )}
     </main>
   )

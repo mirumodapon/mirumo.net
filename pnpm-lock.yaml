@@ -238,18 +238,12 @@ importers:
 
   apps/apps-list:
     dependencies:
-      '@fontsource/noto-sans-tc':
-        specifier: 'catalog:'
-        version: 5.3.1
+      '@mirumo/catppuccin-ui':
+        specifier: workspace:*
+        version: link:../../packages/catppuccin-ui
       '@mirumo/feat-ui':
         specifier: workspace:*
         version: link:../../packages/feat-ui
-      '@tabler/icons-webfont':
-        specifier: 'catalog:'
-        version: 3.51.0
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
       react:
         specifier: 'catalog:'
         version: 19.3.1
