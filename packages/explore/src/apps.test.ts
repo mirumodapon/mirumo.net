@@ -108,15 +108,15 @@ describe('sortApps', () => {
 })
 
 describe('groupByCatalog', () => {
-  it('keeps one section per catalog in the order they first appear', () => {
+  it('puts items without a catalog first, then one section per catalog in the order they first appear', () => {
     const a = { name: 'a', url: '#', catalog: '工具' }
     const b = { name: 'b', url: '#' }
     const c = { name: 'c', url: '#', catalog: '遊戲' }
     const d = { name: 'd', url: '#', catalog: '工具' }
     const e = { name: 'e', url: '#', catalog: '' }
     expect(groupByCatalog([a, b, c, d, e])).toEqual([
-      { catalog: '工具', items: [a, d] },
       { items: [b, e] },
+      { catalog: '工具', items: [a, d] },
       { catalog: '遊戲', items: [c] },
     ])
   })

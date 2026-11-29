@@ -103,7 +103,10 @@ export function groupByCatalog<T extends ExploreItem>(items: readonly T[]): Cata
     if (section) section.push(item)
     else sections.set(key, [item])
   }
-  return [...sections].map(([catalog, sectionItems]) =>
-    catalog === undefined ? { items: sectionItems } : { catalog, items: sectionItems },
-  )
+  const uncatalogued = sections.get(undefined)
+  sections.delete(undefined)
+  return [
+    ...(uncatalogued ? [{ items: uncatalogued }] : []),
+    ...[...sections].map(([catalog, sectionItems]) => ({ catalog, items: sectionItems })),
+  ]
 }

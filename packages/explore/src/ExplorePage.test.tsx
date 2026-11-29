@@ -107,7 +107,8 @@ describe('ExplorePage', () => {
     )
     expect(html.match(/<section/g)).toHaveLength(2)
     expect(html).toMatch(/<h2[^>]*>工具<span[^>]*>2<\/span><\/h2>/)
-    expect(html.indexOf('>C<')).toBeLessThan(html.indexOf('>B<'))
+    expect(html.indexOf('>B<')).toBeLessThan(html.indexOf('>工具<'))
+    expect(html.indexOf('>A<')).toBeLessThan(html.indexOf('>C<'))
   })
 
   it('hides sections left empty by the filter', () => {

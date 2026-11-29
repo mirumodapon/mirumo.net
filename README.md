@@ -305,7 +305,7 @@ export default defineExplore({
 ```
 
 - **順序**：`order` 數字小的排前面；沒有 `order` 的排在有的後面，彼此維持原本的順序。
-- **分類**：`catalog` 相同的項目放在同一個 section，以 catalog 名稱當標題，後面附上數量。section 的先後依它的第一個項目在排序後的位置；沒有 `catalog` 的項目放在沒有標題的 section。搜尋與標籤篩選後，空的 section 會隱藏，catalog 名稱也能被搜尋。
+- **分類**：`catalog` 相同的項目放在同一個 section，以 catalog 名稱當標題，後面附上數量。沒有 `catalog` 的項目放在最上方、沒有標題的 section；其他 section 的先後依它的第一個項目在排序後的位置。搜尋與標籤篩選後，空的 section 會隱藏，catalog 名稱也能被搜尋。
 
 - **搜尋**：比對名稱、說明、網址、標籤與 badge，不分大小寫；用空白分開的每個字都要符合。
 - **標籤**：可以多選，只顯示同時帶有所有選取標籤的 app。搜尋與標籤會寫進網址（`?q=…&tag=…`），可以直接分享。
