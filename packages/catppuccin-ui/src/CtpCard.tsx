@@ -8,6 +8,7 @@ export type CtpCardProps = Omit<ComponentProps<'div'>, 'title'> & {
   icon?: string
   badges?: ReactNode
   description?: ReactNode
+  linkProps?: Omit<ComponentProps<'a'>, 'href' | 'children'>
 }
 
 export function CtpCard({
@@ -16,6 +17,7 @@ export function CtpCard({
   icon,
   badges,
   description,
+  linkProps,
   className,
   children,
   ...props
@@ -39,8 +41,12 @@ export function CtpCard({
           <div className="ctp:flex ctp:flex-wrap ctp:items-center ctp:gap-1.5">
             {href ? (
               <a
+                {...linkProps}
                 href={href}
-                className="ctp:font-bold ctp:text-text ctp:outline-none ctp:after:absolute ctp:after:inset-0 ctp:after:rounded-xl"
+                className={clsx(
+                  'ctp:font-bold ctp:text-text ctp:outline-none ctp:after:absolute ctp:after:inset-0 ctp:after:rounded-xl',
+                  linkProps?.className,
+                )}
               >
                 {title}
               </a>

@@ -24,6 +24,12 @@ describe('CtpCard', () => {
     expect(html).toMatch(/<a href="https:\/\/a.test\/"[^>]*ctp:after:inset-0[^>]*>Blog<\/a>/)
     expect(html).toContain('ti-home')
   })
+  it('passes link props to the title link', () => {
+    const html = renderToStaticMarkup(
+      <CtpCard title="Blog" href="?item=blog" linkProps={{ target: '_blank', rel: 'noopener' }} />,
+    )
+    expect(html).toMatch(/<a target="_blank" rel="noopener" href="\?item=blog"/)
+  })
   it('renders a plain title without a link', () => {
     const html = renderToStaticMarkup(<CtpCard title="Blog" />)
     expect(html).not.toContain('<a ')
