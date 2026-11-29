@@ -1,4 +1,5 @@
-import { FitText, useNow } from '@mirumo/feat-ui'
+import { FitText } from '@mirumo/feat-ui'
+import { useNow } from '@mirumo/react-hooks'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { labels, langStorageKey, type Lang } from './i18n'
 import { readMessage, writeMessage } from './query'

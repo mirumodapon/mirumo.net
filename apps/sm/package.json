@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@mirumo/feat-ui": "workspace:*",
+    "@mirumo/react-hooks": "workspace:*",
     "@tabler/icons-webfont": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"

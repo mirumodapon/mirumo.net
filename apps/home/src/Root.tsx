@@ -1,4 +1,4 @@
-import { useHash } from '@mirumo/feat-ui'
+import { useHash } from '@mirumo/react-hooks'
 import { useState } from 'react'
 import { App } from './App'
 import { SettingsButton } from './settings/SettingsButton'

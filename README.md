@@ -18,7 +18,8 @@
 | `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                     |
 | `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式        |
 | `packages/catppuccin-ui` | `@mirumo/catppuccin-ui` | Catppuccin 主題的 React 元件與樣式 |
-| `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 hooks         |
+| `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 UI hooks      |
+| `packages/react-hooks`   | `@mirumo/react-hooks`   | 與 UI 無關的 React hooks           |
 
 ## 開始
 
@@ -184,16 +185,23 @@ import '@mirumo/catppuccin-ui/index.css'
 
 ## 功能元件 `@mirumo/feat-ui`
 
-不帶任何樣式的元件與 hooks，任何 app 都能用，不需要載入 CSS。
+不帶任何樣式的元件，以及跟畫面有關的 hooks，任何 app 都能用，不需要載入 CSS。
 
 | 匯出           | 用途                                                                         |
 | -------------- | ---------------------------------------------------------------------------- |
 | `FitText`      | 讓 textarea 的文字自動縮放到填滿自己的框，大字訊息用的就是它                 |
-| `useNow`       | 每秒更新的現在時間，可用 `{ enabled }` 暫停                                  |
-| `useHash`      | 目前網址的 hash，切換時自動更新                                              |
 | `useThemeMode` | system / light / dark 主題模式，寫在 `<html data-theme>` 並存進 localStorage |
 
 元件（`FitText`）的 story 放在 `apps/storybook/src/feat/`；hooks 不放 Storybook。
+
+## Hooks `@mirumo/react-hooks`
+
+跟畫面無關的 React hooks；跟 UI 有關的 hook 放在 feat-ui。
+
+| 匯出      | 用途                                        |
+| --------- | ------------------------------------------- |
+| `useNow`  | 每秒更新的現在時間，可用 `{ enabled }` 暫停 |
+| `useHash` | 目前網址的 hash，切換時自動更新             |
 
 ### 新增 Storybook 內容
 

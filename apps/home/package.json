@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@mirumo/arcade-ui": "workspace:*",
-    "@mirumo/feat-ui": "workspace:*",
+    "@mirumo/react-hooks": "workspace:*",
     "clsx": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"

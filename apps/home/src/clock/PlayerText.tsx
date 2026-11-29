@@ -1,4 +1,4 @@
-import { useNow } from '@mirumo/feat-ui'
+import { useNow } from '@mirumo/react-hooks'
 import { greetingFor } from './greeting'
 
 export function PlayerText({ text }: { text: string }) {

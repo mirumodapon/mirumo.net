@@ -1,4 +1,4 @@
-import { useNow } from '@mirumo/feat-ui'
+import { useNow } from '@mirumo/react-hooks'
 import { clsx } from 'clsx'
 import { formatClock } from './format'
 
