@@ -10,13 +10,15 @@
 
 這是一個 pnpm workspace：
 
-| 路徑                 | 套件                | 內容                           |
-| -------------------- | ------------------- | ------------------------------ |
-| `apps/home`          | `@mirumo/home`      | 首頁（Vite + React）           |
-| `apps/apps-list`     | `@mirumo/apps-list` | Apps 清單（Vite + React）      |
-| `apps/sm`            | `@mirumo/sm`        | 全螢幕大字訊息（Vite + React） |
-| `apps/storybook`     | `@mirumo/storybook` | 元件展示與文件                 |
-| `packages/arcade-ui` | `@mirumo/arcade-ui` | 街機風格的 React 元件與樣式    |
+| 路徑                     | 套件                    | 內容                               |
+| ------------------------ | ----------------------- | ---------------------------------- |
+| `apps/home`              | `@mirumo/home`          | 首頁（Vite + React）               |
+| `apps/apps-list`         | `@mirumo/apps-list`     | Apps 清單（Vite + React）          |
+| `apps/sm`                | `@mirumo/sm`            | 全螢幕大字訊息（Vite + React）     |
+| `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                     |
+| `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式        |
+| `packages/catppuccin-ui` | `@mirumo/catppuccin-ui` | Catppuccin 主題的 React 元件與樣式 |
+| `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 hooks         |
 
 ## 開始
 
@@ -31,7 +33,7 @@ pnpm --filter @mirumo/home dev
 # Apps 清單，打開 http://localhost:5174
 pnpm --filter @mirumo/apps-list dev
 
-# 大字訊息，打開 http://localhost:5174
+# 大字訊息，打開 http://localhost:5174（被占用時 Vite 會改用下一個 port，以終端機顯示的網址為準）
 pnpm --filter @mirumo/sm dev
 
 # Storybook，打開 http://localhost:6006
@@ -165,6 +167,34 @@ import '@mirumo/arcade-ui/index.css'
 - **字型**：Press Start 2P（像素字型）與 Noto Sans TC 都已打包在套件裡，不需要另外載入。
 - **Story**：每個元件都有對應的 Storybook story，放在 `apps/storybook/src/arcade/`。
 
+## 元件庫 `@mirumo/catppuccin-ui`
+
+[Catppuccin](https://catppuccin.com/) 主題的元件，從 Apps 清單抽出來：`CtpBadge`、`CtpButton`、`CtpCard`、`CtpEmptyState`、`CtpIcon`、`CtpSearchField`、`CtpTag`、`CtpThemeToggle`。
+
+```ts
+import { CtpCard, CtpTag } from '@mirumo/catppuccin-ui'
+import '@mirumo/catppuccin-ui/index.css'
+```
+
+- **前綴**：元件以 `Ctp` 開頭。跟 arcade-ui 一樣由套件負責 Tailwind，使用 `prefix(ctp)`：class 寫成 `ctp:bg-mantle`，CSS 變數是 `--ctp-color-*`。使用端自己的 class 也要加 `ctp:`。
+- **配色**：預設是 Latte（亮色），系統為暗色時切成 Mocha。`<html data-theme="light|dark">` 可以固定其中一個；`data-theme` 也能放在任何元素上，只影響它底下的內容。
+- **主題切換**：`CtpThemeToggle` 搭配 feat-ui 的 `useThemeMode`。
+- **注意**：palette 有 `base` 這個顏色，所以 `ctp:text-base` 是文字顏色而不是字級，要指定字級請用 `ctp:text-[1rem]` 之類的寫法。
+- **Story**：放在 `apps/storybook/src/catppuccin/`，每個 story 並排顯示 Latte 與 Mocha。
+
+## 功能元件 `@mirumo/feat-ui`
+
+不帶任何樣式的元件與 hooks，任何 app 都能用，不需要載入 CSS。
+
+| 匯出           | 用途                                                                         |
+| -------------- | ---------------------------------------------------------------------------- |
+| `FitText`      | 讓 textarea 的文字自動縮放到填滿自己的框，大字訊息用的就是它                 |
+| `useNow`       | 每秒更新的現在時間，可用 `{ enabled }` 暫停                                  |
+| `useHash`      | 目前網址的 hash，切換時自動更新                                              |
+| `useThemeMode` | system / light / dark 主題模式，寫在 `<html data-theme>` 並存進 localStorage |
+
+元件（`FitText`）的 story 放在 `apps/storybook/src/feat/`；hooks 不放 Storybook。
+
 ### 新增 Storybook 內容
 
 所有檔案都放在 `apps/storybook/src/` 底下，Storybook 會自動找到：
@@ -172,7 +202,7 @@ import '@mirumo/arcade-ui/index.css'
 - **文件頁**：`*.mdx`，放在 `docs/`。
 - **Story**：`*.stories.ts(x)`，展示元件的各種狀態。
 
-樣式由 `.storybook/preview.ts` 引用 `@mirumo/arcade-ui/index.css`。Storybook 的 Introduction 頁面（`docs/Introduction.mdx`）介紹元件庫本身：元件一覽、顏色、字型與 story 的寫法。
+樣式由 `.storybook/preview.ts` 引用 `@mirumo/arcade-ui/index.css` 與 `@mirumo/catppuccin-ui/index.css`。Storybook 的 Introduction 頁面（`docs/Introduction.mdx`）介紹元件庫本身：元件一覽、顏色、字型與 story 的寫法。
 
 ## 部署
 
