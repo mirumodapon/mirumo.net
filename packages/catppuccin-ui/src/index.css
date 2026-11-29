@@ -1,0 +1,140 @@
+/*
+ * @mirumo/catppuccin-ui stylesheet: the single CSS entry consumers import.
+ *
+ * Like arcade-ui it owns the Tailwind setup, with `prefix(ctp)`: utilities
+ * read `ctp:bg-mantle`, variables read `--ctp-color-mantle`.
+ *
+ * Palette: Catppuccin Latte (light) and Mocha (dark), https://catppuccin.com/palette
+ * @theme holds Latte. Mocha overrides the same variables when the system is
+ * dark (unless `data-theme="light"` is set on <html>) or under any element
+ * with `data-theme="dark"`; `data-theme="light"` brings Latte back inside it.
+ */
+@import 'tailwindcss' prefix(ctp);
+@import '@tabler/icons-webfont/dist/tabler-icons.min.css' layer(components);
+@import '@fontsource/noto-sans-tc/400.css';
+@import '@fontsource/noto-sans-tc/700.css';
+
+@source './';
+
+@theme static {
+  --color-rosewater: #dc8a78;
+  --color-flamingo: #dd7878;
+  --color-pink: #ea76cb;
+  --color-mauve: #8839ef;
+  --color-red: #d20f39;
+  --color-maroon: #e64553;
+  --color-peach: #fe640b;
+  --color-yellow: #df8e1d;
+  --color-green: #40a02b;
+  --color-teal: #179299;
+  --color-sky: #04a5e5;
+  --color-sapphire: #209fb5;
+  --color-blue: #1e66f5;
+  --color-lavender: #7287fd;
+  --color-text: #4c4f69;
+  --color-subtext1: #5c5f77;
+  --color-subtext0: #6c6f85;
+  --color-overlay2: #7c7f93;
+  --color-overlay1: #8c8fa1;
+  --color-overlay0: #9ca0b0;
+  --color-surface2: #acb0be;
+  --color-surface1: #bcc0cc;
+  --color-surface0: #ccd0da;
+  --color-base: #eff1f5;
+  --color-mantle: #e6e9ef;
+  --color-crust: #dce0e8;
+
+  --font-sans: 'Noto Sans TC', ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --ctp-color-rosewater: #dc8a78;
+  --ctp-color-flamingo: #dd7878;
+  --ctp-color-pink: #ea76cb;
+  --ctp-color-mauve: #8839ef;
+  --ctp-color-red: #d20f39;
+  --ctp-color-maroon: #e64553;
+  --ctp-color-peach: #fe640b;
+  --ctp-color-yellow: #df8e1d;
+  --ctp-color-green: #40a02b;
+  --ctp-color-teal: #179299;
+  --ctp-color-sky: #04a5e5;
+  --ctp-color-sapphire: #209fb5;
+  --ctp-color-blue: #1e66f5;
+  --ctp-color-lavender: #7287fd;
+  --ctp-color-text: #4c4f69;
+  --ctp-color-subtext1: #5c5f77;
+  --ctp-color-subtext0: #6c6f85;
+  --ctp-color-overlay2: #7c7f93;
+  --ctp-color-overlay1: #8c8fa1;
+  --ctp-color-overlay0: #9ca0b0;
+  --ctp-color-surface2: #acb0be;
+  --ctp-color-surface1: #bcc0cc;
+  --ctp-color-surface0: #ccd0da;
+  --ctp-color-base: #eff1f5;
+  --ctp-color-mantle: #e6e9ef;
+  --ctp-color-crust: #dce0e8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ctp-color-rosewater: #f5e0dc;
+    --ctp-color-flamingo: #f2cdcd;
+    --ctp-color-pink: #f5c2e7;
+    --ctp-color-mauve: #cba6f7;
+    --ctp-color-red: #f38ba8;
+    --ctp-color-maroon: #eba0ac;
+    --ctp-color-peach: #fab387;
+    --ctp-color-yellow: #f9e2af;
+    --ctp-color-green: #a6e3a1;
+    --ctp-color-teal: #94e2d5;
+    --ctp-color-sky: #89dceb;
+    --ctp-color-sapphire: #74c7ec;
+    --ctp-color-blue: #89b4fa;
+    --ctp-color-lavender: #b4befe;
+    --ctp-color-text: #cdd6f4;
+    --ctp-color-subtext1: #bac2de;
+    --ctp-color-subtext0: #a6adc8;
+    --ctp-color-overlay2: #9399b2;
+    --ctp-color-overlay1: #7f849c;
+    --ctp-color-overlay0: #6c7086;
+    --ctp-color-surface2: #585b70;
+    --ctp-color-surface1: #45475a;
+    --ctp-color-surface0: #313244;
+    --ctp-color-base: #1e1e2e;
+    --ctp-color-mantle: #181825;
+    --ctp-color-crust: #11111b;
+  }
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ctp-color-rosewater: #f5e0dc;
+  --ctp-color-flamingo: #f2cdcd;
+  --ctp-color-pink: #f5c2e7;
+  --ctp-color-mauve: #cba6f7;
+  --ctp-color-red: #f38ba8;
+  --ctp-color-maroon: #eba0ac;
+  --ctp-color-peach: #fab387;
+  --ctp-color-yellow: #f9e2af;
+  --ctp-color-green: #a6e3a1;
+  --ctp-color-teal: #94e2d5;
+  --ctp-color-sky: #89dceb;
+  --ctp-color-sapphire: #74c7ec;
+  --ctp-color-blue: #89b4fa;
+  --ctp-color-lavender: #b4befe;
+  --ctp-color-text: #cdd6f4;
+  --ctp-color-subtext1: #bac2de;
+  --ctp-color-subtext0: #a6adc8;
+  --ctp-color-overlay2: #9399b2;
+  --ctp-color-overlay1: #7f849c;
+  --ctp-color-overlay0: #6c7086;
+  --ctp-color-surface2: #585b70;
+  --ctp-color-surface1: #45475a;
+  --ctp-color-surface0: #313244;
+  --ctp-color-base: #1e1e2e;
+  --ctp-color-mantle: #181825;
+  --ctp-color-crust: #11111b;
+}
