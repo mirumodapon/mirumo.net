@@ -1,0 +1,39 @@
+import { execFileSync } from 'node:child_process'
+import { cp, rm, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { parseArgs } from 'node:util'
+
+type Target = { name: string; output: string; path: string }
+
+export const targets: Target[] = [
+  { name: '@mirumo/home', output: 'apps/home/dist', path: '' },
+  { name: '@mirumo/apps-list', output: 'apps/apps-list/dist', path: 'apps' },
+  { name: '@mirumo/storybook', output: 'apps/storybook/storybook-static', path: 'storybook' },
+]
+
+const root = path.resolve(import.meta.dirname, '..')
+
+const { values } = parseArgs({
+  options: {
+    'skip-build': { type: 'boolean', default: false },
+    out: { type: 'string', default: 'site' },
+  },
+})
+
+const site = path.resolve(root, values.out)
+
+if (!values['skip-build']) {
+  for (const { name } of targets) {
+    console.log(`\n▶ build ${name}`)
+    execFileSync('pnpm', ['--filter', name, 'build'], { cwd: root, stdio: 'inherit' })
+  }
+}
+
+await rm(site, { recursive: true, force: true })
+for (const target of targets) {
+  const to = path.join(site, target.path)
+  await cp(path.join(root, target.output), to, { recursive: true })
+  console.log(`✔ ${target.output} → ${path.relative(root, to) || '.'}`)
+}
+await writeFile(path.join(site, '.nojekyll'), '')
+console.log(`\nsite ready: ${path.relative(root, site)}/`)

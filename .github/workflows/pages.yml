@@ -29,24 +29,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Build home
-        run: pnpm --filter @mirumo/home build
-
-      - name: Build apps list
-        run: pnpm --filter @mirumo/apps-list build
-
-      - name: Build Storybook
-        run: pnpm --filter @mirumo/storybook build
-
-      - name: Assemble site
-        run: |
-          mkdir -p site
-          cp -R apps/home/dist/. site/
-          mkdir -p site/apps
-          cp -R apps/apps-list/dist/. site/apps/
-          mkdir -p site/storybook
-          cp -R apps/storybook/storybook-static/. site/storybook/
-          touch site/.nojekyll
+      - name: Build and assemble site
+        run: node scripts/deploy.ts
 
       - uses: actions/configure-pages@v6
 
