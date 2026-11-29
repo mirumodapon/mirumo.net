@@ -2,7 +2,7 @@ import { CtpEmptyState, CtpSearchField, CtpThemeToggle } from '@mirumo/catppucci
 import { useThemeMode } from '@mirumo/feat-ui'
 import { useEffect, useMemo, useState } from 'react'
 import { AppCard } from './AppCard'
-import { countTags, filterApps, type AppFilter } from './apps'
+import { countTags, filterApps, sortApps, type AppFilter } from './apps'
 import { resolveLabels, themeStorageKey, type ExploreConfig } from './config'
 import { TagFilter } from './TagFilter'
 import { writeFilter } from './urlState'
@@ -10,7 +10,8 @@ import { writeFilter } from './urlState'
 export type ExplorePageProps = { config: ExploreConfig; initialFilter?: AppFilter }
 
 export function ExplorePage({ config, initialFilter = { query: '', tags: [] } }: ExplorePageProps) {
-  const { apps, title, subtitle } = config
+  const { title, subtitle } = config
+  const apps = useMemo(() => sortApps(config.apps), [config.apps])
   const labels = resolveLabels(config.labels)
   const [query, setQuery] = useState(initialFilter.query)
   const [tags, setTags] = useState<readonly string[]>(initialFilter.tags)

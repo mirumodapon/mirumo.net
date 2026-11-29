@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countTags, filterApps, matchesQuery, resolveBadge, type AppEntry } from './apps'
+import { countTags, filterApps, matchesQuery, resolveBadge, sortApps, type AppEntry } from './apps'
 import { readFilter, writeFilter } from './urlState'
 
 const blog: AppEntry = {
@@ -79,5 +79,16 @@ describe('url state', () => {
 
   it('writes nothing for an empty filter', () => {
     expect(writeFilter({ query: '', tags: [] })).toBe('')
+  })
+})
+
+describe('sortApps', () => {
+  it('puts lower order first and keeps unordered apps after them in their own order', () => {
+    const a = { name: 'a', url: '#' }
+    const b = { name: 'b', url: '#', order: 2 }
+    const c = { name: 'c', url: '#' }
+    const d = { name: 'd', url: '#', order: -1 }
+    const e = { name: 'e', url: '#', order: 2 }
+    expect(sortApps([a, b, c, d, e]).map((app) => app.name)).toEqual(['d', 'b', 'e', 'a', 'c'])
   })
 })

@@ -1,4 +1,4 @@
-export { countTags, filterApps, hasTags, matchesQuery, resolveBadge } from './apps'
+export { countTags, filterApps, hasTags, matchesQuery, resolveBadge, sortApps } from './apps'
 export type { Accent, AppBadge, AppEntry, AppFilter, ResolvedBadge, TagCount } from './apps'
 export { defaultLabels, defineExplore, resolveLabels, themeStorageKey } from './config'
 export type { ExploreConfig, ExploreLabels, ExploreLabelsInput } from './config'

@@ -11,6 +11,7 @@ export type AppEntry = {
   icon?: string
   tags?: string[]
   badges?: AppBadge[]
+  order?: number
 }
 
 export type ResolvedBadge = { label: string; color: Accent }
@@ -66,4 +67,8 @@ export function countTags(all: readonly AppEntry[], visible: readonly AppEntry[]
   for (const app of all) for (const tag of app.tags ?? []) counts.set(tag, 0)
   for (const app of visible) for (const tag of app.tags ?? []) counts.set(tag, counts.get(tag)! + 1)
   return [...counts].map(([tag, count]) => ({ tag, count }))
+}
+
+export function sortApps<T extends AppEntry>(apps: readonly T[]): T[] {
+  return [...apps].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
 }

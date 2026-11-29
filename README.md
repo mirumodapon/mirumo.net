@@ -260,8 +260,11 @@ export default defineExplore({
   description: '阿瓦隆桌遊的輔助工具',
   tags: ['工具', '遊戲'],
   badges: ['NEW', { label: 'v2', color: 'sapphire' }],
+  order: 1,
 }
 ```
+
+- **順序**：`order` 數字小的排前面；沒有 `order` 的排在有的後面，彼此維持原本的順序。
 
 - **搜尋**：比對名稱、說明、網址、標籤與 badge，不分大小寫；用空白分開的每個字都要符合。
 - **標籤**：可以多選，只顯示同時帶有所有選取標籤的 app。搜尋與標籤會寫進網址（`?q=…&tag=…`），可以直接分享。
