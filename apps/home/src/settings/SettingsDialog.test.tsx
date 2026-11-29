@@ -136,6 +136,11 @@ describe('SettingsButton', () => {
     expect(html).toContain('aria-label="SETTINGS"')
     expect(html).toContain('ti-settings')
   })
+  it('is fixed to the corner only on wide screens', () => {
+    const html = renderToStaticMarkup(<SettingsButton onOpen={noop} />)
+    expect(html).toContain('ac:md:fixed')
+    expect(html).not.toMatch(/[" ]ac:fixed/)
+  })
 })
 
 describe('workspace settings follow the layout', () => {

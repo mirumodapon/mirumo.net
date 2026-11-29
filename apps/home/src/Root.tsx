@@ -29,8 +29,8 @@ export function Root({ store }: { store: SettingsStore }) {
               }
             : undefined
         }
+        corner={!open && <SettingsButton onOpen={openSettings} />}
       />
-      {!open && <SettingsButton onOpen={openSettings} />}
       <SettingsDialog
         key={session}
         open={open}

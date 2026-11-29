@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { GlobalConfig, WorkspaceConfig } from '../config'
 
 export type LayoutProps = {
@@ -5,4 +6,5 @@ export type LayoutProps = {
   workspace: WorkspaceConfig
   stage: number
   onNextStage?: () => void
+  corner?: ReactNode
 }

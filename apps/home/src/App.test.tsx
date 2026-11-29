@@ -50,7 +50,7 @@ describe('time-only layout', () => {
   })
   it('centers the card vertically in the space below the marquee', () => {
     const html = renderTimeOnly({})
-    expect(html).toMatch(/ac:min-h-\[calc\(100dvh_-_3\.5rem\)\][^"]*ac:grid-rows-\[auto_1fr\]/)
+    expect(html).toMatch(/ac:min-h-\[calc\(100dvh_-_3\.5rem\)\][^"]*ac:grid-rows-\[auto_1fr_auto\]/)
     expect(html).toMatch(/<section[^>]*ac:self-center/)
   })
   it('spaces the card evenly above and below so the centering is symmetric', () => {
@@ -120,7 +120,7 @@ describe('default layout', () => {
   it('pushes the social footer to the bottom of the screen', () => {
     const html = render({})
     expect(html).toMatch(/ac:min-h-\[calc\(100dvh_-_3\.5rem\)\][^"]*ac:flex-col/)
-    expect(html).toMatch(/<footer[^>]*ac:mt-auto/)
+    expect(html).toMatch(/<div class="ac:mt-auto[^"]*"><footer/)
   })
   it('shows each link icon in its badge', () => {
     expect(render(withLinks)).toContain('ti-brand-gmail')
@@ -251,8 +251,34 @@ describe('clock layout title bar', () => {
   })
 })
 
+describe('corner slot', () => {
+  const corner = <button data-corner>GEAR</button>
+  const renderWith = (workspace: WorkspaceOverrides) => {
+    const settings = resolveSettings({ workspaces: [workspace] })
+    return renderToStaticMarkup(
+      <App
+        global={settings.global}
+        workspace={settings.workspaces[0]!}
+        stage={1}
+        corner={corner}
+      />,
+    )
+  }
+  it('sits after the socials in the default layout', () => {
+    const html = renderWith({ layout: 'default', ...withLinks })
+    expect(html).toMatch(/<footer[^>]*>.*<\/footer><button data-corner/)
+  })
+  it.each(['time-only', 'clock'] as const)(
+    'is rendered at the bottom of the %s layout',
+    (layout) => {
+      const html = renderWith({ layout })
+      expect(html).toContain('data-corner')
+    },
+  )
+})
+
 describe('touch screens', () => {
-  it('leaves room at the bottom for the always-visible gear', () => {
-    expect(render({})).toContain('ac:[@media(hover:none)]:pb-16')
+  it('leaves room at the bottom for the always-visible gear on wide screens', () => {
+    expect(render({})).toContain('ac:md:[@media(hover:none)]:pb-16')
   })
 })

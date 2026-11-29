@@ -11,7 +11,7 @@ import type { LayoutProps } from './LayoutProps'
 import { PageMarquee } from './PageMarquee'
 
 export function DefaultLayout(props: LayoutProps) {
-  const { global, workspace } = props
+  const { global, workspace, corner } = props
   const { clock, weather, linkGroups, socials } = workspace
   const position = usePosition(weather.source === 'current')
   const coords =
@@ -37,7 +37,10 @@ export function DefaultLayout(props: LayoutProps) {
       {linkGroups.map((group, index) => (
         <LinksPanel key={`${index}-${group.title}`} title={group.title} items={group.items} />
       ))}
-      <SocialFooter socials={socials} className="ac:mt-auto" />
+      <div className="ac:mt-auto ac:flex ac:items-center ac:gap-2.5">
+        <SocialFooter socials={socials} />
+        {corner}
+      </div>
     </div>
   )
 }

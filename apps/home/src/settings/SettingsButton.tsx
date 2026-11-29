@@ -2,14 +2,14 @@ import { AcButton } from '@mirumo/arcade-ui'
 
 export function SettingsButton({ onOpen }: { onOpen: () => void }) {
   return (
-    <div className="ac:group ac:fixed ac:right-0 ac:bottom-0 ac:z-[110] ac:grid ac:size-24 ac:place-items-center">
+    <div className="ac:group ac:ml-auto ac:flex ac:md:fixed ac:md:right-0 ac:md:bottom-0 ac:md:z-[110] ac:md:grid ac:md:size-24 ac:md:place-items-center">
       <AcButton
         variant="ghost"
         prefix="settings"
         aria-label="SETTINGS"
         title="SETTINGS"
         onClick={onOpen}
-        className="ac:opacity-0 ac:transition-opacity ac:group-hover:opacity-100 ac:focus-visible:opacity-100 ac:[@media(hover:none)]:opacity-100"
+        className="ac:transition-opacity ac:md:opacity-0 ac:group-hover:opacity-100 ac:focus-visible:opacity-100 ac:[@media(hover:none)]:opacity-100"
       />
     </div>
   )
