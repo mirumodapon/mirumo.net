@@ -11,6 +11,8 @@ export type CtpCardProps = Omit<ComponentProps<'div'>, 'title'> & {
   linkProps?: Omit<ComponentProps<'a'>, 'href' | 'children'>
 }
 
+const titleClass = 'ctp:min-w-0 ctp:truncate ctp:font-bold ctp:text-text'
+
 export function CtpCard({
   title,
   href,
@@ -22,6 +24,7 @@ export function CtpCard({
   children,
   ...props
 }: CtpCardProps) {
+  const fullTitle = typeof title === 'string' ? title : undefined
   return (
     <div
       className={clsx(
@@ -38,22 +41,28 @@ export function CtpCard({
           </span>
         )}
         <div className="ctp:min-w-0 ctp:flex-1">
-          <div className="ctp:flex ctp:flex-wrap ctp:items-center ctp:gap-1.5">
+          <div className="ctp:flex ctp:items-center ctp:gap-1.5">
             {href ? (
               <a
+                title={fullTitle}
                 {...linkProps}
                 href={href}
                 className={clsx(
-                  'ctp:font-bold ctp:text-text ctp:outline-none ctp:after:absolute ctp:after:inset-0 ctp:after:rounded-xl',
+                  titleClass,
+                  'ctp:outline-none ctp:after:absolute ctp:after:inset-0 ctp:after:rounded-xl',
                   linkProps?.className,
                 )}
               >
                 {title}
               </a>
             ) : (
-              <span className="ctp:font-bold ctp:text-text">{title}</span>
+              <span title={fullTitle} className={titleClass}>
+                {title}
+              </span>
             )}
-            {badges}
+            {badges && (
+              <span className="ctp:flex ctp:shrink-0 ctp:items-center ctp:gap-1.5">{badges}</span>
+            )}
           </div>
           {description && <p className="ctp:mt-1 ctp:text-sm ctp:text-subtext0">{description}</p>}
         </div>

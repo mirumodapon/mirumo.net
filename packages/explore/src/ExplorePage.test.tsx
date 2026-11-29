@@ -154,6 +154,7 @@ describe('ExplorePage', () => {
   it('shows a markdown item without a body or url as a card without a link', () => {
     const plain = { slug: 'plain', name: 'Plain' }
     const html = renderToStaticMarkup(<ExplorePage config={config} content={[plain]} />)
-    expect(html).toMatch(/<span class="[^"]*ctp:font-bold[^"]*">Plain<\/span>/)
+    expect(html).toMatch(/<span [^>]*class="[^"]*ctp:font-bold[^"]*">Plain<\/span>/)
+    expect(html).not.toMatch(/<a [^>]*>Plain<\/a>/)
   })
 })

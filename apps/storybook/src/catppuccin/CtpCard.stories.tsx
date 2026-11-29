@@ -39,3 +39,10 @@ export const WithBadgesAndTags: Story = {
 export const WithoutLink: Story = { args: { href: undefined } }
 
 export const WithoutIcon: Story = { args: { icon: undefined } }
+
+export const LongTitle: Story = {
+  args: {
+    title: '一個名字非常非常非常長的項目，長到一行放不下 Very Long Title',
+    badges: <CtpBadge color="green">NEW</CtpBadge>,
+  },
+}
