@@ -8,6 +8,7 @@ type Target = { name: string; output: string; path: string }
 export const targets: Target[] = [
   { name: '@mirumo/home', output: 'apps/home/dist', path: '' },
   { name: '@mirumo/apps-list', output: 'apps/apps-list/dist', path: 'apps' },
+  { name: '@mirumo/sm', output: 'apps/sm/dist', path: 'sm' },
   { name: '@mirumo/storybook', output: 'apps/storybook/storybook-static', path: 'storybook' },
 ]
 

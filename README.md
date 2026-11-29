@@ -4,6 +4,7 @@
 
 - **首頁**：GitHub Pages 網站根目錄 `/`
 - **Apps 清單**：`/apps/`
+- **大字訊息**：`/sm/`
 - **Storybook**：`/storybook/`
 
 ## 專案結構
@@ -251,6 +252,7 @@ GitHub Actions（`.github/workflows/`）：
 | ------------- | --------- |
 | `/`           | 首頁      |
 | `/apps/`      | Apps 清單 |
+| `/sm/`        | 大字訊息  |
 | `/storybook/` | Storybook |
 
 ```sh
