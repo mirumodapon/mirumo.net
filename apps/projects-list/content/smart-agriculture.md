@@ -22,12 +22,12 @@ catalog: 學校專案
 
 ## 架構
 
-| 部分 | 技術 |
-| --- | --- |
-| 前端 | React、Chakra UI、TanStack Query、ApexCharts、i18next，以 Vite 建置 |
-| 後端 | Express、Sequelize、MySQL、Socket.IO |
-| 裝置通訊 | 內建 MQTT broker（Aedes），接收感測裝置的資料 |
-| AI | PyTorch 的 LSTM 模型，由後端呼叫 Python 腳本進行分類 |
+| 部分     | 技術                                                                |
+| -------- | ------------------------------------------------------------------- |
+| 前端     | React、Chakra UI、TanStack Query、ApexCharts、i18next，以 Vite 建置 |
+| 後端     | Express、Sequelize、MySQL、Socket.IO                                |
+| 裝置通訊 | 內建 MQTT broker（Aedes），接收感測裝置的資料                       |
+| AI       | PyTorch 的 LSTM 模型，由後端呼叫 Python 腳本進行分類                |
 
 前端與後端分成兩個 repository 開發。
 

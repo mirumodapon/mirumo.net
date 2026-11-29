@@ -17,11 +17,11 @@ catalog: 學校專案
 
 ## 技術
 
-| 部分 | 技術 |
-| --- | --- |
-| 前端 | Vue 3、Vue Router、Vuex，以 Vite 建置 |
-| 後端 | Express、Passport、JWT、express-fileupload |
-| 資料庫 | MariaDB |
+| 部分   | 技術                                       |
+| ------ | ------------------------------------------ |
+| 前端   | Vue 3、Vue Router、Vuex，以 Vite 建置      |
+| 後端   | Express、Passport、JWT、express-fileupload |
+| 資料庫 | MariaDB                                    |
 
 前端與後端是兩個獨立的 repository，由一個主 repository 以 git submodule 組合。
 
