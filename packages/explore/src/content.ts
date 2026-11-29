@@ -76,6 +76,10 @@ export async function contentModule(
   for (const [index, file] of files.entries()) {
     const { data, content } = parseFrontmatter(await readFile(file, 'utf8'))
     const meta = toContentMeta(file, data)
+    if (!content.trim()) {
+      items.push(`  ${JSON.stringify(meta)}`)
+      continue
+    }
     const { html, assets } = await renderer.render(content)
     const names = assets.map((asset, assetIndex) => {
       const name = `asset${index}_${assetIndex}`

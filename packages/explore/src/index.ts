@@ -16,6 +16,7 @@ export type {
   AppEntry,
   AppFilter,
   CatalogSection,
+  ContentEntry,
   ContentItem,
   ExploreCompare,
   ExploreItem,

@@ -143,4 +143,17 @@ describe('ExplorePage', () => {
     expect(html).toContain('工具')
     expect(html).not.toContain('遊戲')
   })
+
+  it('links a markdown item without a body straight to its url', () => {
+    const link = { slug: 'link', name: 'Link', url: 'https://link.test' }
+    const html = renderToStaticMarkup(<ExplorePage config={config} content={[link]} />)
+    expect(html).toContain('href="https://link.test"')
+    expect(html).not.toContain('?item=link')
+  })
+
+  it('shows a markdown item without a body or url as a card without a link', () => {
+    const plain = { slug: 'plain', name: 'Plain' }
+    const html = renderToStaticMarkup(<ExplorePage config={config} content={[plain]} />)
+    expect(html).toMatch(/<span class="[^"]*ctp:font-bold[^"]*">Plain<\/span>/)
+  })
 })

@@ -16,6 +16,10 @@ beforeAll(async () => {
     '---\nname: Guide\ntags: [文件]\norder: 1\n---\n# Hello\n\n![cover](./img/cover.png)\n',
   )
   await writeFile(path.join(dir, 'content', 'notes.md'), 'Just text\n')
+  await writeFile(
+    path.join(dir, 'content', 'link.md'),
+    '---\nname: Link\nurl: https://link.test\n---\n\n  \n',
+  )
   await writeFile(path.join(dir, 'content', 'skip.txt'), 'not markdown')
   renderer = await createMarkdown()
 })
@@ -25,7 +29,7 @@ afterAll(() => rm(dir, { recursive: true, force: true }))
 describe('listContent', () => {
   it('lists the markdown files by name', async () => {
     const files = await listContent(path.join(dir, 'content'))
-    expect(files.map((file) => path.basename(file))).toEqual(['guide.md', 'notes.md'])
+    expect(files.map((file) => path.basename(file))).toEqual(['guide.md', 'link.md', 'notes.md'])
   })
   it('is empty when the folder does not exist', async () => {
     expect(await listContent(path.join(dir, 'missing'))).toEqual([])
@@ -69,11 +73,16 @@ describe('toContentMeta', () => {
 describe('contentModule', () => {
   it('exports one item per file and imports relative images', async () => {
     const { code, files } = await contentModule(path.join(dir, 'content'), renderer)
-    expect(files).toHaveLength(2)
+    expect(files).toHaveLength(3)
     const cover = path.join(dir, 'content', 'img', 'cover.png').split(path.sep).join('/')
     expect(code).toContain(`import asset0_0 from ${JSON.stringify(cover)}`)
     expect(code).toContain('"slug":"guide","name":"Guide","tags":["文件"],"order":1')
     expect(code).toMatch(/<img src=\\"" \+ asset0_0 \+ "\\" alt=\\"cover\\"/)
     expect(code).toContain('"slug":"notes","name":"notes"')
+  })
+
+  it('leaves out the html of a file with an empty body so the item links to its url', async () => {
+    const { code } = await contentModule(path.join(dir, 'content'), renderer)
+    expect(code).toContain('  {"slug":"link","name":"Link","url":"https://link.test"},')
   })
 })

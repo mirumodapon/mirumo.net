@@ -346,7 +346,8 @@ url: https://example.com
 內文……
 ```
 
-- **欄位**：跟 `apps.config.ts` 的項目相同，都可以省略；沒有 `name` 時用檔名。`url` 會變成內容頁右上角的「開啟網站」。欄位型別寫錯時，build 會停下來並指出檔案與欄位。
+- **欄位**：跟 `apps.config.ts` 的項目相同，都可以省略；沒有 `name` 時用檔名。`url` 會變成內容頁右上角的「開啟網站」。
+- **沒有內文**：frontmatter 以外是空白時，不產生內容頁，卡片直接連到 `url`，跟 `apps.config.ts` 的項目一樣；連 `url` 都沒有時，卡片不可點。欄位型別寫錯時，build 會停下來並指出檔案與欄位。
 - **語法**：由 `@mirumo/markdown` 在 build 時轉成 HTML，瀏覽器不會載入 markdown-it 與 Shiki。支援的語法見下方的 `@mirumo/markdown`。
 - **元件**：markdown 裡可以直接寫 `<CtpBadge color="green">NEW</CtpBadge>` 這類元件。預設可用 `CtpBadge`、`CtpButton`、`CtpCard`、`CtpEmptyState`、`CtpIcon`、`CtpTag`，其他元件用 `apps.config.ts` 的 `components` 加入。
 - **圖片**：`![](./img/cover.png)` 這類相對路徑由 Vite 打包；`![](a.png =300x200)` 指定尺寸；所有圖片都會延遲載入。

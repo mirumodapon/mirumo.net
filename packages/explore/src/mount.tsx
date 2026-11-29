@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { ContentItem } from './apps'
+import type { ContentEntry } from './apps'
 import type { ExploreConfig } from './config'
 import { ExplorePage } from './ExplorePage'
 import { readFilter } from './urlState'
@@ -8,7 +8,7 @@ import './index.css'
 
 export function mountExplore(
   config: ExploreConfig,
-  content: readonly ContentItem[] = [],
+  content: readonly ContentEntry[] = [],
   root = document.getElementById('root')!,
 ) {
   createRoot(root).render(

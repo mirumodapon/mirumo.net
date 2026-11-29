@@ -8,7 +8,7 @@ import {
   groupByCatalog,
   hasContent,
   sortApps,
-  type ContentItem,
+  type ContentEntry,
   type ExploreItem,
 } from './apps'
 import { defaultComponents } from './components'
@@ -19,7 +19,7 @@ import { readFilter, writeFilter, type ExploreLocation } from './urlState'
 
 export type ExplorePageProps = {
   config: ExploreConfig
-  content?: readonly ContentItem[]
+  content?: readonly ContentEntry[]
   initialFilter?: ExploreLocation
 }
 

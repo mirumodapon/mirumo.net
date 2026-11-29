@@ -21,7 +21,9 @@ export type ExploreItem = Omit<AppEntry, 'url'> & {
   html?: string
 }
 
-export type ContentItem = ExploreItem & { slug: string; html: string }
+export type ContentEntry = ExploreItem & { slug: string }
+
+export type ContentItem = ContentEntry & { html: string }
 
 export function hasContent(item: ExploreItem): item is ContentItem {
   return item.slug !== undefined && item.html !== undefined
