@@ -81,3 +81,16 @@ export const Labels: Story = {
 }
 
 export const Item: Story = { args: { initialFilter: { query: '', tags: [], item: 'guide' } } }
+
+export const Catalogs: Story = {
+  args: {
+    config: {
+      ...config,
+      apps: config.apps.map((app) => ({
+        ...app,
+        catalog: app.tags?.includes('工具') ? '工具' : undefined,
+      })),
+    },
+    content: content.map((item) => ({ ...item, catalog: '文件' })),
+  },
+}
