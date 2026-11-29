@@ -1,4 +1,4 @@
-import type { RefObject } from 'react'
+import { Dialog } from '@mirumo/feat-ui'
 import { ColorField } from './ColorField'
 import { langNames, langs, type Lang, type Labels } from './i18n'
 import type { Message } from './query'
@@ -6,14 +6,16 @@ import type { Message } from './query'
 const field = 'rounded-lg border border-neutral-300 px-3 py-2 text-sm'
 
 export function SettingsDialog({
-  ref,
+  open,
+  onClose,
   message,
   onChange,
   lang,
   labels,
   onLangChange,
 }: {
-  ref: RefObject<HTMLDialogElement | null>
+  open: boolean
+  onClose: () => void
   message: Message
   onChange: (message: Message) => void
   lang: Lang
@@ -21,8 +23,10 @@ export function SettingsDialog({
   onLangChange: (lang: Lang) => void
 }) {
   return (
-    <dialog
-      ref={ref}
+    <Dialog
+      open={open}
+      onClose={onClose}
+      closeOnBackdrop
       aria-labelledby="settings-title"
       className="m-auto w-80 max-w-[calc(100vw-2rem)] rounded-xl bg-white p-6 text-neutral-900 shadow-xl backdrop:bg-black/40"
     >
@@ -91,6 +95,6 @@ export function SettingsDialog({
           {labels.done}
         </button>
       </form>
-    </dialog>
+    </Dialog>
   )
 }

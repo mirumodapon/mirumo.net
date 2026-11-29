@@ -1,6 +1,6 @@
 import { FitText } from '@mirumo/feat-ui'
 import { useNow } from '@mirumo/react-hooks'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { labels, langStorageKey, type Lang } from './i18n'
 import { readMessage, writeMessage } from './query'
 import { SettingsDialog } from './SettingsDialog'
@@ -10,7 +10,7 @@ export function App({ search, lang: initialLang }: { search: string; lang: Lang 
   const [message, setMessage] = useState(() => readMessage(search))
   const [lang, setLang] = useState(initialLang)
   const [editing, setEditing] = useState(false)
-  const settings = useRef<HTMLDialogElement>(null)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const t = labels[lang]
 
   const live = Boolean(message.tokens) && !editing && hasTokens(message.text)
@@ -47,14 +47,15 @@ export function App({ search, lang: initialLang }: { search: string; lang: Lang 
           type="button"
           aria-label={t.settings}
           title={t.settings}
-          onClick={() => settings.current?.showModal()}
+          onClick={() => setSettingsOpen(true)}
           className="cursor-pointer text-[30px] text-inherit opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
         >
           <i className="ti ti-settings" aria-hidden />
         </button>
       </div>
       <SettingsDialog
-        ref={settings}
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
         message={message}
         onChange={setMessage}
         lang={lang}

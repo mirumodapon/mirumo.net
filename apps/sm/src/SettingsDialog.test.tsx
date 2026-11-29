@@ -6,7 +6,8 @@ import { SettingsDialog } from './SettingsDialog'
 const render = (color?: string, background?: string) =>
   renderToStaticMarkup(
     <SettingsDialog
-      ref={{ current: null }}
+      open={false}
+      onClose={() => {}}
       message={{ text: '', color, background }}
       onChange={() => {}}
       lang="zh-Hant"
