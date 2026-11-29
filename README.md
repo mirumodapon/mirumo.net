@@ -3,6 +3,7 @@
 一個街機風格的個人首頁，以及它使用的 UI 元件庫。
 
 - **首頁**：GitHub Pages 網站根目錄 `/`
+- **Apps 清單**：`/apps/`
 - **Storybook**：`/storybook/`
 
 ## 專案結構
@@ -12,6 +13,7 @@
 | 路徑                 | 套件                | 內容                        |
 | -------------------- | ------------------- | --------------------------- |
 | `apps/home`          | `@mirumo/home`      | 首頁（Vite + React）        |
+| `apps/apps-list`     | `@mirumo/apps-list` | Apps 清單（Vite + React）   |
 | `apps/storybook`     | `@mirumo/storybook` | 元件展示與文件              |
 | `packages/arcade-ui` | `@mirumo/arcade-ui` | 街機風格的 React 元件與樣式 |
 
@@ -24,6 +26,9 @@ pnpm install
 
 # 首頁，打開 http://localhost:5173
 pnpm --filter @mirumo/home dev
+
+# Apps 清單，打開 http://localhost:5174
+pnpm --filter @mirumo/apps-list dev
 
 # Storybook，打開 http://localhost:6006
 pnpm --filter @mirumo/storybook dev
@@ -39,6 +44,7 @@ pnpm typecheck       # 所有套件的 TypeScript 檢查
 pnpm test            # 所有套件的測試（Vitest）
 
 pnpm --filter @mirumo/home build        # 輸出到 apps/home/dist/
+pnpm --filter @mirumo/apps-list build   # 輸出到 apps/apps-list/dist/
 pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-static/
 ```
 
@@ -160,3 +166,23 @@ GitHub Actions（`.github/workflows/`）：
 - **地名資料**：© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors，透過 Nominatim 取得。
 - **Icon**：[Tabler Icons](https://tabler.io/icons)（MIT）。
 - **字型**：Press Start 2P、Noto Sans TC（SIL Open Font License）。
+
+## Apps 清單
+
+**內容**：清單寫在 `apps/apps-list/apps.config.ts`，每個 app 有名稱、網址、說明、[Tabler](https://tabler.io/icons) 圖示、標籤與 badge。
+
+```ts
+{
+  name: 'Avalon',
+  url: 'https://avalon.mirumo.net',
+  icon: 'swords',
+  description: '阿瓦隆桌遊的輔助工具',
+  tags: ['工具', '遊戲'],
+  badges: ['NEW', { label: 'v2', color: 'sapphire' }],
+}
+```
+
+- **搜尋**：比對名稱、說明、網址、標籤與 badge，不分大小寫；用空白分開的每個字都要符合。
+- **標籤**：可以多選，只顯示同時帶有所有選取標籤的 app。搜尋與標籤會寫進網址（`?q=…&tag=…`），可以直接分享。
+- **Badge**：`NEW`、`BETA`、`WIP`、`HOT`、`DEPRECATED` 有預設顏色，其他文字是 mauve；也可以用 `{ label, color }` 指定 Catppuccin 的任一個 accent 色。
+- **主題**：[Catppuccin](https://catppuccin.com/)，亮色 Latte、暗色 Mocha。預設跟隨系統，右上角可以切換，選擇存在 localStorage。
