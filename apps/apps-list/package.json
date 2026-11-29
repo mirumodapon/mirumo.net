@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fontsource/noto-sans-tc": "catalog:",
+    "@mirumo/feat-ui": "workspace:*",
     "@tabler/icons-webfont": "catalog:",
     "clsx": "catalog:",
     "react": "catalog:",

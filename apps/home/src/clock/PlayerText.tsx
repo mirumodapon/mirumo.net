@@ -1,5 +1,5 @@
+import { useNow } from '@mirumo/feat-ui'
 import { greetingFor } from './greeting'
-import { useNow } from './useNow'
 
 export function PlayerText({ text }: { text: string }) {
   const now = useNow()

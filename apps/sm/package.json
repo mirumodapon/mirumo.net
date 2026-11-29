@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@mirumo/feat-ui": "workspace:*",
     "@tabler/icons-webfont": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"

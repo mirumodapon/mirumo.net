@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatClock, msUntilNextSecond } from './format'
+import { formatClock } from './format'
 
 describe('formatClock', () => {
   it('zero-pads hours, minutes and seconds', () => {
@@ -22,14 +22,5 @@ describe('formatClock', () => {
       formatClock(new Date(2026, 10, d)).date.slice(-3),
     )
     expect(names).toEqual(['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'])
-  })
-})
-
-describe('msUntilNextSecond', () => {
-  it('waits for the rest of the current second', () => {
-    expect(msUntilNextSecond(1_700_000_000_250)).toBe(750)
-  })
-  it('waits a full second on an exact boundary', () => {
-    expect(msUntilNextSecond(1_700_000_000_000)).toBe(1000)
   })
 })

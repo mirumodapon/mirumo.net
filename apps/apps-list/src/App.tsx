@@ -1,8 +1,8 @@
+import { useThemeMode } from '@mirumo/feat-ui'
 import { useEffect, useMemo, useState } from 'react'
 import { AppCard } from './AppCard'
 import { countTags, filterApps, type AppEntry, type AppFilter } from './apps'
 import { TagFilter } from './TagFilter'
-import { useTheme } from './theme'
 import { ThemeToggle } from './ThemeToggle'
 import { writeFilter } from './urlState'
 
@@ -11,7 +11,7 @@ export type AppProps = { apps: readonly AppEntry[]; initialFilter?: AppFilter }
 export function App({ apps, initialFilter = { query: '', tags: [] } }: AppProps) {
   const [query, setQuery] = useState(initialFilter.query)
   const [tags, setTags] = useState<readonly string[]>(initialFilter.tags)
-  const [theme, setTheme] = useTheme()
+  const [theme, setTheme] = useThemeMode('apps-list:theme')
 
   const visible = useMemo(() => filterApps(apps, { query, tags }), [apps, query, tags])
   const tagCounts = useMemo(() => countTags(apps, visible), [apps, visible])

@@ -1,10 +1,10 @@
+import { useHash } from '@mirumo/feat-ui'
 import { useState } from 'react'
 import { App } from './App'
 import { SettingsButton } from './settings/SettingsButton'
 import { SettingsDialog } from './settings/SettingsDialog'
 import { useSettings, type SettingsStore } from './settings/store'
 import { formatStage, nextStage, parseStage } from './workspace/stage'
-import { useHash } from './workspace/useHash'
 
 export function Root({ store }: { store: SettingsStore }) {
   const settings = useSettings(store)

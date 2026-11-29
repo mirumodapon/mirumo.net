@@ -1,6 +1,6 @@
+import { useNow } from '@mirumo/feat-ui'
 import { clsx } from 'clsx'
 import { formatClock } from './format'
-import { useNow } from './useNow'
 
 export type ClockSize = 'panel' | 'hero'
 

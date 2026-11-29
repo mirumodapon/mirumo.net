@@ -11,7 +11,3 @@ export function formatClock(now: Date): ClockParts {
     date: `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}  ${weekdays[now.getDay()]}`,
   }
 }
-
-export function msUntilNextSecond(nowMs: number): number {
-  return 1000 - (nowMs % 1000)
-}
