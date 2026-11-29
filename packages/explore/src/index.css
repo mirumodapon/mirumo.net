@@ -167,23 +167,33 @@
 .explore-markdown .shiki,
 .explore-markdown .shiki span {
   color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .explore-markdown .shiki,
   :root:not([data-theme='light']) .explore-markdown .shiki span {
     color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style);
+    font-weight: var(--shiki-dark-font-weight);
+    font-style: var(--shiki-dark-font-style);
+    font-weight: var(--shiki-dark-font-weight);
   }
 }
 
 [data-theme='dark'] .explore-markdown .shiki,
 [data-theme='dark'] .explore-markdown .shiki span {
   color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
 }
 
 [data-theme='light'] .explore-markdown .shiki,
 [data-theme='light'] .explore-markdown .shiki span {
   color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
 }
 
 /* GitHub alerts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] */
