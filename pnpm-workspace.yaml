@@ -39,3 +39,5 @@ catalog:
 
 allowBuilds:
   esbuild: false
+
+stream: true

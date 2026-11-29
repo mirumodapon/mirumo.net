@@ -69,6 +69,8 @@ pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-sta
 
 套件版本統一定義在 `pnpm-workspace.yaml` 的 `catalog`，各個 `package.json` 裡只寫 `catalog:`。
 
+`pnpm-workspace.yaml` 設了 `stream: true`：`pnpm -r build`、`pnpm test` 這類遞迴指令會把每個套件的輸出逐行印出（前面加上套件路徑），不會像預設那樣在終端機上原地重繪、只留下摘要。
+
 ## 首頁
 
 ### Workspace
