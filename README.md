@@ -4,6 +4,7 @@
 
 - **首頁**：GitHub Pages 網站根目錄 `/`
 - **Apps 清單**：`/apps/`
+- **專案清單**：`/projects/`
 - **大字訊息**：`/sm/`
 - **Storybook**：`/storybook/`
 
@@ -15,6 +16,7 @@
 | ------------------------ | ----------------------- | ---------------------------------- |
 | `apps/home`              | `@mirumo/home`          | 首頁（Vite + React）               |
 | `apps/apps-list`         | `@mirumo/apps-list`     | Apps 清單（Vite + React）          |
+| `apps/projects-list`     | `@mirumo/projects-list` | 專案清單（Vite + React）           |
 | `apps/sm`                | `@mirumo/sm`            | 全螢幕大字訊息（Vite + React）     |
 | `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                     |
 | `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式        |
@@ -37,6 +39,9 @@ pnpm --filter @mirumo/home dev
 # Apps 清單，打開 http://localhost:5174
 pnpm --filter @mirumo/apps-list dev
 
+# 專案清單，打開 http://localhost:5175
+pnpm --filter @mirumo/projects-list dev
+
 # 大字訊息，打開 http://localhost:5174（被占用時 Vite 會改用下一個 port，以終端機顯示的網址為準）
 pnpm --filter @mirumo/sm dev
 
@@ -55,6 +60,7 @@ pnpm test            # 所有套件的測試（Vitest）
 
 pnpm --filter @mirumo/home build        # 輸出到 apps/home/dist/
 pnpm --filter @mirumo/apps-list build   # 輸出到 apps/apps-list/dist/
+pnpm --filter @mirumo/projects-list build  # 輸出到 apps/projects-list/dist/
 pnpm --filter @mirumo/sm build          # 輸出到 apps/sm/dist/
 pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-static/
 ```
@@ -252,6 +258,7 @@ GitHub Actions（`.github/workflows/`）：
 | ------------- | --------- |
 | `/`           | 首頁      |
 | `/apps/`      | Apps 清單 |
+| `/projects/`  | 專案清單  |
 | `/sm/`        | 大字訊息  |
 | `/storybook/` | Storybook |
 
