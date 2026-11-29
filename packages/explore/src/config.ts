@@ -1,6 +1,6 @@
 import type { CtpThemeLabels } from '@mirumo/catppuccin-ui'
 import type { MarkdownComponents } from '@mirumo/markdown/react'
-import type { AppEntry } from './apps'
+import type { AppEntry, ExploreSort } from './apps'
 
 export type ExploreLabels = {
   searchPlaceholder: string
@@ -22,6 +22,7 @@ export type ExploreConfig = {
   subtitle?: string
   documentTitle?: string
   apps: AppEntry[]
+  sort?: ExploreSort
   labels?: ExploreLabelsInput
   components?: MarkdownComponents
 }

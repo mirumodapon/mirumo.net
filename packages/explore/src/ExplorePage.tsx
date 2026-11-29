@@ -37,8 +37,8 @@ export function ExplorePage({
     [config.components],
   )
   const items = useMemo(
-    () => sortApps<ExploreItem>([...config.apps, ...content]),
-    [config.apps, content],
+    () => sortApps<ExploreItem>([...config.apps, ...content], config.sort),
+    [config.apps, content, config.sort],
   )
   const [query, setQuery] = useState(initialFilter.query)
   const [tags, setTags] = useState<readonly string[]>(initialFilter.tags)

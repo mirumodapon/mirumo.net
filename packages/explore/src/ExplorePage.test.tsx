@@ -58,13 +58,23 @@ describe('ExplorePage', () => {
     name: 'Guide',
     description: '使用說明',
     tags: ['文件'],
-    order: 0,
+    order: 1,
     url: 'https://guide.test',
     html: '<h2>Start</h2><p><CtpBadge color="green">NEW</CtpBadge></p>',
   }
 
+  it('sorts by name unless the config picks another order', () => {
+    const byName = renderToStaticMarkup(<ExplorePage config={config} />)
+    expect(byName.indexOf('Avalon')).toBeLessThan(byName.indexOf('Blog'))
+    expect(byName.indexOf('Blog')).toBeLessThan(byName.indexOf('Travel Billing'))
+    const asWritten = renderToStaticMarkup(<ExplorePage config={{ ...config, sort: 'order' }} />)
+    expect(asWritten.indexOf('Blog')).toBeLessThan(asWritten.indexOf('Avalon'))
+  })
+
   it('lists markdown items in order and links them to their page', () => {
-    const html = renderToStaticMarkup(<ExplorePage config={config} content={[guide]} />)
+    const html = renderToStaticMarkup(
+      <ExplorePage config={{ ...config, sort: 'order' }} content={[guide]} />,
+    )
     expect(html.indexOf('Guide')).toBeLessThan(html.indexOf('Blog'))
     expect(html).toContain('href="?item=guide"')
     expect(html).toContain(`${total + 1} / ${total + 1}`)

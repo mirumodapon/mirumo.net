@@ -1,4 +1,6 @@
 export {
+  compareByName,
+  compareByOrder,
   countTags,
   filterApps,
   groupByCatalog,
@@ -15,7 +17,9 @@ export type {
   AppFilter,
   CatalogSection,
   ContentItem,
+  ExploreCompare,
   ExploreItem,
+  ExploreSort,
   ResolvedBadge,
   TagCount,
 } from './apps'

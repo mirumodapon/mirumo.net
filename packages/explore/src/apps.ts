@@ -89,8 +89,29 @@ export function countTags(
   return [...counts].map(([tag, count]) => ({ tag, count }))
 }
 
-export function sortApps<T extends ExploreItem>(apps: readonly T[]): T[] {
-  return [...apps].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
+export type ExploreCompare<T extends ExploreItem = ExploreItem> = (a: T, b: T) => number
+
+export type ExploreSort<T extends ExploreItem = ExploreItem> = 'name' | 'order' | ExploreCompare<T>
+
+const nameCollator = new Intl.Collator('zh-Hant', { numeric: true, sensitivity: 'base' })
+
+export const compareByName: ExploreCompare = (a, b) => nameCollator.compare(a.name, b.name)
+
+function orderRank(order: number | undefined): number {
+  if (!order) return 1
+  return order > 0 ? 0 : 2
+}
+
+export const compareByOrder: ExploreCompare = (a, b) =>
+  orderRank(a.order) - orderRank(b.order) || (a.order ?? 0) - (b.order ?? 0)
+
+export function sortApps<T extends ExploreItem>(
+  apps: readonly T[],
+  sort: ExploreSort<T> = 'name',
+): T[] {
+  const compare: ExploreCompare<T> =
+    sort === 'name' ? compareByName : sort === 'order' ? compareByOrder : sort
+  return [...apps].sort(compare)
 }
 
 export type CatalogSection<T extends ExploreItem> = { catalog?: string; items: T[] }

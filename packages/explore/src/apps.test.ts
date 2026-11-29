@@ -97,13 +97,40 @@ describe('url state', () => {
 })
 
 describe('sortApps', () => {
-  it('puts lower order first and keeps unordered apps after them in their own order', () => {
-    const a = { name: 'a', url: '#' }
-    const b = { name: 'b', url: '#', order: 2 }
-    const c = { name: 'c', url: '#' }
-    const d = { name: 'd', url: '#', order: -1 }
-    const e = { name: 'e', url: '#', order: 2 }
-    expect(sortApps([a, b, c, d, e]).map((app) => app.name)).toEqual(['d', 'b', 'e', 'a', 'c'])
+  it('sorts by name by default, comparing numbers by value and ignoring case', () => {
+    const names = ['b', 'App 10', 'a', 'App 2', 'B 1']
+    const apps = names.map((name) => ({ name, url: '#' }))
+    expect(sortApps(apps).map((app) => app.name)).toEqual(['a', 'App 2', 'App 10', 'b', 'B 1'])
+  })
+
+  it('takes a custom compare function', () => {
+    const apps = ['a', 'c', 'b'].map((name) => ({ name, url: '#' }))
+    const byNameDescending = (x: AppEntry, y: AppEntry) => y.name.localeCompare(x.name)
+    expect(sortApps(apps, byNameDescending).map((app) => app.name)).toEqual(['c', 'b', 'a'])
+  })
+
+  it('puts positive order first, then unordered apps, then negative order', () => {
+    const app = (name: string, order?: number) => ({ name, url: '#', order })
+    const apps = [
+      app('none-1'),
+      app('last', -1),
+      app('second', 2),
+      app('zero', 0),
+      app('before-last', -2),
+      app('first', 1),
+      app('none-2'),
+      app('also-second', 2),
+    ]
+    expect(sortApps(apps, 'order').map((item) => item.name)).toEqual([
+      'first',
+      'second',
+      'also-second',
+      'none-1',
+      'zero',
+      'none-2',
+      'before-last',
+      'last',
+    ])
   })
 })
 

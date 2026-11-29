@@ -285,6 +285,7 @@ export default defineExplore({
   title: 'Apps',
   subtitle: 'Mirumo 的應用',
   documentTitle: 'APPS · MIRUMO.NET',
+  sort: 'name',
   labels: { empty: '找不到符合的 app' },
   apps: [/* … */],
 })
@@ -304,7 +305,16 @@ export default defineExplore({
 }
 ```
 
-- **順序**：`order` 數字小的排前面；沒有 `order` 的排在有的後面，彼此維持原本的順序。
+- **排序**：預設依名稱排序（數字依大小比較，例如 `App 2` 在 `App 10` 前面；不分大小寫；中文用繁體中文的排序規則）。設定檔的 `sort` 可以換成其他方式：
+
+  | `sort`                  | 排序方式                                                                                                                                                                                                         |
+  | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `'name'`（預設）        | 依名稱                                                                                                                                                                                                           |
+  | `'order'`               | 依 `order` 分成三段：`order > 0` 在最前面，接著是沒有 `order`（或 `0`）的項目，`order < 0` 在最後；每段內數字小的排前面，所以 `-1` 是最後一個。沒有 `order` 的項目維持寫在設定檔（再來是 `content/` 檔名）的順序 |
+  | 函式 `(a, b) => number` | 自訂，例如 `(a, b) => (b.order ?? 0) - (a.order ?? 0)`                                                                                                                                                           |
+
+  `content/` 的項目跟設定檔的項目一起排序；catalog section 的先後也跟著排序結果。
+
 - **分類**：`catalog` 相同的項目放在同一個 section，以 catalog 名稱當標題，後面附上數量。沒有 `catalog` 的項目放在最上方、沒有標題的 section；其他 section 的先後依它的第一個項目在排序後的位置。搜尋與標籤篩選後，空的 section 會隱藏，catalog 名稱也能被搜尋。
 
 - **搜尋**：比對名稱、說明、網址、標籤與 badge，不分大小寫；用空白分開的每個字都要符合。
@@ -323,7 +333,7 @@ description: 第一次使用前先看
 icon: book
 tags: [文件]
 badges: [NEW]
-order: 0
+order: 1
 catalog: 文件
 url: https://example.com
 ---
