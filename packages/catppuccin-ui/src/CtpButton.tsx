@@ -29,7 +29,7 @@ export function CtpButton({
     <button
       type={type}
       className={clsx(
-        'ctp:flex ctp:cursor-pointer ctp:items-center ctp:gap-1.5 ctp:text-sm ctp:transition',
+        'ctp:inline-flex ctp:cursor-pointer ctp:items-center ctp:gap-1.5 ctp:text-sm ctp:transition',
         variants[variant],
         className,
       )}

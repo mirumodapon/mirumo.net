@@ -39,7 +39,7 @@ export function CtpTag({
       type={type}
       aria-pressed={selected}
       className={clsx(
-        'ctp:flex ctp:cursor-pointer ctp:items-center ctp:rounded-full ctp:transition ctp:disabled:cursor-default ctp:disabled:opacity-40',
+        'ctp:inline-flex ctp:cursor-pointer ctp:items-center ctp:rounded-full ctp:transition ctp:disabled:cursor-default ctp:disabled:opacity-40',
         style.base,
         selected ? style.on : style.off,
         className,
