@@ -268,6 +268,6 @@ export default defineExplore({
 - **Badge**：`NEW`、`BETA`、`WIP`、`HOT`、`DEPRECATED` 有預設顏色，其他文字是 mauve；也可以用 `{ label, color }` 指定 Catppuccin 的任一個 accent 色。
 - **主題**：[Catppuccin](https://catppuccin.com/)（`@mirumo/catppuccin-ui`），亮色 Latte、暗色 Mocha。預設跟隨系統，右上角可以切換，選擇存在 localStorage 的 `explore:theme`。
 
-**再做一個清單**：複製 `apps/apps-list` 整個資料夾，改 `package.json` 的 `name` 與 `apps.config.ts` 就好。`index.html`、`vite.config.ts`、`tsconfig.json` 每個清單都一樣，不用改。
+**再做一個清單**：一個清單只需要四個檔案：`apps.config.ts`、`package.json`、`tsconfig.json`、`vite.config.ts`。複製 `apps/apps-list` 整個資料夾，改 `package.json` 的 `name` 與 `apps.config.ts` 就好；`vite.config.ts` 與 `tsconfig.json` 每個清單都一樣，不用改。
 
-**打包**：`vite.config.ts` 只有一行，沿用 `@mirumo/explore/vite` 的設定。裡面的 `explore()` plugin 會讀 `apps.config.ts` 產生進入點，並在 HTML 加上啟動 script 與避免主題閃爍的 script，所以 `index.html` 不需要寫任何 script。要自己組 Vite 設定時，可以單獨 `import { explore } from '@mirumo/explore/vite'`，用 `explore({ config: 'other.config.ts' })` 指定別的設定檔。
+**打包**：`vite.config.ts` 只有一行，沿用 `@mirumo/explore/vite` 的設定。裡面的 `explore()` plugin 會讀 `apps.config.ts` 產生進入點，並在 HTML 加上啟動 script 與避免主題閃爍的 script，連 `index.html` 也由它提供：build 時作為虛擬的進入點，dev server 時由 middleware 回傳，所以清單資料夾裡不需要 `index.html`。要自己組 Vite 設定時，可以單獨 `import { explore } from '@mirumo/explore/vite'`，用 `explore({ config: 'other.config.ts' })` 指定別的設定檔。
