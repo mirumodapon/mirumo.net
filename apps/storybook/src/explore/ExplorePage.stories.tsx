@@ -1,5 +1,6 @@
 import { defineExplore, ExplorePage } from '@mirumo/explore'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { sampleHtml } from '../markdown/sample'
 
 const config = defineExplore({
   title: 'Apps',
@@ -31,10 +32,24 @@ const config = defineExplore({
   ],
 })
 
+const content = [
+  {
+    slug: 'guide',
+    name: '使用指南',
+    description: 'Markdown 項目的範例',
+    icon: 'book',
+    tags: ['文件'],
+    badges: ['NEW'],
+    order: 0,
+    url: 'https://example.com',
+    html: sampleHtml,
+  },
+]
+
 const meta = {
   title: 'Explore/ExplorePage',
   component: ExplorePage,
-  args: { config },
+  args: { config, content },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof ExplorePage>
 
@@ -64,3 +79,5 @@ export const Labels: Story = {
     },
   },
 }
+
+export const Item: Story = { args: { initialFilter: { query: '', tags: [], item: 'guide' } } }

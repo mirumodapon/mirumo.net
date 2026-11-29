@@ -379,6 +379,9 @@ importers:
       '@mirumo/feat-ui':
         specifier: workspace:*
         version: link:../../packages/feat-ui
+      '@mirumo/markdown':
+        specifier: workspace:*
+        version: link:../../packages/markdown
       react:
         specifier: 'catalog:'
         version: 19.3.1

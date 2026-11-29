@@ -13,6 +13,7 @@
     "@mirumo/catppuccin-ui": "workspace:*",
     "@mirumo/explore": "workspace:*",
     "@mirumo/feat-ui": "workspace:*",
+    "@mirumo/markdown": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
