@@ -1,4 +1,5 @@
 import type { CtpThemeLabels } from '@mirumo/catppuccin-ui'
+import type { MarkdownComponents } from '@mirumo/markdown/react'
 import type { AppEntry } from './apps'
 
 export type ExploreLabels = {
@@ -7,6 +8,8 @@ export type ExploreLabels = {
   tags: string
   clearTags: string
   empty: string
+  back: string
+  openLink: string
   theme: CtpThemeLabels
 }
 
@@ -20,6 +23,7 @@ export type ExploreConfig = {
   documentTitle?: string
   apps: AppEntry[]
   labels?: ExploreLabelsInput
+  components?: MarkdownComponents
 }
 
 export const defaultLabels: ExploreLabels = {
@@ -28,6 +32,8 @@ export const defaultLabels: ExploreLabels = {
   tags: '標籤',
   clearTags: '清除標籤',
   empty: '找不到符合的項目',
+  back: '返回列表',
+  openLink: '開啟網站',
   theme: { system: '跟隨系統', light: 'Latte', dark: 'Mocha' },
 }
 

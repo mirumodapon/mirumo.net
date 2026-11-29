@@ -19,6 +19,7 @@
 | `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式        |
 | `packages/catppuccin-ui` | `@mirumo/catppuccin-ui` | Catppuccin 主題的 React 元件與樣式 |
 | `packages/explore`       | `@mirumo/explore`       | 可重複使用的 Apps 清單頁面         |
+| `packages/markdown`      | `@mirumo/markdown`      | markdown-it 設定與 React 顯示元件  |
 | `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 UI hooks      |
 | `packages/react-hooks`   | `@mirumo/react-hooks`   | 與 UI 無關的 React hooks           |
 
@@ -214,6 +215,29 @@ import '@mirumo/catppuccin-ui/index.css'
 
 樣式由 `.storybook/preview.ts` 引用 `@mirumo/arcade-ui/index.css` 與 `@mirumo/catppuccin-ui/index.css`。Storybook 的 Introduction 頁面（`docs/Introduction.mdx`）介紹元件庫本身：元件一覽、顏色、字型與 story 的寫法。
 
+## Markdown `@mirumo/markdown`
+
+markdown-it 的設定與 React 的顯示元件，Markdown 項目用的就是它。
+
+- **`createMarkdown()`**（Node，build 時用）：回傳 `render(source)`，得到 `{ html, assets }`。`assets` 是內文裡的相對路徑圖片，`html` 中對應的位置是 placeholder，由使用端換成打包後的網址。
+- **`parseFrontmatter(source)`**：拆出開頭 `---` 之間的 YAML 與內文。
+- **`MarkdownContent`**（`@mirumo/markdown/react`，瀏覽器用）：把 HTML 轉成 React，遇到註冊過的元件名稱（不分大小寫）就換成該元件。
+
+| 語法          | 寫法                                                                             |
+| ------------- | -------------------------------------------------------------------------------- |
+| HTML          | 直接寫 HTML 標籤                                                                 |
+| 自動連結      | `https://example.com`                                                            |
+| 程式碼上色    | ` ```ts `，Shiki 的 Catppuccin Latte / Mocha，跟著亮暗切換；不認得的語言當純文字 |
+| 下標、上標    | `H~2~O`、`x^2^`                                                                  |
+| 插入、標記    | `++插入++`、`==標記==`                                                           |
+| 元件          | `<CtpBadge color="green">NEW</CtpBadge>`                                         |
+| 圖片          | `![](./a.png)` 打包、`![](a.png =300x200)` 指定尺寸，一律 `loading="lazy"`       |
+| GitHub 提示框 | `> [!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]`                |
+| HackMD 提示框 | `:::success`、`:::info`、`:::warning`、`:::danger`，後面可接標題                 |
+| HackMD 摺疊   | `:::spoiler 標題`，`:::spoiler {state="open"} 標題` 預設展開                     |
+
+markdown 的版面樣式（`.explore-markdown`）在 `@mirumo/explore` 的 CSS 裡，`@mirumo/markdown` 本身不帶樣式。
+
 ## 部署
 
 GitHub Actions（`.github/workflows/`）：
@@ -271,6 +295,34 @@ export default defineExplore({
 - **Badge**：`NEW`、`BETA`、`WIP`、`HOT`、`DEPRECATED` 有預設顏色，其他文字是 mauve；也可以用 `{ label, color }` 指定 Catppuccin 的任一個 accent 色。
 - **主題**：[Catppuccin](https://catppuccin.com/)（`@mirumo/catppuccin-ui`），亮色 Latte、暗色 Mocha。預設跟隨系統，右上角可以切換，選擇存在 localStorage 的 `explore:theme`。
 
-**再做一個清單**：一個清單只需要四個檔案：`apps.config.ts`、`package.json`、`tsconfig.json`、`vite.config.ts`。複製 `apps/apps-list` 整個資料夾，改 `package.json` 的 `name` 與 `apps.config.ts` 就好；`vite.config.ts` 與 `tsconfig.json` 每個清單都一樣，不用改。
+### Markdown 項目 `content/`
 
-**打包**：`vite.config.ts` 只有一行，沿用 `@mirumo/explore/vite` 的設定。裡面的 `explore()` plugin 會讀 `apps.config.ts` 產生進入點，並在 HTML 加上啟動 script 與避免主題閃爍的 script，連 `index.html` 也由它提供：build 時作為虛擬的進入點，dev server 時由 middleware 回傳，所以清單資料夾裡不需要 `index.html`。要自己組 Vite 設定時，可以單獨 `import { explore } from '@mirumo/explore/vite'`，用 `explore({ config: 'other.config.ts' })` 指定別的設定檔。
+清單資料夾裡的 `content/*.md`，每個檔案是一個項目，跟 `apps.config.ts` 的項目放在同一個清單裡，一起搜尋、篩選與排序。點開後在頁面內顯示 markdown 的內容（網址是 `?item=<檔名>`，瀏覽器的上一頁可以回到清單）。
+
+```md
+---
+name: 使用指南
+description: 第一次使用前先看
+icon: book
+tags: [文件]
+badges: [NEW]
+order: 0
+url: https://example.com
+---
+
+## 開始
+
+內文……
+```
+
+- **欄位**：跟 `apps.config.ts` 的項目相同，都可以省略；沒有 `name` 時用檔名。`url` 會變成內容頁右上角的「開啟網站」。欄位型別寫錯時，build 會停下來並指出檔案與欄位。
+- **語法**：由 `@mirumo/markdown` 在 build 時轉成 HTML，瀏覽器不會載入 markdown-it 與 Shiki。支援的語法見下方的 `@mirumo/markdown`。
+- **元件**：markdown 裡可以直接寫 `<CtpBadge color="green">NEW</CtpBadge>` 這類元件。預設可用 `CtpBadge`、`CtpButton`、`CtpCard`、`CtpEmptyState`、`CtpIcon`、`CtpTag`，其他元件用 `apps.config.ts` 的 `components` 加入。
+- **圖片**：`![](./img/cover.png)` 這類相對路徑由 Vite 打包；`![](a.png =300x200)` 指定尺寸；所有圖片都會延遲載入。
+- **開發**：dev server 會監看 `content/`，新增、修改或刪除檔案時自動重新整理。
+
+**再做一個清單**：一個清單只需要四個檔案：`apps.config.ts`、`package.json`、`tsconfig.json`、`vite.config.ts`，`content/` 可有可無。複製 `apps/apps-list` 整個資料夾，改 `package.json` 的 `name` 與 `apps.config.ts` 就好；`vite.config.ts` 與 `tsconfig.json` 每個清單都一樣，不用改。
+
+**打包**：`vite.config.ts` 只有一行，沿用 `@mirumo/explore/vite` 的設定。裡面的 `explore()` plugin 會讀 `apps.config.ts` 產生進入點，並在 HTML 加上啟動 script 與避免主題閃爍的 script，連 `index.html` 也由它提供：build 時作為虛擬的進入點，dev server 時由 middleware 回傳，所以清單資料夾裡不需要 `index.html`。要自己組 Vite 設定時，可以單獨 `import { explore } from '@mirumo/explore/vite'`，用 `explore({ config: 'other.config.ts', content: 'docs' })` 指定別的設定檔與 markdown 資料夾。
+
+**Vite 指令要加 `--configLoader runner`**：`vite.config.ts` 會載入 workspace 裡的 TypeScript 原始碼（`@mirumo/explore/vite` 與 `@mirumo/markdown`），Vite 預設的設定載入方式會把 `@mirumo/markdown` 交給 Node 直接執行而失敗，所以清單的 `package.json` scripts 都帶著這個參數。

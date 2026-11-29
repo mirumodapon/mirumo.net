@@ -14,6 +14,18 @@ export type AppEntry = {
   order?: number
 }
 
+export type ExploreItem = Omit<AppEntry, 'url'> & {
+  url?: string
+  slug?: string
+  html?: string
+}
+
+export type ContentItem = ExploreItem & { slug: string; html: string }
+
+export function hasContent(item: ExploreItem): item is ContentItem {
+  return item.slug !== undefined && item.html !== undefined
+}
+
 export type ResolvedBadge = { label: string; color: Accent }
 
 const presetBadgeColors: Record<string, Accent> = {
@@ -31,11 +43,11 @@ export function resolveBadge(badge: AppBadge): ResolvedBadge {
 
 const normalize = (text: string) => text.normalize('NFKC').toLocaleLowerCase()
 
-function haystack(app: AppEntry): string {
+function haystack(app: ExploreItem): string {
   return [
     app.name,
     app.description ?? '',
-    app.url,
+    app.url ?? '',
     ...(app.tags ?? []),
     ...(app.badges ?? []).map((badge) => resolveBadge(badge).label),
   ]
@@ -43,32 +55,38 @@ function haystack(app: AppEntry): string {
     .join('\n')
 }
 
-export function matchesQuery(app: AppEntry, query: string): boolean {
+export function matchesQuery(app: ExploreItem, query: string): boolean {
   const terms = normalize(query).split(/\s+/).filter(Boolean)
   if (terms.length === 0) return true
   const text = haystack(app)
   return terms.every((term) => text.includes(term))
 }
 
-export function hasTags(app: AppEntry, tags: readonly string[]): boolean {
+export function hasTags(app: ExploreItem, tags: readonly string[]): boolean {
   return tags.every((tag) => app.tags?.includes(tag))
 }
 
 export type AppFilter = { query: string; tags: readonly string[] }
 
-export function filterApps(apps: readonly AppEntry[], { query, tags }: AppFilter): AppEntry[] {
+export function filterApps<T extends ExploreItem>(
+  apps: readonly T[],
+  { query, tags }: AppFilter,
+): T[] {
   return apps.filter((app) => matchesQuery(app, query) && hasTags(app, tags))
 }
 
 export type TagCount = { tag: string; count: number }
 
-export function countTags(all: readonly AppEntry[], visible: readonly AppEntry[]): TagCount[] {
+export function countTags(
+  all: readonly ExploreItem[],
+  visible: readonly ExploreItem[],
+): TagCount[] {
   const counts = new Map<string, number>()
   for (const app of all) for (const tag of app.tags ?? []) counts.set(tag, 0)
   for (const app of visible) for (const tag of app.tags ?? []) counts.set(tag, counts.get(tag)! + 1)
   return [...counts].map(([tag, count]) => ({ tag, count }))
 }
 
-export function sortApps<T extends AppEntry>(apps: readonly T[]): T[] {
+export function sortApps<T extends ExploreItem>(apps: readonly T[]): T[] {
   return [...apps].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
 }

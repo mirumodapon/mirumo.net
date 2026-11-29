@@ -1,15 +1,23 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import type { ContentItem } from './apps'
 import type { ExploreConfig } from './config'
 import { ExplorePage } from './ExplorePage'
 import { readFilter } from './urlState'
 import './index.css'
 
-export function mountExplore(config: ExploreConfig, root = document.getElementById('root')!) {
-  document.title = config.documentTitle ?? config.title
+export function mountExplore(
+  config: ExploreConfig,
+  content: readonly ContentItem[] = [],
+  root = document.getElementById('root')!,
+) {
   createRoot(root).render(
     <StrictMode>
-      <ExplorePage config={config} initialFilter={readFilter(window.location.search)} />
+      <ExplorePage
+        config={config}
+        content={content}
+        initialFilter={readFilter(window.location.search)}
+      />
     </StrictMode>,
   )
 }

@@ -15,6 +15,7 @@
   "dependencies": {
     "@mirumo/catppuccin-ui": "workspace:*",
     "@mirumo/feat-ui": "workspace:*",
+    "@mirumo/markdown": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "react": "catalog:",

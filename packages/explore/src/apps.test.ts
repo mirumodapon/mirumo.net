@@ -77,6 +77,12 @@ describe('url state', () => {
     expect(readFilter(search)).toEqual({ query: 'a b', tags: ['工具', '遊戲'] })
   })
 
+  it('round-trips the open item', () => {
+    const search = writeFilter({ query: '', tags: ['a'], item: 'guide' })
+    expect(search).toBe('?tag=a&item=guide')
+    expect(readFilter(search)).toEqual({ query: '', tags: ['a'], item: 'guide' })
+  })
+
   it('writes nothing for an empty filter', () => {
     expect(writeFilter({ query: '', tags: [] })).toBe('')
   })

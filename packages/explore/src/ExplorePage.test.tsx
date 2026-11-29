@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import type { ContentItem } from './apps'
 import { defineExplore } from './config'
 import { ExplorePage } from './ExplorePage'
 
@@ -50,5 +51,44 @@ describe('ExplorePage', () => {
     )
     expect(html).toContain('Nothing here')
     expect(html).toContain('System')
+  })
+
+  const guide: ContentItem = {
+    slug: 'guide',
+    name: 'Guide',
+    description: '使用說明',
+    tags: ['文件'],
+    order: 0,
+    url: 'https://guide.test',
+    html: '<h2>Start</h2><p><CtpBadge color="green">NEW</CtpBadge></p>',
+  }
+
+  it('lists markdown items in order and links them to their page', () => {
+    const html = renderToStaticMarkup(<ExplorePage config={config} content={[guide]} />)
+    expect(html.indexOf('Guide')).toBeLessThan(html.indexOf('Blog'))
+    expect(html).toContain('href="?item=guide"')
+    expect(html).toContain(`${total + 1} / ${total + 1}`)
+  })
+
+  it('shows the rendered markdown when an item is open', () => {
+    const html = renderToStaticMarkup(
+      <ExplorePage
+        config={config}
+        content={[guide]}
+        initialFilter={{ query: '', tags: [], item: 'guide' }}
+      />,
+    )
+    expect(html).toContain('返回列表')
+    expect(html).toContain('<div class="explore-markdown"><h2>Start</h2>')
+    expect(html).toMatch(/<span class="[^"]*ctp:rounded-md[^"]*"[^>]*>NEW<\/span>/)
+    expect(html).toContain('href="https://guide.test"')
+    expect(html).not.toContain('Travel Billing')
+  })
+
+  it('falls back to the list for an unknown item', () => {
+    const html = renderToStaticMarkup(
+      <ExplorePage config={config} initialFilter={{ query: '', tags: [], item: 'nope' }} />,
+    )
+    expect(html).toContain('Travel Billing')
   })
 })
