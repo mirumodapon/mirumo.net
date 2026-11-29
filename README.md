@@ -187,12 +187,13 @@ import '@mirumo/catppuccin-ui/index.css'
 
 不帶任何樣式的元件，以及跟畫面有關的 hooks，任何 app 都能用，不需要載入 CSS。
 
-| 匯出           | 用途                                                                         |
-| -------------- | ---------------------------------------------------------------------------- |
-| `FitText`      | 讓 textarea 的文字自動縮放到填滿自己的框，大字訊息用的就是它                 |
-| `useThemeMode` | system / light / dark 主題模式，寫在 `<html data-theme>` 並存進 localStorage |
+| 匯出           | 用途                                                                                                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FitText`      | 讓 textarea 的文字自動縮放到填滿自己的框，大字訊息用的就是它                                                                                                                    |
+| `Dialog`       | 原生 `<dialog>` 的 modal：用 `open` 控制開關，`closeOnBackdrop` 時點外面會關閉；Esc 或 `<form method="dialog">` 關閉時觸發 `onClose`。`AcDialog` 與大字訊息的設定都建立在它上面 |
+| `useThemeMode` | system / light / dark 主題模式，寫在 `<html data-theme>` 並存進 localStorage                                                                                                    |
 
-元件（`FitText`）的 story 放在 `apps/storybook/src/feat/`；hooks 不放 Storybook。
+元件（`FitText`、`Dialog`）的 story 放在 `apps/storybook/src/feat/`；hooks 不放 Storybook。
 
 ## Hooks `@mirumo/react-hooks`
 

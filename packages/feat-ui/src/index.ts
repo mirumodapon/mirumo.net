@@ -1,3 +1,7 @@
+export { isOutsideRect } from './backdrop'
+export type { Rect } from './backdrop'
+export { Dialog } from './Dialog'
+export type { DialogProps } from './Dialog'
 export { FitText } from './FitText'
 export type { FitTextProps } from './FitText'
 export { fitText, measuredText, measureSize } from './fit'

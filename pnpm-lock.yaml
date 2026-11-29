@@ -398,6 +398,9 @@ importers:
       '@fontsource/press-start-2p':
         specifier: 'catalog:'
         version: 5.3.0
+      '@mirumo/feat-ui':
+        specifier: workspace:*
+        version: link:../feat-ui
       '@tabler/icons-webfont':
         specifier: 'catalog:'
         version: 3.51.0
