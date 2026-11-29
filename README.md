@@ -249,7 +249,7 @@ markdown 的版面樣式（`.explore-markdown`）在 `@mirumo/explore` 的 CSS �
 
 GitHub Actions（`.github/workflows/`）：
 
-- **`ci.yml`**：每次 push 與 PR，執行格式、lint、型別、測試與兩個 build。
+- **`ci.yml`**：每次 push 與 PR，執行格式、lint、型別、測試，再用 `pnpm -r build` build 所有 app。
 - **`pages.yml`**：push 到 `main` 時執行 `node scripts/deploy.ts` 組出 `site/`，再上傳到 GitHub Pages。
 
 **組出網站**：`scripts/deploy.ts` build 所有要上線的 app，並照下表放進 `site/`（已在 `.gitignore`）。本機可以用 `pnpm build:site` 執行，跟 GitHub Actions 產生的內容相同；要新增或搬移路徑，改腳本裡的 `targets`。
