@@ -47,4 +47,19 @@ describe('links and socials without a label', () => {
     )
     expect(html).not.toContain('aria-label=')
   })
+
+  it('hides the label of a chip with an icon on small screens', () => {
+    const html = renderToStaticMarkup(
+      <SocialFooter socials={[{ name: 'X', url: 'https://x.com/a', icon: 'brand-x' }]} />,
+    )
+    expect(html).toContain('<span class="ac:max-md:sr-only">X</span>')
+  })
+
+  it('keeps the label of a chip without an icon visible on small screens', () => {
+    const html = renderToStaticMarkup(
+      <SocialFooter socials={[{ name: 'X', url: 'https://x.com/a' }]} />,
+    )
+    expect(html).not.toContain('sr-only')
+    expect(html).toContain('>X</a>')
+  })
 })

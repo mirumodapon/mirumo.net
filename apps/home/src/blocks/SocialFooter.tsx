@@ -21,7 +21,11 @@ export function SocialFooter({
           target="_blank"
           rel="noopener noreferrer me"
         >
-          {social.name}
+          {social.icon && social.name ? (
+            <span className="ac:max-md:sr-only">{social.name}</span>
+          ) : (
+            social.name
+          )}
         </AcChip>
       ))}
     </footer>
