@@ -103,33 +103,56 @@ describe('sortApps', () => {
     expect(sortApps(apps).map((app) => app.name)).toEqual(['a', 'App 2', 'App 10', 'b', 'B 1'])
   })
 
-  it('takes a custom compare function', () => {
-    const apps = ['a', 'c', 'b'].map((name) => ({ name, url: '#' }))
-    const byNameDescending = (x: AppEntry, y: AppEntry) => y.name.localeCompare(x.name)
-    expect(sortApps(apps, byNameDescending).map((app) => app.name)).toEqual(['c', 'b', 'a'])
+  const app = (name: string, order?: number) => ({ name, url: '#', order })
+  const mixed = [
+    app('d-none'),
+    app('z-last', -1),
+    app('y-second', 2),
+    app('c-zero', 0),
+    app('w-before-last', -2),
+    app('x-first', 1),
+    app('a-none'),
+    app('b-second', 2),
+  ]
+
+  it('puts positive order first, then unordered apps, then negative order, then sorts ties by name', () => {
+    expect(sortApps(mixed).map((item) => item.name)).toEqual([
+      'x-first',
+      'b-second',
+      'y-second',
+      'a-none',
+      'c-zero',
+      'd-none',
+      'w-before-last',
+      'z-last',
+    ])
   })
 
-  it('puts positive order first, then unordered apps, then negative order', () => {
-    const app = (name: string, order?: number) => ({ name, url: '#', order })
-    const apps = [
-      app('none-1'),
-      app('last', -1),
-      app('second', 2),
-      app('zero', 0),
-      app('before-last', -2),
-      app('first', 1),
-      app('none-2'),
-      app('also-second', 2),
-    ]
-    expect(sortApps(apps, 'order').map((item) => item.name)).toEqual([
-      'first',
-      'second',
-      'also-second',
-      'none-1',
-      'zero',
-      'none-2',
-      'before-last',
-      'last',
+  it('keeps ties in their written order with source', () => {
+    expect(sortApps(mixed, 'source').map((item) => item.name)).toEqual([
+      'x-first',
+      'y-second',
+      'b-second',
+      'd-none',
+      'c-zero',
+      'a-none',
+      'w-before-last',
+      'z-last',
+    ])
+  })
+
+  it('breaks ties with a custom compare function, still after order', () => {
+    const byNameDescending = (x: { name: string }, y: { name: string }) =>
+      y.name.localeCompare(x.name)
+    expect(sortApps(mixed, byNameDescending).map((item) => item.name)).toEqual([
+      'x-first',
+      'y-second',
+      'b-second',
+      'd-none',
+      'c-zero',
+      'a-none',
+      'w-before-last',
+      'z-last',
     ])
   })
 })

@@ -67,14 +67,20 @@ describe('ExplorePage', () => {
     const byName = renderToStaticMarkup(<ExplorePage config={config} />)
     expect(byName.indexOf('Avalon')).toBeLessThan(byName.indexOf('Blog'))
     expect(byName.indexOf('Blog')).toBeLessThan(byName.indexOf('Travel Billing'))
-    const asWritten = renderToStaticMarkup(<ExplorePage config={{ ...config, sort: 'order' }} />)
+    const asWritten = renderToStaticMarkup(<ExplorePage config={{ ...config, sort: 'source' }} />)
     expect(asWritten.indexOf('Blog')).toBeLessThan(asWritten.indexOf('Avalon'))
   })
 
-  it('lists markdown items in order and links them to their page', () => {
-    const html = renderToStaticMarkup(
-      <ExplorePage config={{ ...config, sort: 'order' }} content={[guide]} />,
+  it('lets order win over the sort option', () => {
+    const apps = config.apps.map((item) =>
+      item.name === 'Travel Billing' ? { ...item, order: 1 } : item,
     )
+    const html = renderToStaticMarkup(<ExplorePage config={{ ...config, apps }} />)
+    expect(html.indexOf('Travel Billing')).toBeLessThan(html.indexOf('Avalon'))
+  })
+
+  it('lists markdown items in order and links them to their page', () => {
+    const html = renderToStaticMarkup(<ExplorePage config={config} content={[guide]} />)
     expect(html.indexOf('Guide')).toBeLessThan(html.indexOf('Blog'))
     expect(html).toContain('href="?item=guide"')
     expect(html).toContain(`${total + 1} / ${total + 1}`)
