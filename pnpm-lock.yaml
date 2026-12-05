@@ -343,9 +343,6 @@ importers:
       '@mirumo/feat-ui':
         specifier: workspace:*
         version: link:../../packages/feat-ui
-      '@mirumo/react-hooks':
-        specifier: workspace:*
-        version: link:../../packages/react-hooks
       '@tabler/icons-webfont':
         specifier: 'catalog:'
         version: 3.51.0

@@ -1,3 +1,6 @@
+import { BilingualLabel } from './BilingualLabel'
+import type { Label } from './labels'
+
 export function pickerValue(value: string | undefined, fallback: string): string {
   if (!value) return fallback
   if (/^#[0-9a-f]{6}$/i.test(value)) return value.toLowerCase()
@@ -16,14 +19,14 @@ export function ColorField({
   fallback,
   onChange,
 }: {
-  label: string
+  label: Label
   value: string | undefined
   fallback: string
   onChange: (value: string) => void
 }) {
   return (
     <label className="flex items-center justify-between gap-6">
-      <span>{label}</span>
+      <BilingualLabel label={label} />
       <input
         type="color"
         value={pickerValue(value, fallback)}
