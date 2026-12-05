@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { assetPattern, parseFrontmatter, type MarkdownRenderer } from '@mirumo/markdown'
+import { htmlModule, parseFrontmatter, type MarkdownRenderer } from '@mirumo/markdown'
 import type { AppBadge, ExploreItem } from '../lib/apps'
 
 export type ContentMeta = Omit<ExploreItem, 'html'> & { slug: string }
@@ -80,17 +80,9 @@ export async function contentModule(
       items.push(`  ${JSON.stringify(meta)}`)
       continue
     }
-    const { html, assets } = await renderer.render(content)
-    const names = assets.map((asset, assetIndex) => {
-      const name = `asset${index}_${assetIndex}`
-      const target = toPosix(path.resolve(path.dirname(file), asset))
-      imports.push(`import ${name} from ${JSON.stringify(target)}`)
-      return name
-    })
-    const parts = html
-      .split(assetPattern)
-      .map((part, i) => (i % 2 === 0 ? JSON.stringify(part) : names[Number(part)]!))
-    items.push(`  { ...${JSON.stringify(meta)}, html: ${parts.join(' + ')} }`)
+    const html = htmlModule(await renderer.render(content), file, `asset${index}`)
+    imports.push(...html.imports)
+    items.push(`  { ...${JSON.stringify(meta)}, html: ${html.expression} }`)
   }
   const code = [...imports, `export default [\n${items.join(',\n')}\n]`, ''].join('\n')
   return { code, files }
