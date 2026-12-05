@@ -1,10 +1,11 @@
-import { CtpIcon, CtpThemeToggle } from '@mirumo/catppuccin-ui'
+import { CtpThemeToggle } from '@mirumo/catppuccin-ui'
 import { useThemeMode } from '@mirumo/feat-ui'
 import { themeStorageKey, type PageConfig } from '../config'
 import type { PageDocument } from '../lib/document'
 import { layout } from '../lib/layout'
 import { resolvePage } from '../lib/resolve'
 import { PageContent } from './PageContent'
+import { PageHeader } from './PageHeader'
 
 export type MarkdownPageProps = {
   config?: PageConfig
@@ -17,18 +18,7 @@ export function MarkdownPage({ config = {}, document }: MarkdownPageProps) {
   return (
     <div className={layout.shell}>
       <main className={layout.main}>
-        <header className={layout.header}>
-          <div className={layout.heading}>
-            <h1 className={layout.title}>{document.title}</h1>
-            {document.description && <p className={layout.description}>{document.description}</p>}
-          </div>
-          {back && (
-            <a href={back.href} className={layout.back}>
-              <CtpIcon name="arrow-left" className={layout.backIcon} />
-              {back.label}
-            </a>
-          )}
-        </header>
+        <PageHeader title={document.title} description={document.description} back={back} />
         <PageContent html={document.html} components={config.components} />
       </main>
       <div className={layout.theme}>
