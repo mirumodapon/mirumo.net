@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { StorageLike } from '../settings/store'
-import { CACHE_KEY, coordKey, isFresh, type WeatherEntry } from './cache'
-import { loadWeather } from './load'
-import { createMockWeather } from './mock'
+import type { StorageLike } from '../../src/settings/store'
+import { CACHE_KEY, coordKey, isFresh, type WeatherEntry } from '../../src/weather/cache'
+import { loadWeather } from '../../src/weather/load'
+import { createMockWeather } from '../../src/weather/mock'
 
 const hour = 3_600_000
 const taipei = { latitude: 25.033, longitude: 121.5654 }

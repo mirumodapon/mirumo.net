@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { defaultWorkspace, resolveSettings } from '../config'
-import { addWorkspace, deleteWorkspace, moveItem, normalizeSettings, removeAt } from './draft'
+import { defaultWorkspace, resolveSettings } from '../../src/config'
+import {
+  addWorkspace,
+  deleteWorkspace,
+  moveItem,
+  normalizeSettings,
+  removeAt,
+} from '../../src/settings/draft'
 
 describe('moveItem', () => {
   it('moves an item by one step', () =>

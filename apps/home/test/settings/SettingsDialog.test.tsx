@@ -1,8 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { resolveSettings } from '../config'
-import { SettingsButton } from './SettingsButton'
-import { SettingsDialog } from './SettingsDialog'
+import { resolveSettings } from '../../src/config'
+import { SettingsButton } from '../../src/settings/SettingsButton'
+import { SettingsDialog } from '../../src/settings/SettingsDialog'
 
 const noop = () => {}
 

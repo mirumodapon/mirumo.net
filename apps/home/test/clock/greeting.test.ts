@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { greetingFor } from './greeting'
+import { greetingFor } from '../../src/clock/greeting'
 
 describe('greetingFor', () => {
   it('greets late at night before 5', () => {

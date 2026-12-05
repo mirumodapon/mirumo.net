@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { StorageLike } from '../settings/store'
-import { coordKey } from './cache'
-import { lookupPlaceName, PLACES_KEY, readPlaceName, reverseUrl, toPlaceName } from './reverse'
+import type { StorageLike } from '../../src/settings/store'
+import { coordKey } from '../../src/weather/cache'
+import {
+  lookupPlaceName,
+  PLACES_KEY,
+  readPlaceName,
+  reverseUrl,
+  toPlaceName,
+} from '../../src/weather/reverse'
 
 const osaka = { latitude: 34.6937, longitude: 135.5023 }
 

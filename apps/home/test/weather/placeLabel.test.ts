@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { placeLabel } from './placeLabel'
+import { placeLabel } from '../../src/weather/placeLabel'
 
 describe('placeLabel', () => {
   it('uses the configured place for a fixed location', () => {

@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fetchForecast, forecastUrl, searchPlaces, searchUrl, toPlaces } from './api'
-import { createMockWeather } from './mock'
+import {
+  fetchForecast,
+  forecastUrl,
+  searchPlaces,
+  searchUrl,
+  toPlaces,
+} from '../../src/weather/api'
+import { createMockWeather } from '../../src/weather/mock'
 
 const mock = createMockWeather(new Date(2026, 10, 15))
 const respond = (body: unknown, ok = true, status = 200) =>

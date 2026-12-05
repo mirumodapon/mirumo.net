@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { LinksPanel } from './LinksPanel'
-import { SocialFooter } from './SocialFooter'
+import { LinksPanel } from '../../src/blocks/LinksPanel'
+import { SocialFooter } from '../../src/blocks/SocialFooter'
 
 describe('links and socials without a label', () => {
   it('names an unlabeled tile by its url and shows its icon', () => {

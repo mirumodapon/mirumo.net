@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { createMockWeather } from '../weather/mock'
-import { WeatherPanel } from './WeatherPanel'
+import { WeatherPanel } from '../../src/blocks/WeatherPanel'
+import { createMockWeather } from '../../src/weather/mock'
 
 const render = (state: Parameters<typeof WeatherPanel>[0]['state']) =>
   renderToStaticMarkup(<WeatherPanel title="WEATHER" place="TAIPEI" state={state} />)

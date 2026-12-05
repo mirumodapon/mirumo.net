@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { SettingsDialog } from './SettingsDialog'
+import { SettingsDialog } from '../src/SettingsDialog'
 
 const render = (color?: string, background?: string) =>
   renderToStaticMarkup(

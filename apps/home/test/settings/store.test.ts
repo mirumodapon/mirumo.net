@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { defaultWorkspace, resolveSettings } from '../config'
-import { createSettingsStore, STORAGE_KEY, type StorageLike } from './store'
+import { defaultWorkspace, resolveSettings } from '../../src/config'
+import { createSettingsStore, STORAGE_KEY, type StorageLike } from '../../src/settings/store'
 
 const file = resolveSettings({ global: { title: 'FILE' } })
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { describeWeather } from './codes'
-import { createMockWeather } from './mock'
+import { describeWeather } from '../../src/weather/codes'
+import { createMockWeather } from '../../src/weather/mock'
 
 describe('describeWeather', () => {
   it('maps clear sky', () => expect(describeWeather(0)).toEqual({ icon: 'sun', text: 'CLEAR' }))

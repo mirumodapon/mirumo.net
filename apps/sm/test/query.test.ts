@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readMessage, writeMessage } from './query'
+import { readMessage, writeMessage } from '../src/query'
 
 describe('readMessage', () => {
   it('reads the text, color and background', () => {

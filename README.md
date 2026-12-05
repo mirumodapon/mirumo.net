@@ -37,6 +37,8 @@
 | `src/vite/`       | build 時在 Node 執行的 Vite 外掛（`@mirumo/explore/vite`）   |
 | `test/`           | 測試（`*.test.ts(x)`），從 `../src/...` 引入                 |
 
+`apps/home`、`apps/sm` 的測試也放在各自的 `test/`，資料夾結構跟 `src/` 一樣，例如 `src/weather/api.ts` 的測試是 `test/weather/api.test.ts`。
+
 ## 開始
 
 需要 Node.js 24 以上與 pnpm 12。以下指令都在 repo 根目錄執行：

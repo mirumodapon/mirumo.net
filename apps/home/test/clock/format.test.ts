@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatClock } from './format'
+import { formatClock } from '../../src/clock/format'
 
 describe('formatClock', () => {
   it('zero-pads hours, minutes and seconds', () => {

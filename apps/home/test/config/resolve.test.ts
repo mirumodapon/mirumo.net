@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { defaultGlobal, defaultWorkspace } from './defaults'
-import { resolveSettings } from './resolve'
+import { defaultGlobal, defaultWorkspace } from '../../src/config/defaults'
+import { resolveSettings } from '../../src/config/resolve'
 
 describe('resolveSettings', () => {
   it('gives the defaults and one workspace for an empty file', () => {

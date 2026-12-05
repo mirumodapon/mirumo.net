@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pickerValue } from './ColorField'
+import { pickerValue } from '../src/ColorField'
 
 describe('pickerValue', () => {
   it('keeps a full hex color', () => {

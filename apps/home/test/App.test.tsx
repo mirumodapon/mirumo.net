@@ -1,12 +1,12 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { App } from './App'
+import { App } from '../src/App'
 import {
   resolveSettings,
   type DeepPartial,
   type GlobalConfig,
   type WorkspaceConfig,
-} from './config'
+} from '../src/config'
 
 type WorkspaceOverrides = DeepPartial<WorkspaceConfig>
 type GlobalOverrides = DeepPartial<GlobalConfig>

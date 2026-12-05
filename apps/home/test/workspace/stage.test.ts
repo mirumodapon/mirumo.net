@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatStage, nextStage, parseStage } from './stage'
+import { formatStage, nextStage, parseStage } from '../../src/workspace/stage'
 
 describe('parseStage', () => {
   it('defaults to 1 without a hash', () => expect(parseStage('', 3)).toBe(1))
