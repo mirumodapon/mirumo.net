@@ -6,7 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./index.css": "./src/index.css",
-    "./vite": "./src/vite.ts"
+    "./vite": "./src/vite/index.ts"
   },
   "scripts": {
     "typecheck": "tsc",

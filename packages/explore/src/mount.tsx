@@ -1,9 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { ContentEntry } from './apps'
+import { ExplorePage } from './components/ExplorePage'
 import type { ExploreConfig } from './config'
-import { ExplorePage } from './ExplorePage'
-import { readFilter } from './urlState'
+import type { ContentEntry } from './lib/apps'
+import { readFilter } from './lib/urlState'
 import './index.css'
 
 export function mountExplore(

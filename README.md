@@ -26,6 +26,17 @@
 | `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 UI hooks      |
 | `packages/react-hooks`   | `@mirumo/react-hooks`   | 與 UI 無關的 React hooks           |
 
+每個 package 的資料夾依用途分開，入口檔（`index.ts`、`index.css` 等）直接放在 `src/`：
+
+| 資料夾            | 內容                                                         |
+| ----------------- | ------------------------------------------------------------ |
+| `src/components/` | React 元件                                                   |
+| `src/hooks/`      | React hooks（`@mirumo/react-hooks` 整個都是，直接放 `src/`） |
+| `src/lib/`        | 不依賴 React 的邏輯與常數                                    |
+| `src/plugins/`    | markdown-it 外掛（`@mirumo/markdown`）                       |
+| `src/vite/`       | build 時在 Node 執行的 Vite 外掛（`@mirumo/explore/vite`）   |
+| `test/`           | 測試（`*.test.ts(x)`），從 `../src/...` 引入                 |
+
 ## 開始
 
 需要 Node.js 24 以上與 pnpm 12。以下指令都在 repo 根目錄執行：
