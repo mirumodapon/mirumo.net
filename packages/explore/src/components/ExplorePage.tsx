@@ -1,5 +1,6 @@
 import { CtpEmptyState, CtpSearchField, CtpThemeToggle } from '@mirumo/catppuccin-ui'
 import { useThemeMode } from '@mirumo/feat-ui'
+import { defaultComponents } from '@mirumo/page'
 import { useEffect, useMemo, useState } from 'react'
 import { resolveLabels, themeStorageKey, type ExploreConfig } from '../config'
 import {
@@ -12,7 +13,6 @@ import {
   type ContentEntry,
   type ExploreItem,
 } from '../lib/apps'
-import { defaultComponents } from '../lib/defaultComponents'
 import { readFilter, writeFilter, type ExploreLocation } from '../lib/urlState'
 import { AppCard } from './AppCard'
 import { ItemPage } from './ItemPage'

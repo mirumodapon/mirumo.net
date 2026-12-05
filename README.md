@@ -18,10 +18,12 @@
 | `apps/apps-list`         | `@mirumo/apps-list`     | Apps 清單（Vite + React）          |
 | `apps/projects-list`     | `@mirumo/projects-list` | 專案清單（Vite + React）           |
 | `apps/sm`                | `@mirumo/sm`            | 全螢幕大字訊息（Vite + React）     |
+| `apps/about`             | `@mirumo/about`         | 關於頁（一頁 markdown）            |
 | `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                     |
 | `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式        |
 | `packages/catppuccin-ui` | `@mirumo/catppuccin-ui` | Catppuccin 主題的 React 元件與樣式 |
 | `packages/explore`       | `@mirumo/explore`       | 可重複使用的 Apps 清單頁面         |
+| `packages/page`          | `@mirumo/page`          | 可重複使用的單頁 markdown 頁面     |
 | `packages/markdown`      | `@mirumo/markdown`      | markdown-it 設定與 React 顯示元件  |
 | `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 UI hooks      |
 | `packages/react-hooks`   | `@mirumo/react-hooks`   | 與 UI 無關的 React hooks           |
@@ -58,6 +60,9 @@ pnpm --filter @mirumo/projects-list dev
 # 大字訊息，打開 http://localhost:5174（被占用時 Vite 會改用下一個 port，以終端機顯示的網址為準）
 pnpm --filter @mirumo/sm dev
 
+# 關於頁，打開 http://localhost:5176
+pnpm --filter @mirumo/about dev
+
 # Storybook，打開 http://localhost:6006
 pnpm --filter @mirumo/storybook dev
 ```
@@ -75,6 +80,7 @@ pnpm --filter @mirumo/home build        # 輸出到 apps/home/dist/
 pnpm --filter @mirumo/apps-list build   # 輸出到 apps/apps-list/dist/
 pnpm --filter @mirumo/projects-list build  # 輸出到 apps/projects-list/dist/
 pnpm --filter @mirumo/sm build          # 輸出到 apps/sm/dist/
+pnpm --filter @mirumo/about build       # 輸出到 apps/about/dist/
 pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-static/
 ```
 
@@ -237,6 +243,8 @@ markdown-it 的設定與 React 的顯示元件，Markdown 項目用的就是它�
 
 - **`createMarkdown()`**（Node，build 時用）：回傳 `render(source)`，得到 `{ html, assets }`。`assets` 是內文裡的相對路徑圖片，`html` 中對應的位置是 placeholder，由使用端換成打包後的網址。
 - **`parseFrontmatter(source)`**：拆出開頭 `---` 之間的 YAML 與內文。
+- **`htmlModule(rendered, file)`**：把 `render` 的結果轉成 JavaScript 模組的片段，每張圖片一行 `import`，HTML 是接上這些網址的字串運算式；Vite 外掛用它產生虛擬模組。
+- **`staticHtml(rendered, file, root)`**：把 placeholder 換成從 `root` 出發的相對路徑，可以直接寫進 `index.html`，交給 Vite 處理。
 - **`MarkdownContent`**（`@mirumo/markdown/react`，瀏覽器用）：把 HTML 轉成 React，遇到註冊過的元件名稱（不分大小寫）就換成該元件。
 
 | 語法             | 寫法                                                                             |
@@ -252,7 +260,69 @@ markdown-it 的設定與 React 的顯示元件，Markdown 項目用的就是它�
 | Container 提示框 | `:::success`、`:::info`、`:::warning`、`:::danger`，後面可接標題                 |
 | Container 摺疊   | `:::spoiler 標題`，`:::spoiler {state="open"} 標題` 預設展開                     |
 
-markdown 的版面樣式（`.explore-markdown`）在 `@mirumo/explore` 的 CSS 裡，`@mirumo/markdown` 本身不帶樣式。
+markdown 的版面樣式（`.page-markdown`）在 `@mirumo/page/markdown.css`，`@mirumo/markdown` 本身不帶樣式。
+
+## 單頁 `@mirumo/page`
+
+一份 markdown 就是一個頁面，例如 `apps/about`。版面是 Catppuccin：標題、說明與返回連結，下面是 markdown 內文；主題切換固定在右下角，捲動時也不會離開畫面。
+
+`apps/about` 只有五個檔案：`index.md`、`page.config.ts`、`package.json`、`tsconfig.json`，以及一行的 `vite.config.ts`（`export { default } from '@mirumo/page/vite'`）。再做一頁時，複製整個資料夾，改 `package.json` 的 `name`、`dev` 的 port，再改 `index.md` 就好。
+
+設定分兩層：`page.config.ts` 是全局設定，`index.md` 的 frontmatter 是這一頁的設定，兩邊都有的欄位以 frontmatter 為準。
+
+```ts
+// page.config.ts（可省略）
+import { definePage } from '@mirumo/page/config'
+
+export default definePage({
+  lang: 'zh-Hant',
+  meta: { author: 'Mirumo', 'og:site_name': 'MIRUMO.NET' },
+  back: { href: '../', label: '首頁' },
+  labels: { theme: { system: '跟隨系統' } },
+  components: {},
+})
+```
+
+```md
+---
+title: 關於
+description: 關於 Mirumo
+documentTitle: ABOUT · MIRUMO.NET
+lang: en
+back: { label: 回首頁 }
+labels:
+  theme: { dark: 深色 }
+meta:
+  og:site_name: null
+  og:image: https://mirumo.net/cover.png
+  keywords: [Mirumo, 前端]
+---
+
+內文……
+```
+
+| 欄位            | 位置                | 說明                                                                                                     |
+| --------------- | ------------------- | -------------------------------------------------------------------------------------------------------- |
+| `title`         | frontmatter（必填） | 頁面標題                                                                                                 |
+| `description`   | frontmatter         | 顯示在標題下方，也寫成 `description` 與 `og:description`                                                 |
+| `documentTitle` | frontmatter         | 分頁標題與 `og:title`，預設跟 `title` 相同                                                               |
+| `lang`          | 兩邊                | `<html lang>`，預設 `zh-Hant`                                                                            |
+| `meta`          | 兩邊                | 額外的 `<meta>`，逐項合併；frontmatter 寫 `null` 可以拿掉全局的某一項                                    |
+| `back`          | 兩邊                | 右上角的返回連結 `{ href, label }`；frontmatter 可以只改其中一項，或寫 `false` 不顯示                    |
+| `labels.theme`  | 兩邊                | 主題切換的文字 `system`、`light`、`dark`，逐項合併                                                       |
+| `components`    | `page.config.ts`    | markdown 可以用的元件，預設已有 `CtpBadge`、`CtpButton`、`CtpCard`、`CtpEmptyState`、`CtpIcon`、`CtpTag` |
+
+- **meta 的寫法**：`og:`、`article:` 等 Open Graph 開頭的名稱寫成 `<meta property>`，其他寫成 `<meta name>`。值是清單時，`property` 會重複寫出多個標籤（例如多張 `og:image`），`name` 會用逗號接成一個（例如 `keywords`）。`description`、`og:title`、`og:description` 由標題與說明產生，`meta` 裡寫了同名的項目時以 `meta` 為準。
+- **og:image**：相對路徑（`./cover.png`）會由 Vite 打包並換成打包後的路徑，但社群網站的預覽需要完整網址，建議直接寫 `https://…`。
+- **`page.config.ts` 要從 `@mirumo/page/config` 引入**：build 時要先在 Node 讀取全局的 `meta`、`lang` 與 `back`，才能寫進 HTML；`@mirumo/page` 會載入 CSS，在 Node 裡無法執行。
+- **檢查**：型別寫錯、出現不認得的欄位，或 `back` 合併後缺少 `href` 或 `label` 時，build 會停下來並指出欄位。
+
+- **內容先寫進 HTML**：build 時把標題與 markdown 內文直接放進 `index.html` 的 `#root`，搜尋引擎、連結預覽與關閉 JavaScript 的瀏覽器都看得到完整內容；JavaScript 載入後由 React 接手，加上主題切換與 markdown 裡的元件。`<title>`、返回連結與所有 meta 也都寫在 HTML 裡。
+- **主題**：選擇存在 localStorage 的 `page:theme`。
+- **開發**：dev server 監看 `index.md` 與 `page.config.ts`，存檔後自動重新整理。
+- **元件**：`MarkdownPage` 是整個頁面；`PageContent` 只有套上 `.page-markdown` 樣式與預設元件的 markdown 內文，explore 的內容頁也用它。
+- **樣式**：`@mirumo/page/index.css` 包含 Catppuccin 與 markdown 樣式；只要 markdown 樣式時引入 `@mirumo/page/markdown.css`。
+- **Vite**：跟清單一樣，指令要加 `--configLoader runner`。可以用 `page({ config: 'other.config.ts', content: 'about.md' })` 指定別的檔案。
 
 ## 部署
 

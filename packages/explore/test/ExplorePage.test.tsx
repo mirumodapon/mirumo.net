@@ -95,7 +95,7 @@ describe('ExplorePage', () => {
       />,
     )
     expect(html).toContain('返回列表')
-    expect(html).toContain('<div class="explore-markdown"><h2>Start</h2>')
+    expect(html).toContain('<div class="page-markdown"><h2>Start</h2>')
     expect(html).toMatch(/<span class="[^"]*ctp:rounded-md[^"]*"[^>]*>NEW<\/span>/)
     expect(html).toContain('href="https://guide.test"')
     expect(html).not.toContain('Travel Billing')

@@ -24,7 +24,7 @@ export type {
   ResolvedBadge,
   TagCount,
 } from './lib/apps'
-export { defaultComponents } from './lib/defaultComponents'
+export { defaultComponents } from '@mirumo/page'
 export { defaultLabels, defineExplore, resolveLabels, themeStorageKey } from './config'
 export type { ExploreConfig, ExploreLabels, ExploreLabelsInput } from './config'
 export { ExplorePage } from './components/ExplorePage'

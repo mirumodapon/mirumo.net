@@ -1,5 +1,6 @@
 import { CtpBadge, CtpButton, CtpIcon, CtpTag } from '@mirumo/catppuccin-ui'
-import { MarkdownContent, type MarkdownComponents } from '@mirumo/markdown/react'
+import type { MarkdownComponents } from '@mirumo/markdown/react'
+import { PageContent } from '@mirumo/page'
 import type { ExploreLabels } from '../config'
 import { resolveBadge, type ContentItem } from '../lib/apps'
 
@@ -57,7 +58,7 @@ export function ItemPage({ item, labels, components, onBack, onTag }: ItemPagePr
           </a>
         )}
       </header>
-      <MarkdownContent html={item.html} components={components} className="explore-markdown" />
+      <PageContent html={item.html} components={components} />
     </article>
   )
 }

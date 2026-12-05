@@ -10,7 +10,7 @@ const meta = {
   args: {
     html: sampleHtml,
     components: { CtpBadge, CtpTag },
-    className: 'explore-markdown ctp:w-full',
+    className: 'page-markdown ctp:w-full',
   },
   argTypes: { html: { control: 'text' }, components: { control: false } },
   decorators: [withFlavors],
