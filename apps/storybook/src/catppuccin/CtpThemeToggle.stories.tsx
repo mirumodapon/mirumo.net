@@ -8,7 +8,10 @@ const meta = {
   title: 'Catppuccin/CtpThemeToggle',
   component: CtpThemeToggle,
   args: { mode: 'system', onChange: () => {} },
-  argTypes: { mode: { control: 'inline-radio', options: themeModes } },
+  argTypes: {
+    mode: { control: 'inline-radio', options: themeModes },
+    tooltipSide: { control: 'inline-radio', options: ['top', 'bottom'] },
+  },
   decorators: [withFlavors],
 } satisfies Meta<typeof CtpThemeToggle>
 
@@ -36,4 +39,13 @@ export const Mode: Story = {
 
 export const Labels: Story = {
   args: { labels: { system: 'System', light: 'Light', dark: 'Dark' } },
+}
+
+export const IconOnly: Story = {
+  args: { iconOnly: true, tooltipSide: 'bottom' },
+  argTypes: { mode: { control: false } },
+  render: function Render(args) {
+    const [mode, setMode] = useState<ThemeMode>('system')
+    return <CtpThemeToggle {...args} mode={mode} onChange={setMode} />
+  },
 }

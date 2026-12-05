@@ -50,4 +50,12 @@ describe('CtpThemeToggle', () => {
     expect(html).toContain('ti-moon')
     expect(html).toContain('Mocha')
   })
+
+  it('shows only the icon with the label as a tooltip', () => {
+    const html = renderToStaticMarkup(
+      <CtpThemeToggle mode="light" onChange={() => {}} iconOnly tooltipSide="bottom" />,
+    )
+    expect(html).toMatch(/<button[^>]*aria-label="Latte"[^>]*><i class="ti ti-sun/)
+    expect(html).toMatch(/<span aria-hidden="true" class="[^"]*ctp:top-full[^"]*">Latte<\/span>/)
+  })
 })
