@@ -31,6 +31,13 @@ export default defineExplore({
       badges: ['alpha'],
     },
     {
+      name: 'Screen Message',
+      url: '../sm/',
+      icon: 'message-2',
+      description: '全螢幕大字訊息，舉牌或投影用',
+      tags: ['工具'],
+    },
+    {
       name: 'MKEdit',
       url: '../mkedit/',
       icon: 'markdown',
