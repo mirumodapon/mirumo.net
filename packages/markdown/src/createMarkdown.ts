@@ -8,8 +8,8 @@ import { sup } from '@mdit/plugin-sup'
 import { fromHighlighter } from '@shikijs/markdown-it/core'
 import MarkdownIt, { type MarkdownIt as Md } from 'markdown-it'
 import { bundledLanguages, createHighlighter, type BundledLanguage } from 'shiki'
-import { assetPlaceholder, isRelativeAsset } from './assets'
-import { hackmd } from './hackmd'
+import { assetPlaceholder, isRelativeAsset } from './lib/assets'
+import { containers } from './plugins/container'
 
 export const shikiThemes = { light: 'catppuccin-latte', dark: 'catppuccin-mocha' } as const
 
@@ -67,7 +67,7 @@ export async function createMarkdown(): Promise<MarkdownRenderer> {
     .use(ins)
     .use(mark)
     .use(alert)
-    .use(hackmd)
+    .use(containers)
     .use(legacyImgSize)
     .use(imgLazyload)
   collectAssets(md)

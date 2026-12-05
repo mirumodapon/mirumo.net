@@ -1,6 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { labels } from './i18n'
 import { SettingsDialog } from './SettingsDialog'
 
 const render = (color?: string, background?: string) =>
@@ -10,9 +9,6 @@ const render = (color?: string, background?: string) =>
       onClose={() => {}}
       message={{ text: '', color, background }}
       onChange={() => {}}
-      lang="zh-Hant"
-      labels={labels['zh-Hant']}
-      onLangChange={() => {}}
     />,
   )
 
@@ -30,9 +26,15 @@ describe('SettingsDialog', () => {
     expect(html).toContain('value="#000000"')
     expect(html).toContain('value="#ffffff"')
   })
-  it('offers both interface languages', () => {
+  it('labels every setting in Chinese and English', () => {
     const html = render()
-    expect(html).toContain('繁體中文')
-    expect(html).toContain('English')
+    for (const text of ['設定', 'Settings', '文字顏色', 'Text color', '背景顏色', 'Background'])
+      expect(html).toContain(`>${text}<`)
+  })
+  it('offers only the two colors', () => {
+    const html = render()
+    expect(html.match(/<input/g)).toHaveLength(2)
+    expect(html).not.toContain('<select')
+    expect(html).not.toContain('<textarea')
   })
 })

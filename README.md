@@ -26,6 +26,17 @@
 | `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 UI hooks      |
 | `packages/react-hooks`   | `@mirumo/react-hooks`   | 與 UI 無關的 React hooks           |
 
+每個 package 的資料夾依用途分開，入口檔（`index.ts`、`index.css` 等）直接放在 `src/`：
+
+| 資料夾            | 內容                                                         |
+| ----------------- | ------------------------------------------------------------ |
+| `src/components/` | React 元件                                                   |
+| `src/hooks/`      | React hooks（`@mirumo/react-hooks` 整個都是，直接放 `src/`） |
+| `src/lib/`        | 不依賴 React 的邏輯與常數                                    |
+| `src/plugins/`    | markdown-it 外掛（`@mirumo/markdown`）                       |
+| `src/vite/`       | build 時在 Node 執行的 Vite 外掛（`@mirumo/explore/vite`）   |
+| `test/`           | 測試（`*.test.ts(x)`），從 `../src/...` 引入                 |
+
 ## 開始
 
 需要 Node.js 24 以上與 pnpm 12。以下指令都在 repo 根目錄執行：
@@ -147,19 +158,13 @@ export default {
 
 輸入的文字會自動縮放到填滿整個畫面，適合拿來舉牌或投影。內容存在網址裡，複製網址就能分享。
 
-| 參數 | 內容                                   | 範例                    |
-| ---- | -------------------------------------- | ----------------------- |
-| `t`  | 文字，輸入時自動更新                   | `?t=HELLO`              |
-| `c`  | 文字顏色（任何 CSS 顏色）              | `&c=%23ffd23f`          |
-| `b`  | 背景顏色                               | `&b=black`              |
-| `s`  | 自訂 CSS，套用在訊息文字上             | `&s=font-weight%3Abold` |
-| `d`  | 設為 `1` 時，`%D`、`%T` 換成日期與時間 | `&d=1`                  |
+| 參數 | 內容                      | 範例           |
+| ---- | ------------------------- | -------------- |
+| `t`  | 文字，輸入時自動更新      | `?t=HELLO`     |
+| `c`  | 文字顏色（任何 CSS 顏色） | `&c=%23ffd23f` |
+| `b`  | 背景顏色                  | `&b=black`     |
 
-右下角滑鼠移過去會出現齒輪（觸控裝置上一直顯示），點開設定對話框可以調整上面所有的選項，改動會同步寫回網址。
-
-- **日期與時間**：`%D` 顯示為 `2026/11/30`，`%T` 顯示為 `14:05:09`，每秒更新。編輯文字時會顯示原本的 `%D`、`%T`。
-- **自訂 CSS**：寫成宣告即可，例如 `font-weight: 900; font-style: italic;`。文字縮放會把這些樣式算進去。
-- **介面語言**：繁體中文或英文，存在瀏覽器（localStorage）而不是網址裡；沒設定過時跟隨瀏覽器語言。
+右下角滑鼠移過去會出現齒輪（觸控裝置上一直顯示），點開設定對話框可以調整文字顏色與背景顏色，改動會同步寫回網址。設定的標籤同時顯示中文與英文。
 
 樣式直接使用 Tailwind，不依賴 arcade-ui 的主題；icon 一樣使用 Tabler webfont。
 
@@ -232,18 +237,18 @@ markdown-it 的設定與 React 的顯示元件，Markdown 項目用的就是它�
 - **`parseFrontmatter(source)`**：拆出開頭 `---` 之間的 YAML 與內文。
 - **`MarkdownContent`**（`@mirumo/markdown/react`，瀏覽器用）：把 HTML 轉成 React，遇到註冊過的元件名稱（不分大小寫）就換成該元件。
 
-| 語法          | 寫法                                                                             |
-| ------------- | -------------------------------------------------------------------------------- |
-| HTML          | 直接寫 HTML 標籤                                                                 |
-| 自動連結      | `https://example.com`                                                            |
-| 程式碼上色    | ` ```ts `，Shiki 的 Catppuccin Latte / Mocha，跟著亮暗切換；不認得的語言當純文字 |
-| 下標、上標    | `H~2~O`、`x^2^`                                                                  |
-| 插入、標記    | `++插入++`、`==標記==`                                                           |
-| 元件          | `<CtpBadge color="green">NEW</CtpBadge>`                                         |
-| 圖片          | `![](./a.png)` 打包、`![](a.png =300x200)` 指定尺寸，一律 `loading="lazy"`       |
-| GitHub 提示框 | `> [!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]`                |
-| HackMD 提示框 | `:::success`、`:::info`、`:::warning`、`:::danger`，後面可接標題                 |
-| HackMD 摺疊   | `:::spoiler 標題`，`:::spoiler {state="open"} 標題` 預設展開                     |
+| 語法             | 寫法                                                                             |
+| ---------------- | -------------------------------------------------------------------------------- |
+| HTML             | 直接寫 HTML 標籤                                                                 |
+| 自動連結         | `https://example.com`                                                            |
+| 程式碼上色       | ` ```ts `，Shiki 的 Catppuccin Latte / Mocha，跟著亮暗切換；不認得的語言當純文字 |
+| 下標、上標       | `H~2~O`、`x^2^`                                                                  |
+| 插入、標記       | `++插入++`、`==標記==`                                                           |
+| 元件             | `<CtpBadge color="green">NEW</CtpBadge>`                                         |
+| 圖片             | `![](./a.png)` 打包、`![](a.png =300x200)` 指定尺寸，一律 `loading="lazy"`       |
+| GitHub 提示框    | `> [!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]`                |
+| Container 提示框 | `:::success`、`:::info`、`:::warning`、`:::danger`，後面可接標題                 |
+| Container 摺疊   | `:::spoiler 標題`，`:::spoiler {state="open"} 標題` 預設展開                     |
 
 markdown 的版面樣式（`.explore-markdown`）在 `@mirumo/explore` 的 CSS 裡，`@mirumo/markdown` 本身不帶樣式。
 
@@ -330,7 +335,7 @@ export default defineExplore({
 - **分類**：`catalog` 相同的項目放在同一個 section，以 catalog 名稱當標題，後面附上數量。沒有 `catalog` 的項目放在最上方、沒有標題的 section；其他 section 的先後依它的第一個項目在排序後的位置。搜尋與標籤篩選後，空的 section 會隱藏，catalog 名稱也能被搜尋。
 
 - **搜尋**：比對名稱、說明、網址、標籤與 badge，不分大小寫；用空白分開的每個字都要符合。
-- **標籤**：可以多選，只顯示同時帶有所有選取標籤的 app。搜尋與標籤會寫進網址（`?q=…&tag=…`），可以直接分享。
+- **標籤**：可以多選，只顯示同時帶有所有選取標籤的 app。搜尋與標籤會寫進網址（`?q=…&tag=…`），可以直接分享。篩選列只列出最前面的 10 個標籤（依第一次出現的順序），已選取的標籤一定會顯示；數量可以用 `tagLimit` 調整。
 - **Badge**：`NEW`、`BETA`、`WIP`、`HOT`、`DEPRECATED` 有預設顏色，其他文字是 mauve；也可以用 `{ label, color }` 指定 Catppuccin 的任一個 accent 色。
 - **主題**：[Catppuccin](https://catppuccin.com/)（`@mirumo/catppuccin-ui`），亮色 Latte、暗色 Mocha。預設跟隨系統，右上角可以切換，選擇存在 localStorage 的 `explore:theme`。
 
