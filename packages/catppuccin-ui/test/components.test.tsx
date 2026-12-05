@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { CtpBadge, CtpCard, CtpTag, CtpThemeToggle } from '../src'
+import { CtpBadge, CtpCard, CtpIconButton, CtpTag, CtpThemeToggle } from '../src'
 
 describe('CtpBadge', () => {
   it('reads its accent from the palette variable', () => {
@@ -57,5 +57,15 @@ describe('CtpThemeToggle', () => {
     )
     expect(html).toMatch(/<button[^>]*aria-label="Latte"[^>]*><i class="ti ti-sun/)
     expect(html).toMatch(/<span aria-hidden="true" class="[^"]*ctp:top-full[^"]*">Latte<\/span>/)
+  })
+})
+
+describe('CtpIconButton', () => {
+  it('labels the icon and repeats the label as a tooltip', () => {
+    const html = renderToStaticMarkup(<CtpIconButton icon="help" label="說明" disabled />)
+    expect(html).toMatch(
+      /<button type="button" aria-label="說明" class="[^"]*ctp:size-9[^"]*" disabled=""><i class="ti ti-help/,
+    )
+    expect(html).toMatch(/<span aria-hidden="true" class="[^"]*ctp:bottom-full[^"]*">說明<\/span>/)
   })
 })
