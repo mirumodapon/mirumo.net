@@ -23,6 +23,7 @@ export type ExploreConfig = {
   documentTitle?: string
   apps: AppEntry[]
   sort?: ExploreSort
+  tagLimit?: number
   labels?: ExploreLabelsInput
   components?: MarkdownComponents
 }

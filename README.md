@@ -324,7 +324,7 @@ export default defineExplore({
 - **分類**：`catalog` 相同的項目放在同一個 section，以 catalog 名稱當標題，後面附上數量。沒有 `catalog` 的項目放在最上方、沒有標題的 section；其他 section 的先後依它的第一個項目在排序後的位置。搜尋與標籤篩選後，空的 section 會隱藏，catalog 名稱也能被搜尋。
 
 - **搜尋**：比對名稱、說明、網址、標籤與 badge，不分大小寫；用空白分開的每個字都要符合。
-- **標籤**：可以多選，只顯示同時帶有所有選取標籤的 app。搜尋與標籤會寫進網址（`?q=…&tag=…`），可以直接分享。
+- **標籤**：可以多選，只顯示同時帶有所有選取標籤的 app。搜尋與標籤會寫進網址（`?q=…&tag=…`），可以直接分享。篩選列只列出最前面的 10 個標籤（依第一次出現的順序），已選取的標籤一定會顯示；數量可以用 `tagLimit` 調整。
 - **Badge**：`NEW`、`BETA`、`WIP`、`HOT`、`DEPRECATED` 有預設顏色，其他文字是 mauve；也可以用 `{ label, color }` 指定 Catppuccin 的任一個 accent 色。
 - **主題**：[Catppuccin](https://catppuccin.com/)（`@mirumo/catppuccin-ui`），亮色 Latte、暗色 Mocha。預設跟隨系統，右上角可以切換，選擇存在 localStorage 的 `explore:theme`。
 

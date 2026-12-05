@@ -91,6 +91,16 @@ export function countTags(
   return [...counts].map(([tag, count]) => ({ tag, count }))
 }
 
+export const defaultTagLimit = 10
+
+export function limitTags(
+  tags: readonly TagCount[],
+  selected: readonly string[],
+  limit = defaultTagLimit,
+): TagCount[] {
+  return tags.filter((entry, index) => index < limit || selected.includes(entry.tag))
+}
+
 export type ExploreCompare<T extends ExploreItem = ExploreItem> = (a: T, b: T) => number
 
 export type ExploreSort<T extends ExploreItem = ExploreItem> = 'name' | 'source' | ExploreCompare<T>

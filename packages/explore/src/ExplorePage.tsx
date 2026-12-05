@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { AppCard } from './AppCard'
 import {
   countTags,
+  limitTags,
   filterApps,
   groupByCatalog,
   hasContent,
@@ -50,7 +51,10 @@ export function ExplorePage({
     [items, slug],
   )
   const visible = useMemo(() => filterApps(items, { query, tags }), [items, query, tags])
-  const tagCounts = useMemo(() => countTags(items, visible), [items, visible])
+  const tagCounts = useMemo(
+    () => limitTags(countTags(items, visible), tags, config.tagLimit),
+    [items, visible, tags, config.tagLimit],
+  )
   const sections = useMemo(() => groupByCatalog(visible), [visible])
 
   useEffect(() => {

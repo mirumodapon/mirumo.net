@@ -3,6 +3,7 @@ import {
   countTags,
   filterApps,
   groupByCatalog,
+  limitTags,
   matchesQuery,
   resolveBadge,
   sortApps,
@@ -67,6 +68,20 @@ describe('countTags', () => {
       { tag: '旅行', count: 1 },
       { tag: '遊戲', count: 0 },
     ])
+  })
+})
+
+describe('limitTags', () => {
+  const tags = Array.from({ length: 12 }, (_, index) => ({ tag: `t${index}`, count: 1 }))
+
+  it('keeps the first ten tags by default', () => {
+    expect(limitTags(tags, []).map((entry) => entry.tag)).toEqual(
+      tags.slice(0, 10).map((entry) => entry.tag),
+    )
+  })
+
+  it('still shows a selected tag past the limit so it can be cleared', () => {
+    expect(limitTags(tags, ['t11'], 2).map((entry) => entry.tag)).toEqual(['t0', 't1', 't11'])
   })
 })
 
