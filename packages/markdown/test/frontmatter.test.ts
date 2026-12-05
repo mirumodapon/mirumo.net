@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseFrontmatter } from '../src/lib/frontmatter'
+import { parseFrontmatter, splitFrontmatter } from '../src/lib/frontmatter'
 
 describe('parseFrontmatter', () => {
   it('splits the yaml data from the content', () => {
@@ -17,5 +17,17 @@ describe('parseFrontmatter', () => {
   })
   it('rejects frontmatter that is not a mapping', () => {
     expect(() => parseFrontmatter('---\n- a\n---\n')).toThrow('YAML mapping')
+  })
+})
+
+describe('splitFrontmatter', () => {
+  it('splits the yaml text without parsing it', () => {
+    expect(splitFrontmatter('---\ntitle: [\n---\nbody')).toEqual({
+      yaml: 'title: [',
+      content: 'body',
+    })
+  })
+  it('leaves sources without frontmatter alone', () => {
+    expect(splitFrontmatter('# Hi')).toEqual({ content: '# Hi' })
   })
 })
