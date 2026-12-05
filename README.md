@@ -43,28 +43,17 @@
 
 ## 開始
 
-需要 Node.js 24 以上與 pnpm 12。以下指令都在 repo 根目錄執行：
+需要 Node.js 24 以上與 pnpm 12。以下指令都在 repo 根目錄執行。dev server 都不指定 port：Vite 從 5173 開始找空的 port，Storybook 從 6006 開始，實際網址以終端機顯示的為準。
 
 ```sh
 pnpm install
 
-# 首頁，打開 http://localhost:5173
-pnpm --filter @mirumo/home dev
-
-# Apps 清單，打開 http://localhost:5174
-pnpm --filter @mirumo/apps-list dev
-
-# 專案清單，打開 http://localhost:5175
-pnpm --filter @mirumo/projects-list dev
-
-# 大字訊息，打開 http://localhost:5174（被占用時 Vite 會改用下一個 port，以終端機顯示的網址為準）
-pnpm --filter @mirumo/sm dev
-
-# Markdown 頁面，打開 http://localhost:5176（列出所有頁面）
-pnpm --filter @mirumo/content dev
-
-# Storybook，打開 http://localhost:6006
-pnpm --filter @mirumo/storybook dev
+pnpm --filter @mirumo/home dev           # 首頁
+pnpm --filter @mirumo/apps-list dev      # Apps 清單
+pnpm --filter @mirumo/projects-list dev  # 專案清單
+pnpm --filter @mirumo/sm dev             # 大字訊息
+pnpm --filter @mirumo/content dev        # Markdown 頁面（首頁列出所有頁面）
+pnpm --filter @mirumo/storybook dev      # Storybook
 ```
 
 ### 常用指令
