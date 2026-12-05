@@ -24,4 +24,25 @@ export const layout = {
   status: 'ctp:text-sm ctp:text-overlay1',
   error:
     'ctp:flex ctp:items-start ctp:gap-2 ctp:rounded-lg ctp:border ctp:border-red/40 ctp:bg-red/10 ctp:px-3 ctp:py-2 ctp:text-sm ctp:text-red',
+  helpDialog:
+    'ctp:m-auto ctp:flex ctp:max-h-[min(48rem,calc(100dvh-2rem))] ctp:w-[min(56rem,calc(100vw-2rem))] ctp:flex-col ctp:overflow-hidden ctp:rounded-xl ctp:border ctp:border-surface1 ctp:bg-base ctp:p-0 ctp:font-sans ctp:text-text ctp:shadow-2xl ctp:backdrop:bg-crust/60 ctp:not-open:hidden',
+  helpHeader:
+    'ctp:flex ctp:flex-wrap ctp:items-center ctp:gap-3 ctp:border-b ctp:border-surface0 ctp:bg-mantle ctp:px-4 ctp:py-3',
+  helpHeading: 'ctp:mr-auto ctp:text-lg ctp:font-bold',
+  helpBody: 'ctp:min-h-0 ctp:flex-1 ctp:overflow-y-auto ctp:px-4 ctp:py-5 ctp:sm:px-6',
+  helpList: 'ctp:flex ctp:flex-col ctp:gap-6',
+  helpExample: 'ctp:flex ctp:flex-col ctp:gap-2',
+  helpTitle: 'ctp:font-bold ctp:text-text',
+  helpNote: 'ctp:text-sm ctp:text-subtext0',
+  helpCode: 'ctp:rounded ctp:bg-surface0 ctp:px-1 ctp:py-0.5 ctp:font-mono ctp:text-[0.85em]',
+  helpPair: 'ctp:grid ctp:gap-2',
+  helpPairSplit: 'ctp:md:grid-cols-2',
+  helpSource:
+    'ctp:overflow-x-auto ctp:rounded-lg ctp:bg-mantle ctp:px-3 ctp:py-2.5 ctp:font-mono ctp:text-sm ctp:leading-relaxed ctp:whitespace-pre ctp:text-subtext1',
+  helpResult: 'ctp:min-w-0 ctp:rounded-lg ctp:border ctp:border-surface0 ctp:px-4 ctp:py-3',
+  helpKeys: 'ctp:grid ctp:gap-x-8 ctp:gap-y-2 ctp:sm:grid-cols-2',
+  helpKeyRow: 'ctp:flex ctp:items-center ctp:gap-3 ctp:text-sm',
+  helpKeyCombo: 'ctp:flex ctp:w-28 ctp:shrink-0 ctp:gap-1',
+  helpKbd:
+    'ctp:min-w-6 ctp:rounded ctp:border ctp:border-b-2 ctp:border-surface1 ctp:bg-mantle ctp:px-1.5 ctp:py-0.5 ctp:text-center ctp:font-mono ctp:text-xs ctp:text-text',
 } as const

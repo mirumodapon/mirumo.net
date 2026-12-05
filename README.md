@@ -188,6 +188,7 @@ export default {
   | `⌘⇧H` / `Ctrl+⇧+H` | 螢光筆                     |
   | `⌘K` / `Ctrl+K`    | 連結，選取網址讓你直接貼上 |
 
+- **說明**：工具列的 `?` 按鈕打開說明，分成「基本語法」、「本站延伸」與「快捷鍵」。語法範例左邊是原始碼，右邊是用同一個渲染器產生的結果；快捷鍵依作業系統顯示 `⌘` 或 `Ctrl`。內容在 `src/lib/help.ts`，格式快捷鍵直接讀編輯器的 keymap，新增時不會漏掉。
 - **插入**：工具列的「插入」可以加入 GitHub 提示框（`[!NOTE]` 等五種）與 container（`success`、`info`、`warning`、`danger`、`spoiler`）。有選取文字時會包住它，否則插入「內容」並選取，直接打字就會取代；前後會自動空一行。
 - **版面**：編輯、分割、預覽三種，選擇存在 `localStorage`（`mkedit:view`）。螢幕寬度小於 768px 時沒有分割，選分割會顯示編輯器。
 - **檔案**：內容與檔名自動存在 `localStorage`（`mkedit:draft`），重新整理不會不見。可以開啟本機的 `.md`，或用「下載」、`⌘S` / `Ctrl+S` 存成 `.md`（沒有副檔名會自動補上）。
@@ -211,7 +212,7 @@ import '@mirumo/arcade-ui/index.css'
 
 ## 元件庫 `@mirumo/catppuccin-ui`
 
-[Catppuccin](https://catppuccin.com/) 主題的元件，從 Apps 清單抽出來：`CtpBadge`、`CtpButton`、`CtpCard`、`CtpEmptyState`、`CtpIcon`、`CtpSearchField`、`CtpTag`、`CtpThemeToggle`。
+[Catppuccin](https://catppuccin.com/) 主題的元件，從 Apps 清單抽出來：`CtpBadge`、`CtpButton`、`CtpCard`、`CtpEmptyState`、`CtpIcon`、`CtpIconButton`、`CtpSearchField`、`CtpTag`、`CtpThemeToggle`。
 
 ```ts
 import { CtpCard, CtpTag } from '@mirumo/catppuccin-ui'
@@ -221,6 +222,7 @@ import '@mirumo/catppuccin-ui/index.css'
 - **前綴**：元件以 `Ctp` 開頭。跟 arcade-ui 一樣由套件負責 Tailwind，使用 `prefix(ctp)`：class 寫成 `ctp:bg-mantle`，CSS 變數是 `--ctp-color-*`。使用端自己的 class 也要加 `ctp:`。
 - **配色**：預設是 Latte（亮色），系統為暗色時切成 Mocha。`<html data-theme="light|dark">` 可以固定其中一個；`data-theme` 也能放在任何元素上，只影響它底下的內容。
 - **主題切換**：`CtpThemeToggle` 搭配 feat-ui 的 `useThemeMode`。
+- **只有 icon 的按鈕**：`CtpIconButton` 用 `label` 當 `aria-label`，滑鼠移過去或鍵盤聚焦時顯示同樣文字的提示，`tooltipSide` 決定在上方或下方。`CtpThemeToggle` 的 `iconOnly` 就是用它。
 - **注意**：palette 有 `base` 這個顏色，所以 `ctp:text-base` 是文字顏色而不是字級，要指定字級請用 `ctp:text-[1rem]` 之類的寫法。
 - **Story**：放在 `apps/storybook/src/catppuccin/`，每個 story 並排顯示 Latte 與 Mocha。
 

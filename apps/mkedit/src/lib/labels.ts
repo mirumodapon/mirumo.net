@@ -9,6 +9,10 @@ export const labels = {
   loading: '預覽載入中…',
   problems: { yaml: 'frontmatter 格式錯誤', field: 'frontmatter 欄位錯誤' },
   insert: '插入',
+  help: 'Markdown 說明',
+  helpButton: '說明',
+  helpSections: '說明分類',
+  close: '關閉',
   renderError: '預覽失敗',
   theme: { system: '跟隨系統', light: 'Latte', dark: 'Mocha' },
 } as const

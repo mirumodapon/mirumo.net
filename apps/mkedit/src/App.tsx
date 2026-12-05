@@ -1,6 +1,7 @@
 import type { EditorView } from '@codemirror/view'
 import { useEffect, useState } from 'react'
 import { Editor } from './components/Editor'
+import { HelpDialog } from './components/HelpDialog'
 import { Preview } from './components/Preview'
 import { Toolbar } from './components/Toolbar'
 import { useDraft } from './hooks/useDraft'
@@ -31,6 +32,7 @@ export function App() {
   const shown = effectiveView(view, wide)
   const preview = usePreview(draft.content)
   const [editor, setEditor] = useState<EditorView | null>(null)
+  const [help, setHelp] = useState(false)
   const [previewPane, setPreviewPane] = useState<HTMLElement | null>(null)
 
   useScrollSync({
@@ -70,6 +72,7 @@ export function App() {
         onOpen={open}
         onDownload={save}
         onInsert={insert}
+        onHelp={() => setHelp(true)}
         view={shown}
         views={availableViews(wide)}
         onViewChange={setView}
@@ -97,6 +100,7 @@ export function App() {
           </div>
         </section>
       </main>
+      <HelpDialog open={help} onClose={() => setHelp(false)} />
     </div>
   )
 }

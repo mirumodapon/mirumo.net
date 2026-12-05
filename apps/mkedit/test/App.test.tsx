@@ -17,4 +17,7 @@ describe('App', () => {
     expect(html).toMatch(/<section aria-label="Markdown 原始碼" class="mkedit-editor/)
     expect(html).toContain('預覽載入中')
   })
+  it('has a help button next to the theme toggle', () => {
+    expect(html).toMatch(/<button type="button" aria-label="說明"[^>]*><i class="ti ti-help/)
+  })
 })

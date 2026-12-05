@@ -1,4 +1,4 @@
-import { CtpButton, CtpIcon, CtpThemeToggle } from '@mirumo/catppuccin-ui'
+import { CtpButton, CtpIcon, CtpIconButton, CtpThemeToggle } from '@mirumo/catppuccin-ui'
 import { useThemeMode } from '@mirumo/feat-ui'
 import { clsx } from 'clsx'
 import { useRef, type ChangeEvent } from 'react'
@@ -15,6 +15,7 @@ export type ToolbarProps = {
   onOpen: (file: File) => void
   onDownload: () => void
   onInsert: (item: BlockItem) => void
+  onHelp: () => void
   view: View
   views: readonly View[]
   onViewChange: (view: View) => void
@@ -26,6 +27,7 @@ export function Toolbar({
   onOpen,
   onDownload,
   onInsert,
+  onHelp,
   view,
   views,
   onViewChange,
@@ -73,6 +75,7 @@ export function Toolbar({
           </button>
         ))}
       </div>
+      <CtpIconButton icon="help" label={labels.helpButton} tooltipSide="bottom" onClick={onHelp} />
       <CtpThemeToggle
         mode={theme}
         onChange={setTheme}
