@@ -31,6 +31,14 @@ export default defineExplore({
       badges: ['alpha'],
     },
     {
+      name: 'MKEdit',
+      url: '../mkedit/',
+      icon: 'markdown',
+      description: 'Markdown 編輯器，即時預覽',
+      tags: ['工具', '寫作'],
+      badges: ['NEW'],
+    },
+    {
       name: 'Home',
       url: '../',
       icon: 'home',

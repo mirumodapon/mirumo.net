@@ -1,0 +1,18 @@
+@import '@mirumo/page/index.css';
+
+@source './';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.mkedit-editor .cm-editor {
+  height: 100%;
+}
+
+.mkedit-editor .cm-scroller {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  line-height: 1.7;
+}

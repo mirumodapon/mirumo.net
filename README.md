@@ -6,6 +6,7 @@
 - **Apps 清單**：`/apps/`
 - **專案清單**：`/projects/`
 - **大字訊息**：`/sm/`
+- **Markdown 編輯器**：`/mkedit/`
 - **Storybook**：`/storybook/`
 
 ## 專案結構
@@ -18,6 +19,7 @@
 | `apps/apps-list`         | `@mirumo/apps-list`     | Apps 清單（Vite + React）          |
 | `apps/projects-list`     | `@mirumo/projects-list` | 專案清單（Vite + React）           |
 | `apps/sm`                | `@mirumo/sm`            | 全螢幕大字訊息（Vite + React）     |
+| `apps/mkedit`            | `@mirumo/mkedit`        | Markdown 編輯器與即時預覽          |
 | `apps/content`           | `@mirumo/content`       | 根目錄的 markdown 頁面（如關於頁） |
 | `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                     |
 | `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式        |
@@ -39,7 +41,7 @@
 | `src/vite/`       | build 時在 Node 執行的 Vite 外掛（`@mirumo/explore/vite`）   |
 | `test/`           | 測試（`*.test.ts(x)`），從 `../src/...` 引入                 |
 
-`apps/home`、`apps/sm` 的測試也放在各自的 `test/`，資料夾結構跟 `src/` 一樣，例如 `src/weather/api.ts` 的測試是 `test/weather/api.test.ts`。
+`apps/home`、`apps/sm`、`apps/mkedit` 的測試也放在各自的 `test/`，資料夾結構跟 `src/` 一樣，例如 `src/weather/api.ts` 的測試是 `test/weather/api.test.ts`。
 
 ## 開始
 
@@ -52,6 +54,7 @@ pnpm --filter @mirumo/home dev           # 首頁
 pnpm --filter @mirumo/apps-list dev      # Apps 清單
 pnpm --filter @mirumo/projects-list dev  # 專案清單
 pnpm --filter @mirumo/sm dev             # 大字訊息
+pnpm --filter @mirumo/mkedit dev         # Markdown 編輯器
 pnpm --filter @mirumo/content dev        # Markdown 頁面（首頁列出所有頁面）
 pnpm --filter @mirumo/storybook dev      # Storybook
 ```
@@ -69,6 +72,7 @@ pnpm --filter @mirumo/home build        # 輸出到 apps/home/dist/
 pnpm --filter @mirumo/apps-list build   # 輸出到 apps/apps-list/dist/
 pnpm --filter @mirumo/projects-list build  # 輸出到 apps/projects-list/dist/
 pnpm --filter @mirumo/sm build          # 輸出到 apps/sm/dist/
+pnpm --filter @mirumo/mkedit build      # 輸出到 apps/mkedit/dist/
 pnpm --filter @mirumo/content build     # 輸出到 apps/content/dist/
 pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-static/
 ```
@@ -165,6 +169,16 @@ export default {
 
 樣式直接使用 Tailwind，不依賴 arcade-ui 的主題；icon 一樣使用 Tabler webfont。
 
+## Markdown 編輯器 `apps/mkedit`
+
+左邊寫 markdown，右邊即時預覽。預覽直接在瀏覽器裡跑 `@mirumo/markdown` 的渲染器，樣式用 `@mirumo/page` 的 `PageContent`，所以看到的就是放進 `apps/content/pages/` 後的樣子。
+
+- **編輯器**：CodeMirror 6，markdown 語法上色，code block 內依語言上色，開頭的 frontmatter 以 YAML 上色；顏色讀 Catppuccin 變數，跟著亮暗切換。
+- **預覽**：停止輸入 150ms 後重新渲染，舊的結果會被丟掉。frontmatter 的 `title`、`description` 顯示成標題與說明；YAML 寫錯時上方會出現錯誤，內文照常顯示。markdown-it、Shiki 與 YAML 在第一次預覽時才載入，編輯器會先出現。
+- **版面**：編輯、分割、預覽三種，選擇存在 `localStorage`（`mkedit:view`）。螢幕寬度小於 768px 時沒有分割，選分割會顯示編輯器。
+- **檔案**：內容與檔名自動存在 `localStorage`（`mkedit:draft`），重新整理不會不見。可以開啟本機的 `.md`，或用「下載」、`⌘S` / `Ctrl+S` 存成 `.md`（沒有副檔名會自動補上）。
+- **限制**：相對路徑的圖片會照原路徑顯示，在編輯器裡通常是破圖。預覽允許 HTML，只適合預覽自己寫的內容。
+
 ## 元件庫 `@mirumo/arcade-ui`
 
 ### 使用
@@ -230,11 +244,12 @@ import '@mirumo/catppuccin-ui/index.css'
 
 markdown-it 的設定與 React 的顯示元件，Markdown 項目用的就是它。
 
-- **`createMarkdown()`**（Node，build 時用）：回傳 `render(source)`，得到 `{ html, assets }`。`assets` 是內文裡的相對路徑圖片，`html` 中對應的位置是 placeholder，由使用端換成打包後的網址。
-- **`parseFrontmatter(source)`**：拆出開頭 `---` 之間的 YAML 與內文。
+- **`createMarkdown()`**（build 時在 Node 用，`apps/mkedit` 在瀏覽器用）：回傳 `render(source)`，得到 `{ html, assets }`。`assets` 是內文裡的相對路徑圖片，`html` 中對應的位置是 placeholder，由使用端換成打包後的網址。
+- **`parseFrontmatter(source)`**：拆出開頭 `---` 之間的 YAML 與內文。`splitFrontmatter(source)` 只切開、不解析 YAML，YAML 寫錯時也能拿到內文。
 - **`htmlModule(rendered, file)`**：把 `render` 的結果轉成 JavaScript 模組的片段，每張圖片一行 `import`，HTML 是接上這些網址的字串運算式；Vite 外掛用它產生虛擬模組。
 - **`staticHtml(rendered, file, root)`**：把 placeholder 換成從 `root` 出發的相對路徑，可以直接寫進 `index.html`，交給 Vite 處理。
 - **`MarkdownContent`**（`@mirumo/markdown/react`，瀏覽器用）：把 HTML 轉成 React，遇到註冊過的元件名稱（不分大小寫）就換成該元件。
+- **`@mirumo/markdown/render`**：只有 `createMarkdown`、frontmatter 與 asset 工具，不會引入 `node:path`，瀏覽器端從這裡 import；`htmlModule`、`staticHtml` 只在主入口。
 
 | 語法             | 寫法                                                                             |
 | ---------------- | -------------------------------------------------------------------------------- |
@@ -339,6 +354,7 @@ GitHub Actions（`.github/workflows/`）：
 | `/apps/`      | Apps 清單                             |
 | `/projects/`  | 專案清單                              |
 | `/sm/`        | 大字訊息                              |
+| `/mkedit/`    | Markdown 編輯器                       |
 | `/storybook/` | Storybook                             |
 
 ```sh
