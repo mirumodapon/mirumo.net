@@ -1,5 +1,6 @@
 export { assetPattern, assetPlaceholder, isRelativeAsset } from './lib/assets'
 export { createMarkdown, shikiThemes } from './createMarkdown'
-export type { MarkdownRenderer, RenderedMarkdown } from './createMarkdown'
+export type { MarkdownOptions, MarkdownRenderer, RenderedMarkdown } from './createMarkdown'
+export { sourceLineAttribute } from './plugins/sourceLines'
 export { parseFrontmatter, splitFrontmatter } from './lib/frontmatter'
 export type { Frontmatter } from './lib/frontmatter'

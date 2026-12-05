@@ -10,6 +10,7 @@ import MarkdownIt, { type MarkdownIt as Md } from 'markdown-it'
 import { bundledLanguages, createHighlighter, type BundledLanguage } from 'shiki'
 import { assetPlaceholder, isRelativeAsset } from './lib/assets'
 import { containers } from './plugins/container'
+import { sourceLines } from './plugins/sourceLines'
 
 export const shikiThemes = { light: 'catppuccin-latte', dark: 'catppuccin-mocha' } as const
 
@@ -50,7 +51,11 @@ function collectAssets(md: Md) {
   }
 }
 
-export async function createMarkdown(): Promise<MarkdownRenderer> {
+export type MarkdownOptions = {
+  sourceLines?: boolean
+}
+
+export async function createMarkdown(options: MarkdownOptions = {}): Promise<MarkdownRenderer> {
   const highlighter = await createHighlighter({
     themes: Object.values(shikiThemes),
     langs: [],
@@ -71,6 +76,7 @@ export async function createMarkdown(): Promise<MarkdownRenderer> {
     .use(legacyImgSize)
     .use(imgLazyload)
   collectAssets(md)
+  if (options.sourceLines) md.use(sourceLines)
   const highlight = md.options.highlight!
   md.options.highlight = (code, lang, attrs) => {
     const known = !lang || highlighter.getLoadedLanguages().includes(lang)
