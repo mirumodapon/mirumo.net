@@ -2,16 +2,19 @@ import { CtpButton, CtpIcon, CtpThemeToggle } from '@mirumo/catppuccin-ui'
 import { useThemeMode } from '@mirumo/feat-ui'
 import { clsx } from 'clsx'
 import { useRef, type ChangeEvent } from 'react'
+import type { BlockItem } from '../lib/blocks'
 import { markdownAccept } from '../lib/file'
 import { labels } from '../lib/labels'
 import { layout } from '../lib/layout'
 import { viewIcons, type View } from '../lib/views'
+import { InsertMenu } from './InsertMenu'
 
 export type ToolbarProps = {
   name: string
   onNameChange: (name: string) => void
   onOpen: (file: File) => void
   onDownload: () => void
+  onInsert: (item: BlockItem) => void
   view: View
   views: readonly View[]
   onViewChange: (view: View) => void
@@ -22,6 +25,7 @@ export function Toolbar({
   onNameChange,
   onOpen,
   onDownload,
+  onInsert,
   view,
   views,
   onViewChange,
@@ -53,6 +57,7 @@ export function Toolbar({
       <CtpButton prefix="download" onClick={onDownload}>
         {labels.download}
       </CtpButton>
+      <InsertMenu onInsert={onInsert} />
       <span className={layout.spacer} />
       <div role="group" aria-label={labels.view} className={layout.views}>
         {views.map((option) => (

@@ -174,7 +174,21 @@ export default {
 左邊寫 markdown，右邊即時預覽。預覽直接在瀏覽器裡跑 `@mirumo/markdown` 的渲染器，樣式用 `@mirumo/page` 的 `PageContent`，所以看到的就是放進 `apps/content/pages/` 後的樣子。
 
 - **編輯器**：CodeMirror 6，markdown 語法上色，code block 內依語言上色，開頭的 frontmatter 以 YAML 上色；顏色讀 Catppuccin 變數，跟著亮暗切換。
-- **預覽**：停止輸入 150ms 後重新渲染，舊的結果會被丟掉。frontmatter 的 `title`、`description` 顯示成標題與說明；YAML 寫錯時上方會出現錯誤，內文照常顯示。markdown-it、Shiki 與 YAML 在第一次預覽時才載入，編輯器會先出現。
+- **預覽**：停止輸入 150ms 後重新渲染，舊的結果會被丟掉。markdown-it、Shiki 與 YAML 在第一次預覽時才載入，編輯器會先出現。
+- **frontmatter**：跟 `@mirumo/page` 用同一個 `toPageMeta` 檢查，標題區也是同一個 `PageHeader`，所以 `title`、`description`、`back`（`href` 與 `label` 都寫了才顯示）跟上線後一樣；分頁標題跟著 `documentTitle` 或 `title` 改變。YAML 寫錯顯示「格式錯誤」，欄位不符合頁面規則（例如少了 `title`）顯示「欄位錯誤」，內文都照常顯示。沒有 frontmatter 時不檢查。
+- **捲動同步**：分割版面下，捲動任一邊，另一邊會捲到對應的位置。渲染時開啟 `sourceLines`，每個區塊帶著原始行號，兩邊用這些位置內插對齊。
+- **格式快捷鍵**：選取文字後按一次加上、再按一次移除；沒有選取時插入一對符號，游標在中間。
+
+  | 快捷鍵             | 格式                       |
+  | ------------------ | -------------------------- |
+  | `⌘B` / `Ctrl+B`    | 粗體                       |
+  | `⌘I` / `Ctrl+I`    | 斜體                       |
+  | `⌘E` / `Ctrl+E`    | 行內程式碼                 |
+  | `⌘⇧X` / `Ctrl+⇧+X` | 刪除線                     |
+  | `⌘⇧H` / `Ctrl+⇧+H` | 螢光筆                     |
+  | `⌘K` / `Ctrl+K`    | 連結，選取網址讓你直接貼上 |
+
+- **插入**：工具列的「插入」可以加入 GitHub 提示框（`[!NOTE]` 等五種）與 container（`success`、`info`、`warning`、`danger`、`spoiler`）。有選取文字時會包住它，否則插入「內容」並選取，直接打字就會取代；前後會自動空一行。
 - **版面**：編輯、分割、預覽三種，選擇存在 `localStorage`（`mkedit:view`）。螢幕寬度小於 768px 時沒有分割，選分割會顯示編輯器。
 - **檔案**：內容與檔名自動存在 `localStorage`（`mkedit:draft`），重新整理不會不見。可以開啟本機的 `.md`，或用「下載」、`⌘S` / `Ctrl+S` 存成 `.md`（沒有副檔名會自動補上）。
 - **限制**：相對路徑的圖片會照原路徑顯示，在編輯器裡通常是破圖。預覽允許 HTML，只適合預覽自己寫的內容。
@@ -244,7 +258,7 @@ import '@mirumo/catppuccin-ui/index.css'
 
 markdown-it 的設定與 React 的顯示元件，Markdown 項目用的就是它。
 
-- **`createMarkdown()`**（build 時在 Node 用，`apps/mkedit` 在瀏覽器用）：回傳 `render(source)`，得到 `{ html, assets }`。`assets` 是內文裡的相對路徑圖片，`html` 中對應的位置是 placeholder，由使用端換成打包後的網址。
+- **`createMarkdown(options?)`**（build 時在 Node 用，`apps/mkedit` 在瀏覽器用）：回傳 `render(source)`，得到 `{ html, assets }`。`{ sourceLines: true }` 會在每個區塊加上 `data-source-line`（從 0 開始的原始行號），給編輯器捲動同步用。`assets` 是內文裡的相對路徑圖片，`html` 中對應的位置是 placeholder，由使用端換成打包後的網址。
 - **`parseFrontmatter(source)`**：拆出開頭 `---` 之間的 YAML 與內文。`splitFrontmatter(source)` 只切開、不解析 YAML，YAML 寫錯時也能拿到內文。
 - **`htmlModule(rendered, file)`**：把 `render` 的結果轉成 JavaScript 模組的片段，每張圖片一行 `import`，HTML 是接上這些網址的字串運算式；Vite 外掛用它產生虛擬模組。
 - **`staticHtml(rendered, file, root)`**：把 placeholder 換成從 `root` 出發的相對路徑，可以直接寫進 `index.html`，交給 Vite 處理。
@@ -334,7 +348,7 @@ meta:
 - **內容先寫進 HTML**：build 時把標題與 markdown 內文直接放進 `index.html` 的 `#root`，搜尋引擎、連結預覽與關閉 JavaScript 的瀏覽器都看得到完整內容；JavaScript 載入後由 React 接手，加上主題切換與 markdown 裡的元件。`<title>`、返回連結與所有 meta 也都寫在 HTML 裡。
 - **主題**：選擇存在 localStorage 的 `page:theme`。
 - **開發**：dev server 的 `/` 列出所有頁面；監看 `pages/` 與 `page.config.ts`，新增或修改後自動重新整理。
-- **元件**：`MarkdownPage` 是整個頁面；`PageContent` 只有套上 `.page-markdown` 樣式與預設元件的 markdown 內文，explore 的內容頁也用它。
+- **元件**：`MarkdownPage` 是整個頁面；`PageHeader` 是標題、說明與返回連結；`PageContent` 只有套上 `.page-markdown` 樣式與預設元件的 markdown 內文，explore 的內容頁也用它。`toPageMeta` 檢查 frontmatter，build 與 `apps/mkedit` 共用。
 - **樣式**：`@mirumo/page/index.css` 包含 Catppuccin 與 markdown 樣式；只要 markdown 樣式時引入 `@mirumo/page/markdown.css`。
 - **Vite**：跟清單一樣，指令要加 `--configLoader runner`。可以用 `page({ config: 'other.config.ts', content: 'docs' })` 指定別的設定檔與 markdown 資料夾。
 

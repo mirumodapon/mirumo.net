@@ -13,10 +13,14 @@ export const layout = {
   editor: 'mkedit-editor ctp:min-w-0 ctp:flex-1 ctp:overflow-hidden',
   divider: 'ctp:w-px ctp:bg-surface0',
   preview: 'ctp:min-w-0 ctp:flex-1 ctp:overflow-y-auto',
-  previewBody: 'ctp:mx-auto ctp:flex ctp:max-w-3xl ctp:flex-col ctp:gap-6 ctp:px-6 ctp:py-8',
-  header: 'ctp:flex ctp:flex-col ctp:gap-2 ctp:border-b ctp:border-surface0 ctp:pb-5',
-  title: 'ctp:text-3xl ctp:font-bold ctp:text-text',
-  description: 'ctp:text-subtext0',
+  previewBody: 'ctp:mx-auto ctp:flex ctp:max-w-3xl ctp:flex-col ctp:gap-8 ctp:px-6 ctp:py-8',
+  menu: 'ctp:relative',
+  menuPanel:
+    'ctp:absolute ctp:top-full ctp:left-0 ctp:z-20 ctp:mt-1 ctp:flex ctp:w-56 ctp:flex-col ctp:gap-2 ctp:rounded-lg ctp:border ctp:border-surface1 ctp:bg-mantle ctp:p-1.5 ctp:shadow-lg',
+  menuGroup: 'ctp:px-2 ctp:pt-1 ctp:text-xs ctp:font-bold ctp:text-overlay1',
+  menuItem:
+    'ctp:flex ctp:w-full ctp:cursor-pointer ctp:items-center ctp:justify-between ctp:gap-3 ctp:rounded-md ctp:px-2 ctp:py-1.5 ctp:text-left ctp:text-sm ctp:text-text ctp:hover:bg-surface0 ctp:focus-visible:bg-surface0 ctp:focus-visible:outline-none',
+  menuSyntax: 'ctp:font-mono ctp:text-xs ctp:text-overlay1',
   status: 'ctp:text-sm ctp:text-overlay1',
   error:
     'ctp:flex ctp:items-start ctp:gap-2 ctp:rounded-lg ctp:border ctp:border-red/40 ctp:bg-red/10 ctp:px-3 ctp:py-2 ctp:text-sm ctp:text-red',

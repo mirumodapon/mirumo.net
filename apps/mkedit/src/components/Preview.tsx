@@ -1,5 +1,5 @@
 import { CtpIcon } from '@mirumo/catppuccin-ui'
-import { PageContent } from '@mirumo/page'
+import { PageContent, PageHeader } from '@mirumo/page'
 import type { PreviewState } from '../hooks/usePreview'
 import { labels } from '../lib/labels'
 import { layout } from '../lib/layout'
@@ -23,17 +23,13 @@ export function Preview({ preview, failure }: PreviewState) {
       <p className={layout.status}>{labels.loading}</p>
     )
   }
+  const { header, problem, html } = preview
   return (
     <>
       {failure && <Problem title={labels.renderError} message={failure} />}
-      {preview.error && <Problem title={labels.frontmatterError} message={preview.error} />}
-      {(preview.title || preview.description) && (
-        <header className={layout.header}>
-          {preview.title && <h1 className={layout.title}>{preview.title}</h1>}
-          {preview.description && <p className={layout.description}>{preview.description}</p>}
-        </header>
-      )}
-      <PageContent html={preview.html} />
+      {problem && <Problem title={labels.problems[problem.kind]} message={problem.message} />}
+      {header && <PageHeader {...header} />}
+      <PageContent html={html} />
     </>
   )
 }

@@ -1,3 +1,4 @@
+import type { EditorView } from '@codemirror/view'
 import { useEffect, useState } from 'react'
 import { Editor } from './components/Editor'
 import { Preview } from './components/Preview'
@@ -5,10 +6,15 @@ import { Toolbar } from './components/Toolbar'
 import { useDraft } from './hooks/useDraft'
 import { useMediaQuery } from './hooks/useMediaQuery'
 import { usePreview } from './hooks/usePreview'
+import { useScrollSync } from './hooks/useScrollSync'
+import { blockPlaceholder, type BlockItem } from './lib/blocks'
 import { downloadMarkdown, readMarkdownFile } from './lib/file'
+import { insertBlock } from './lib/format'
 import { labels } from './lib/labels'
 import { layout } from './lib/layout'
 import { availableViews, effectiveView, readView, viewKey, type View } from './lib/views'
+
+export const appTitle = 'MKEDIT · MIRUMO.NET'
 
 function storedView(): View {
   try {
@@ -24,6 +30,21 @@ export function App() {
   const wide = useMediaQuery('(min-width: 768px)')
   const shown = effectiveView(view, wide)
   const preview = usePreview(draft.content)
+  const [editor, setEditor] = useState<EditorView | null>(null)
+  const [previewPane, setPreviewPane] = useState<HTMLElement | null>(null)
+
+  useScrollSync({
+    view: editor,
+    preview: previewPane,
+    lineOffset: preview.preview?.lineOffset ?? 0,
+    enabled: shown === 'split',
+    html: preview.preview?.html,
+  })
+
+  const documentTitle = preview.preview?.documentTitle
+  useEffect(() => {
+    document.title = documentTitle ? `${documentTitle} · MKEDIT` : appTitle
+  }, [documentTitle])
 
   useEffect(() => {
     try {
@@ -35,6 +56,11 @@ export function App() {
 
   const save = () => downloadMarkdown(draft)
   const open = async (file: File) => setDraft(await readMarkdownFile(file))
+  const insert = (item: BlockItem) => {
+    if (!editor) return
+    insertBlock(item.template, blockPlaceholder)(editor)
+    editor.focus()
+  }
 
   return (
     <div className={layout.shell}>
@@ -43,6 +69,7 @@ export function App() {
         onNameChange={(name) => setDraft((last) => ({ ...last, name }))}
         onOpen={open}
         onDownload={save}
+        onInsert={insert}
         view={shown}
         views={availableViews(wide)}
         onViewChange={setView}
@@ -53,12 +80,18 @@ export function App() {
             value={draft.content}
             onChange={(content) => setDraft((last) => ({ ...last, content }))}
             onSave={save}
+            onView={setEditor}
             label={labels.editor}
             className="ctp:h-full"
           />
         </section>
         {shown === 'split' && <div className={layout.divider} />}
-        <section aria-label={labels.preview} hidden={shown === 'edit'} className={layout.preview}>
+        <section
+          ref={setPreviewPane}
+          aria-label={labels.preview}
+          hidden={shown === 'edit'}
+          className={layout.preview}
+        >
           <div className={layout.previewBody}>
             <Preview {...preview} />
           </div>

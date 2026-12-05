@@ -5,21 +5,23 @@ import { EditorView, keymap } from '@codemirror/view'
 import { basicSetup } from 'codemirror'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { editorTheme } from '../lib/editorTheme'
+import { formatKeymap } from '../lib/keymap'
 
 export type EditorProps = {
   value: string
   onChange: (value: string) => void
   onSave?: () => void
+  onView?: (view: EditorView | null) => void
   label?: string
   className?: string
 }
 
-export function Editor({ value, onChange, onSave, label, className }: EditorProps) {
+export function Editor({ value, onChange, onSave, onView, label, className }: EditorProps) {
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<EditorView>(null)
-  const latest = useRef({ value, onChange, onSave })
+  const latest = useRef({ value, onChange, onSave, onView })
   useLayoutEffect(() => {
-    latest.current = { value, onChange, onSave }
+    latest.current = { value, onChange, onSave, onView }
   })
 
   useEffect(() => {
@@ -36,6 +38,7 @@ export function Editor({ value, onChange, onSave, label, className }: EditorProp
               return true
             },
           },
+          ...formatKeymap,
         ]),
         basicSetup,
         yamlFrontmatter({
@@ -50,7 +53,9 @@ export function Editor({ value, onChange, onSave, label, className }: EditorProp
       ],
     })
     view.current = editor
+    latest.current.onView?.(editor)
     return () => {
+      latest.current.onView?.(null)
       editor.destroy()
       view.current = null
     }

@@ -7,7 +7,8 @@ export const labels = {
   editor: 'Markdown 原始碼',
   preview: '預覽',
   loading: '預覽載入中…',
-  frontmatterError: 'frontmatter 格式錯誤',
+  problems: { yaml: 'frontmatter 格式錯誤', field: 'frontmatter 欄位錯誤' },
+  insert: '插入',
   renderError: '預覽失敗',
   theme: { system: '跟隨系統', light: 'Latte', dark: 'Mocha' },
 } as const
