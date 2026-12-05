@@ -5,9 +5,9 @@ import {
   splitFrontmatter,
   type MarkdownRenderer,
 } from '@mirumo/markdown/render'
-import { resolveBack, toPageMeta, type PageLink } from '@mirumo/page'
+import { toPageMeta } from '@mirumo/page'
 
-export type PreviewHeader = { title: string; description?: string; back?: PageLink }
+export type PreviewHeader = { title: string; description?: string }
 
 export type PreviewProblem = { kind: 'yaml' | 'field'; message: string }
 
@@ -43,10 +43,6 @@ const fieldMessage = (message: string) => message.replace(/^\[page\] [^:]*: /, '
 
 const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value : undefined)
 
-function completeBack(back: Partial<PageLink> | undefined): PageLink | undefined {
-  return back?.href && back.label ? { href: back.href, label: back.label } : undefined
-}
-
 type Frontmatter = Omit<Preview, 'html' | 'lineOffset'>
 
 function frontmatter(source: string): Frontmatter {
@@ -59,11 +55,7 @@ function frontmatter(source: string): Frontmatter {
   try {
     const meta = toPageMeta('frontmatter', data)
     return {
-      header: {
-        title: meta.title,
-        description: meta.description,
-        back: completeBack(resolveBack(undefined, meta.back)),
-      },
+      header: { title: meta.title, description: meta.description },
       documentTitle: meta.documentTitle ?? meta.title,
     }
   } catch (error) {

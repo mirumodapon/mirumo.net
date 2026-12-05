@@ -14,20 +14,20 @@ describe('restoreAssets', () => {
 describe('renderPreview', () => {
   it('builds the page header from the frontmatter', async () => {
     const result = await preview(
-      '---\ntitle: 標題\ndescription: 說明\ndocumentTitle: TAB\nback:\n  href: ../\n  label: 首頁\n---\n# Hi\n',
+      '---\ntitle: 標題\ndescription: 說明\ndocumentTitle: TAB\n---\n# Hi\n',
     )
-    expect(result.header).toEqual({
-      title: '標題',
-      description: '說明',
-      back: { href: '../', label: '首頁' },
-    })
+    expect(result.header).toEqual({ title: '標題', description: '說明' })
     expect(result.documentTitle).toBe('TAB')
     expect(result.problem).toBeUndefined()
     expect(result.html).not.toContain('title:')
   })
-  it('leaves out a back link that the page config would have to finish', async () => {
+  it('reports a back link because only the page config sets it', async () => {
     const result = await preview('---\ntitle: T\nback:\n  label: 返回\n---\n')
-    expect(result.header?.back).toBeUndefined()
+    expect(result.problem).toEqual({
+      kind: 'field',
+      message: '`back` is set for every page in page.config.ts',
+    })
+    expect(result.header).toEqual({ title: 'T', description: undefined })
   })
   it('has no header or problem without frontmatter', async () => {
     const result = await preview('# Hi\n')

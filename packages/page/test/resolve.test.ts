@@ -1,16 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { metaAttribute, resolveBack, resolvePage } from '../src/lib/resolve'
-
-describe('resolveBack', () => {
-  const global = { href: '../', label: '首頁' }
-
-  it('uses the global link unless the page changes it', () => {
-    expect(resolveBack(global, undefined)).toEqual(global)
-    expect(resolveBack(global, { label: '返回' })).toEqual({ href: '../', label: '返回' })
-    expect(resolveBack(global, false)).toBeUndefined()
-    expect(resolveBack(undefined, { href: '/' })).toEqual({ href: '/' })
-  })
-})
+import { metaAttribute, resolvePage } from '../src/lib/resolve'
 
 describe('resolvePage', () => {
   it('merges theme labels: defaults, then config, then page', () => {
@@ -21,8 +10,10 @@ describe('resolvePage', () => {
     expect(themeLabels).toEqual({ system: '跟隨系統', light: 'Light', dark: '暗' })
   })
 
-  it('drops a back link that is missing its href or label', () => {
-    expect(resolvePage({}, { title: 'x', back: { label: '返回' } }).back).toBeUndefined()
+  it('takes the back link from the config only', () => {
+    expect(resolvePage({}, { title: 'x' }).back).toBeUndefined()
+    const back = { href: '../', label: '首頁' }
+    expect(resolvePage({ back }, { title: 'x' }).back).toBe(back)
   })
 
   it('lets the title and description tags be replaced by the page meta', () => {

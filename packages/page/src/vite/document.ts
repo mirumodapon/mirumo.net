@@ -3,7 +3,7 @@ import { htmlModule, parseFrontmatter, staticHtml, type MarkdownRenderer } from 
 import type { PageConfig } from '../config'
 import type { PageMeta } from '../lib/document'
 import { layout } from '../lib/layout'
-import { fail, toPageMeta } from '../lib/meta'
+import { toPageMeta } from '../lib/meta'
 import { metaAttribute, resolvePage, type ResolvedPage } from '../lib/resolve'
 
 export { toPageMeta }
@@ -29,9 +29,6 @@ export async function loadPage(
   const { data, content } = parseFrontmatter(await readFile(file, 'utf8'))
   const meta = toPageMeta(file, data)
   const resolved = resolvePage(config, meta)
-  if (meta.back && !resolved.back) {
-    fail(file, '`back` needs both `href` and `label`, here or in the page config')
-  }
   const rendered = await renderer.render(content)
   const { imports, expression } = htmlModule(rendered, file)
   const module = [

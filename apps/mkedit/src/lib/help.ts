@@ -71,8 +71,8 @@ export const extendedSyntax: HelpExample[] = [
     id: 'frontmatter',
     title: 'Frontmatter',
     syntax:
-      '---\ntitle: 關於\ndescription: 嗨，我是咪路\ndocumentTitle: ABOUT · MIRUMO.NET\nback:\n  href: ../\n  label: 首頁\nmeta:\n  author: 咪路\n---',
-    note: '寫在檔案最前面。`title` 必填，會變成頁面標題；`documentTitle` 是分頁標題；`back` 是右上角的返回連結；`meta` 會寫成 `<meta>` 標籤。',
+      '---\ntitle: 關於\ndescription: 嗨，我是咪路\ndocumentTitle: ABOUT · MIRUMO.NET\nmeta:\n  author: 咪路\n---',
+    note: '寫在檔案最前面。`title` 必填，會變成頁面標題；`documentTitle` 是分頁標題；`meta` 會寫成 `<meta>` 標籤。',
     render: false,
   },
   { id: 'autolink', title: '自動連結', syntax: '直接貼網址 https://mirumo.net' },

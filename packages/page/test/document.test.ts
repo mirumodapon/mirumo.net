@@ -25,11 +25,7 @@ describe('toPageMeta', () => {
     ).toEqual({ author: 'Mirumo', 'og:image:width': '1200', keywords: ['a', 'b'], robots: null })
   })
 
-  it('reads the overrides for the back link and labels', () => {
-    expect(toPageMeta('a.md', { title: 'x', back: false }).back).toBe(false)
-    expect(toPageMeta('a.md', { title: 'x', back: { label: '返回' } }).back).toEqual({
-      label: '返回',
-    })
+  it('reads the label overrides', () => {
     expect(toPageMeta('a.md', { title: 'x', labels: { theme: { dark: '暗' } } }).labels).toEqual({
       theme: { dark: '暗' },
     })
@@ -44,7 +40,7 @@ describe('toPageMeta', () => {
     expect(bad({ description: 1 })).toThrow('`description` must be a string')
     expect(bad({ meta: ['a'] })).toThrow('`meta` must be a map')
     expect(bad({ meta: { a: { b: 1 } } })).toThrow('`meta.a` must be text')
-    expect(bad({ back: { url: '/' } })).toThrow('`back.url` is not a known field')
+    expect(bad({ back: false })).toThrow('`back` is set for every page in page.config.ts')
     expect(bad({ labels: { theme: { dim: 'x' } } })).toThrow(
       '`labels.theme.dim` is not a known field',
     )
@@ -90,10 +86,6 @@ describe('pageHtml', () => {
     )
     expect(html).toContain('<div class="page-markdown"><p>body</p></div>')
     expect(html).not.toContain('<script')
-  })
-
-  it('drops the back link when the frontmatter turns it off', () => {
-    expect(render({ title: 'x', back: false })).not.toContain('<a href')
   })
 
   it('falls back to zh-Hant and lets the config or page change the language', () => {

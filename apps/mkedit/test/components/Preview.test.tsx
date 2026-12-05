@@ -8,18 +8,11 @@ describe('Preview', () => {
   it('waits for the first render', () => {
     expect(renderToStaticMarkup(<Preview />)).toContain('預覽載入中')
   })
-  it('uses the page header for the title, description and back link', () => {
+  it('uses the page header for the title and description', () => {
     const html = renderToStaticMarkup(
-      <Preview
-        preview={{
-          ...base,
-          header: { title: 'T', description: 'D', back: { href: '../', label: '首頁' } },
-        }}
-      />,
+      <Preview preview={{ ...base, header: { title: 'T', description: 'D' } }} />,
     )
-    expect(html).toMatch(
-      /<header[^>]*><div[^>]*><h1[^>]*>T<\/h1><p[^>]*>D<\/p><\/div><a href="\.\.\/"/,
-    )
+    expect(html).toMatch(/<header[^>]*><div[^>]*><h1[^>]*>T<\/h1><p[^>]*>D<\/p><\/div><\/header>/)
     expect(html).toContain('<div class="page-markdown"><p>hi</p></div>')
   })
   it('shows only the content without frontmatter', () => {

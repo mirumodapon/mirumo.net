@@ -14,15 +14,6 @@ const propertyPrefix = /^(?:og|article|book|profile|music|video|fb):/
 
 export const metaAttribute = (name: string) => (propertyPrefix.test(name) ? 'property' : 'name')
 
-export function resolveBack(
-  global: PageLink | undefined,
-  local: Partial<PageLink> | false | undefined,
-): Partial<PageLink> | undefined {
-  if (local === false) return undefined
-  if (!local) return global
-  return { ...global, ...local }
-}
-
 export function resolvePage(config: PageConfig, page: PageMeta): ResolvedPage {
   const tags: Record<string, string | string[] | null | undefined> = {
     ...config.meta,
@@ -36,11 +27,10 @@ export function resolvePage(config: PageConfig, page: PageMeta): ResolvedPage {
     if (metaAttribute(name) === 'name') return [[name, value.join(', ')]]
     return value.map((item) => [name, item])
   })
-  const back = resolveBack(config.back, page.back)
   return {
     lang: page.lang ?? config.lang ?? 'zh-Hant',
     documentTitle: page.documentTitle ?? page.title,
-    back: back?.href && back.label ? (back as PageLink) : undefined,
+    back: config.back,
     themeLabels: { ...defaultThemeLabels, ...config.labels?.theme, ...page.labels?.theme },
     meta,
   }

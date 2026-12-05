@@ -175,7 +175,7 @@ export default {
 
 - **編輯器**：CodeMirror 6，markdown 語法上色，code block 內依語言上色，開頭的 frontmatter 以 YAML 上色；顏色讀 Catppuccin 變數，跟著亮暗切換。
 - **預覽**：停止輸入 150ms 後重新渲染，舊的結果會被丟掉。markdown-it、Shiki 與 YAML 在第一次預覽時才載入，編輯器會先出現。
-- **frontmatter**：跟 `@mirumo/page` 用同一個 `toPageMeta` 檢查，標題區也是同一個 `PageHeader`，所以 `title`、`description`、`back`（`href` 與 `label` 都寫了才顯示）跟上線後一樣；分頁標題跟著 `documentTitle` 或 `title` 改變。YAML 寫錯顯示「格式錯誤」，欄位不符合頁面規則（例如少了 `title`）顯示「欄位錯誤」，內文都照常顯示。沒有 frontmatter 時不檢查。
+- **frontmatter**：跟 `@mirumo/page` 用同一個 `toPageMeta` 檢查，標題區也是同一個 `PageHeader`，所以 `title`、`description` 跟上線後一樣；分頁標題跟著 `documentTitle` 或 `title` 改變。YAML 寫錯顯示「格式錯誤」，欄位不符合頁面規則（例如少了 `title`）顯示「欄位錯誤」，內文都照常顯示。沒有 frontmatter 時不檢查。
 - **捲動同步**：分割版面下，捲動任一邊，另一邊會捲到對應的位置。渲染時開啟 `sourceLines`，每個區塊帶著原始行號，兩邊用這些位置內插對齊。
 - **格式快捷鍵**：選取文字後按一次加上、再按一次移除；沒有選取時插入一對符號，游標在中間。
 
@@ -319,7 +319,6 @@ title: 關於
 description: 關於 Mirumo
 documentTitle: ABOUT · MIRUMO.NET
 lang: en
-back: { label: 回首頁 }
 labels:
   theme: { dark: 深色 }
 meta:
@@ -338,14 +337,14 @@ meta:
 | `documentTitle` | frontmatter         | 分頁標題與 `og:title`，預設跟 `title` 相同                                                               |
 | `lang`          | 兩邊                | `<html lang>`，預設 `zh-Hant`                                                                            |
 | `meta`          | 兩邊                | 額外的 `<meta>`，逐項合併；frontmatter 寫 `null` 可以拿掉全局的某一項                                    |
-| `back`          | 兩邊                | 右上角的返回連結 `{ href, label }`；frontmatter 可以只改其中一項，或寫 `false` 不顯示                    |
+| `back`          | `page.config.ts`    | 右上角的返回連結 `{ href, label }`，所有頁面都一樣；frontmatter 寫了會被擋下                             |
 | `labels.theme`  | 兩邊                | 主題切換的文字 `system`、`light`、`dark`，逐項合併                                                       |
 | `components`    | `page.config.ts`    | markdown 可以用的元件，預設已有 `CtpBadge`、`CtpButton`、`CtpCard`、`CtpEmptyState`、`CtpIcon`、`CtpTag` |
 
 - **meta 的寫法**：`og:`、`article:` 等 Open Graph 開頭的名稱寫成 `<meta property>`，其他寫成 `<meta name>`。值是清單時，`property` 會重複寫出多個標籤（例如多張 `og:image`），`name` 會用逗號接成一個（例如 `keywords`）。`description`、`og:title`、`og:description` 由標題與說明產生，`meta` 裡寫了同名的項目時以 `meta` 為準。
 - **og:image**：相對路徑（`./cover.png`）會由 Vite 打包並換成打包後的路徑，但社群網站的預覽需要完整網址，建議直接寫 `https://…`。
 - **`page.config.ts` 要從 `@mirumo/page/config` 引入**：build 時要先在 Node 讀取全局的 `meta`、`lang` 與 `back`，才能寫進 HTML；`@mirumo/page` 會載入 CSS，在 Node 裡無法執行。
-- **檢查**：型別寫錯、出現不認得的欄位，或 `back` 合併後缺少 `href` 或 `label` 時，build 會停下來並指出欄位。
+- **檢查**：型別寫錯、出現不認得的欄位，或在 frontmatter 寫了 `back` 時，build 會停下來並指出欄位。
 
 - **內容先寫進 HTML**：build 時把標題與 markdown 內文直接放進 `index.html` 的 `#root`，搜尋引擎、連結預覽與關閉 JavaScript 的瀏覽器都看得到完整內容；JavaScript 載入後由 React 接手，加上主題切換與 markdown 裡的元件。`<title>`、返回連結與所有 meta 也都寫在 HTML 裡。
 - **主題**：選擇存在 localStorage 的 `page:theme`。
