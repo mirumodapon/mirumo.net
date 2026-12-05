@@ -36,18 +36,18 @@ describe('createMarkdown', () => {
     const out = await html('> [!WARNING]\n> careful')
     expect(out).toContain('<div class="markdown-alert markdown-alert-warning">')
   })
-  it('renders hackmd alert boxes with an optional title', async () => {
+  it('renders container boxes with an optional title', async () => {
     const out = await html(':::info Heads up\nbody\n:::')
-    expect(out).toContain('<div class="hackmd-alert hackmd-alert-info">')
-    expect(out).toContain('<p class="hackmd-alert-title">Heads up</p>')
-    expect(await html(':::danger\nbody\n:::')).not.toContain('hackmd-alert-title')
+    expect(out).toContain('<div class="markdown-container markdown-container-info">')
+    expect(out).toContain('<p class="markdown-container-title">Heads up</p>')
+    expect(await html(':::danger\nbody\n:::')).not.toContain('markdown-container-title')
   })
-  it('renders hackmd spoilers, open on request', async () => {
+  it('renders spoiler containers, open on request', async () => {
     expect(await html(':::spoiler More\nx\n:::')).toContain(
-      '<details class="hackmd-spoiler"><summary>More</summary>',
+      '<details class="markdown-container-spoiler"><summary>More</summary>',
     )
     expect(await html(':::spoiler {state="open"} More\nx\n:::')).toContain(
-      '<details class="hackmd-spoiler" open><summary>More</summary>',
+      '<details class="markdown-container-spoiler" open><summary>More</summary>',
     )
   })
   it('sizes images, lazy loads them and collects relative ones as assets', async () => {

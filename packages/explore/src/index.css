@@ -22,7 +22,7 @@
 }
 
 .explore-markdown
-  :where(p, ul, ol, pre, blockquote, table, details, figure, .markdown-alert, .hackmd-alert) {
+  :where(p, ul, ol, pre, blockquote, table, details, figure, .markdown-alert, .markdown-container) {
   margin: 1em 0;
 }
 
@@ -228,8 +228,8 @@
   --md-box: var(--ctp-color-red);
 }
 
-/* HackMD boxes: :::success, :::info, :::warning, :::danger, :::spoiler */
-.explore-markdown .hackmd-alert {
+/* Containers: :::success, :::info, :::warning, :::danger, :::spoiler */
+.explore-markdown .markdown-container {
   --md-box: var(--ctp-color-sky);
   padding: 0.6em 1em;
   border: 1px solid color-mix(in srgb, var(--md-box) 45%, transparent);
@@ -237,42 +237,42 @@
   background: color-mix(in srgb, var(--md-box) 12%, transparent);
 }
 
-.explore-markdown .hackmd-alert > :first-child {
+.explore-markdown .markdown-container > :first-child {
   margin-top: 0;
 }
 
-.explore-markdown .hackmd-alert > :last-child {
+.explore-markdown .markdown-container > :last-child {
   margin-bottom: 0;
 }
 
-.explore-markdown .hackmd-alert-title {
+.explore-markdown .markdown-container-title {
   color: var(--md-box);
   font-weight: 700;
 }
 
-.explore-markdown .hackmd-alert-success {
+.explore-markdown .markdown-container-success {
   --md-box: var(--ctp-color-green);
 }
 
-.explore-markdown .hackmd-alert-warning {
+.explore-markdown .markdown-container-warning {
   --md-box: var(--ctp-color-yellow);
 }
 
-.explore-markdown .hackmd-alert-danger {
+.explore-markdown .markdown-container-danger {
   --md-box: var(--ctp-color-red);
 }
 
-.explore-markdown .hackmd-spoiler {
+.explore-markdown .markdown-container-spoiler {
   padding: 0.5em 1em;
   border: 1px solid var(--ctp-color-surface1);
   border-radius: 0.5rem;
 }
 
-.explore-markdown .hackmd-spoiler > summary {
+.explore-markdown .markdown-container-spoiler > summary {
   cursor: pointer;
   font-weight: 700;
 }
 
-.explore-markdown .hackmd-spoiler[open] > summary {
+.explore-markdown .markdown-container-spoiler[open] > summary {
   margin-bottom: 0.5em;
 }

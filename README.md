@@ -226,18 +226,18 @@ markdown-it 的設定與 React 的顯示元件，Markdown 項目用的就是它�
 - **`parseFrontmatter(source)`**：拆出開頭 `---` 之間的 YAML 與內文。
 - **`MarkdownContent`**（`@mirumo/markdown/react`，瀏覽器用）：把 HTML 轉成 React，遇到註冊過的元件名稱（不分大小寫）就換成該元件。
 
-| 語法          | 寫法                                                                             |
-| ------------- | -------------------------------------------------------------------------------- |
-| HTML          | 直接寫 HTML 標籤                                                                 |
-| 自動連結      | `https://example.com`                                                            |
-| 程式碼上色    | ` ```ts `，Shiki 的 Catppuccin Latte / Mocha，跟著亮暗切換；不認得的語言當純文字 |
-| 下標、上標    | `H~2~O`、`x^2^`                                                                  |
-| 插入、標記    | `++插入++`、`==標記==`                                                           |
-| 元件          | `<CtpBadge color="green">NEW</CtpBadge>`                                         |
-| 圖片          | `![](./a.png)` 打包、`![](a.png =300x200)` 指定尺寸，一律 `loading="lazy"`       |
-| GitHub 提示框 | `> [!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]`                |
-| HackMD 提示框 | `:::success`、`:::info`、`:::warning`、`:::danger`，後面可接標題                 |
-| HackMD 摺疊   | `:::spoiler 標題`，`:::spoiler {state="open"} 標題` 預設展開                     |
+| 語法             | 寫法                                                                             |
+| ---------------- | -------------------------------------------------------------------------------- |
+| HTML             | 直接寫 HTML 標籤                                                                 |
+| 自動連結         | `https://example.com`                                                            |
+| 程式碼上色       | ` ```ts `，Shiki 的 Catppuccin Latte / Mocha，跟著亮暗切換；不認得的語言當純文字 |
+| 下標、上標       | `H~2~O`、`x^2^`                                                                  |
+| 插入、標記       | `++插入++`、`==標記==`                                                           |
+| 元件             | `<CtpBadge color="green">NEW</CtpBadge>`                                         |
+| 圖片             | `![](./a.png)` 打包、`![](a.png =300x200)` 指定尺寸，一律 `loading="lazy"`       |
+| GitHub 提示框    | `> [!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]`                |
+| Container 提示框 | `:::success`、`:::info`、`:::warning`、`:::danger`，後面可接標題                 |
+| Container 摺疊   | `:::spoiler 標題`，`:::spoiler {state="open"} 標題` 預設展開                     |
 
 markdown 的版面樣式（`.explore-markdown`）在 `@mirumo/explore` 的 CSS 裡，`@mirumo/markdown` 本身不帶樣式。
 
