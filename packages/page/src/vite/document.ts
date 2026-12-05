@@ -80,7 +80,7 @@ const escapeHtml = (text: string) =>
 
 export async function loadPage(
   file: string,
-  root: string,
+  htmlDir: string,
   renderer: MarkdownRenderer,
   config: PageConfig = {},
 ): Promise<LoadedPage> {
@@ -97,7 +97,7 @@ export async function loadPage(
     `export default { ...${JSON.stringify(meta)}, html: ${expression} }`,
     '',
   ].join('\n')
-  return { meta, module, html: pageHtml(meta, resolved, staticHtml(rendered, file, root)) }
+  return { meta, module, html: pageHtml(meta, resolved, staticHtml(rendered, file, htmlDir)) }
 }
 
 export function pageHtml(page: PageMeta, resolved: ResolvedPage, content: string): string {

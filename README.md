@@ -18,7 +18,7 @@
 | `apps/apps-list`         | `@mirumo/apps-list`     | Apps 清單（Vite + React）          |
 | `apps/projects-list`     | `@mirumo/projects-list` | 專案清單（Vite + React）           |
 | `apps/sm`                | `@mirumo/sm`            | 全螢幕大字訊息（Vite + React）     |
-| `apps/about`             | `@mirumo/about`         | 關於頁（一頁 markdown）            |
+| `apps/content`           | `@mirumo/content`       | 根目錄的 markdown 頁面（如關於頁） |
 | `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                     |
 | `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式        |
 | `packages/catppuccin-ui` | `@mirumo/catppuccin-ui` | Catppuccin 主題的 React 元件與樣式 |
@@ -60,8 +60,8 @@ pnpm --filter @mirumo/projects-list dev
 # 大字訊息，打開 http://localhost:5174（被占用時 Vite 會改用下一個 port，以終端機顯示的網址為準）
 pnpm --filter @mirumo/sm dev
 
-# 關於頁，打開 http://localhost:5176
-pnpm --filter @mirumo/about dev
+# Markdown 頁面，打開 http://localhost:5176（列出所有頁面）
+pnpm --filter @mirumo/content dev
 
 # Storybook，打開 http://localhost:6006
 pnpm --filter @mirumo/storybook dev
@@ -80,7 +80,7 @@ pnpm --filter @mirumo/home build        # 輸出到 apps/home/dist/
 pnpm --filter @mirumo/apps-list build   # 輸出到 apps/apps-list/dist/
 pnpm --filter @mirumo/projects-list build  # 輸出到 apps/projects-list/dist/
 pnpm --filter @mirumo/sm build          # 輸出到 apps/sm/dist/
-pnpm --filter @mirumo/about build       # 輸出到 apps/about/dist/
+pnpm --filter @mirumo/content build     # 輸出到 apps/content/dist/
 pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-static/
 ```
 
@@ -264,11 +264,21 @@ markdown 的版面樣式（`.page-markdown`）在 `@mirumo/page/markdown.css`，
 
 ## 單頁 `@mirumo/page`
 
-一份 markdown 就是一個頁面，例如 `apps/about`。版面是 Catppuccin：標題、說明與返回連結，下面是 markdown 內文；主題切換固定在右下角，捲動時也不會離開畫面。
+一份 markdown 就是一個頁面。版面是 Catppuccin：標題、說明與返回連結，下面是 markdown 內文；主題切換固定在右下角，捲動時也不會離開畫面。
 
-`apps/about` 只有五個檔案：`index.md`、`page.config.ts`、`package.json`、`tsconfig.json`，以及一行的 `vite.config.ts`（`export { default } from '@mirumo/page/vite'`）。再做一頁時，複製整個資料夾，改 `package.json` 的 `name`、`dev` 的 port，再改 `index.md` 就好。
+`apps/content` 放網站根目錄的頁面，`pages/` 裡每個 `.md` 是一頁，路徑跟著檔名：
 
-設定分兩層：`page.config.ts` 是全局設定，`index.md` 的 frontmatter 是這一頁的設定，兩邊都有的欄位以 frontmatter 為準。
+| 檔案                   | 網址            |
+| ---------------------- | --------------- |
+| `pages/about.md`       | `/about/`       |
+| `pages/notes/first.md` | `/notes/first/` |
+| `pages/notes/index.md` | `/notes/`       |
+
+新增一頁只要在 `pages/` 加一個檔案。資料夾裡另外只有 `page.config.ts`、`package.json`、`tsconfig.json`，以及一行的 `vite.config.ts`（`export { default } from '@mirumo/page/vite'`）。
+
+**直接放進根目錄**：部署時 `apps/content/dist/` 的內容直接合併到 `site/` 根目錄，跟首頁放在一起，所以 `pages/about.md` 上線後就是 `/about/`。打包出來的 JS、CSS 與字型放在 `page-assets/`，不會跟首頁的 `assets/` 混在一起。不要建立 `pages/index.md`，它會產生根目錄的 `index.html` 而跟首頁衝突；部署腳本遇到任何同名檔案都會停下來並指出是哪個檔案。
+
+設定分兩層：`page.config.ts` 是所有頁面共用的全局設定，每個 `.md` 的 frontmatter 是該頁的設定，兩邊都有的欄位以 frontmatter 為準。
 
 ```ts
 // page.config.ts（可省略）
@@ -319,10 +329,10 @@ meta:
 
 - **內容先寫進 HTML**：build 時把標題與 markdown 內文直接放進 `index.html` 的 `#root`，搜尋引擎、連結預覽與關閉 JavaScript 的瀏覽器都看得到完整內容；JavaScript 載入後由 React 接手，加上主題切換與 markdown 裡的元件。`<title>`、返回連結與所有 meta 也都寫在 HTML 裡。
 - **主題**：選擇存在 localStorage 的 `page:theme`。
-- **開發**：dev server 監看 `index.md` 與 `page.config.ts`，存檔後自動重新整理。
+- **開發**：dev server 的 `/` 列出所有頁面；監看 `pages/` 與 `page.config.ts`，新增或修改後自動重新整理。
 - **元件**：`MarkdownPage` 是整個頁面；`PageContent` 只有套上 `.page-markdown` 樣式與預設元件的 markdown 內文，explore 的內容頁也用它。
 - **樣式**：`@mirumo/page/index.css` 包含 Catppuccin 與 markdown 樣式；只要 markdown 樣式時引入 `@mirumo/page/markdown.css`。
-- **Vite**：跟清單一樣，指令要加 `--configLoader runner`。可以用 `page({ config: 'other.config.ts', content: 'about.md' })` 指定別的檔案。
+- **Vite**：跟清單一樣，指令要加 `--configLoader runner`。可以用 `page({ config: 'other.config.ts', content: 'docs' })` 指定別的設定檔與 markdown 資料夾。
 
 ## 部署
 
@@ -331,15 +341,16 @@ GitHub Actions（`.github/workflows/`）：
 - **`ci.yml`**：每次 push 與 PR，執行格式、lint、型別、測試，再用 `pnpm -r build` build 所有 app。
 - **`pages.yml`**：push 到 `main` 時執行 `node scripts/deploy.ts` 組出 `site/`，再上傳到 GitHub Pages。
 
-**組出網站**：`scripts/deploy.ts` build 所有要上線的 app，並照下表放進 `site/`（已在 `.gitignore`）。本機可以用 `pnpm build:site` 執行，跟 GitHub Actions 產生的內容相同；要新增或搬移路徑，改腳本裡的 `targets`。
+**組出網站**：`scripts/deploy.ts` build 所有要上線的 app，並照下表放進 `site/`（已在 `.gitignore`）。本機可以用 `pnpm build:site` 執行，跟 GitHub Actions 產生的內容相同；要新增或搬移路徑，改腳本裡的 `targets`。多個 app 放在同一個路徑時（例如首頁與 `apps/content` 都在根目錄）會合併，遇到同名檔案就停下來，不會互相覆蓋。
 
-| 路徑          | 內容      |
-| ------------- | --------- |
-| `/`           | 首頁      |
-| `/apps/`      | Apps 清單 |
-| `/projects/`  | 專案清單  |
-| `/sm/`        | 大字訊息  |
-| `/storybook/` | Storybook |
+| 路徑          | 內容                                  |
+| ------------- | ------------------------------------- |
+| `/`           | 首頁                                  |
+| `/about/` 等  | `apps/content` 的頁面，直接放在根目錄 |
+| `/apps/`      | Apps 清單                             |
+| `/projects/`  | 專案清單                              |
+| `/sm/`        | 大字訊息                              |
+| `/storybook/` | Storybook                             |
 
 ```sh
 pnpm build:site                                  # build 全部並組出 site/

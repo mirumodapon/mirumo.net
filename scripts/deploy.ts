@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { existsSync, statSync } from 'node:fs'
 import { cp, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
@@ -7,6 +8,7 @@ type Target = { name: string; output: string; path: string }
 
 export const targets: Target[] = [
   { name: '@mirumo/home', output: 'apps/home/dist', path: '' },
+  { name: '@mirumo/content', output: 'apps/content/dist', path: '' },
   { name: '@mirumo/apps-list', output: 'apps/apps-list/dist', path: 'apps' },
   { name: '@mirumo/projects-list', output: 'apps/projects-list/dist', path: 'projects' },
   { name: '@mirumo/sm', output: 'apps/sm/dist', path: 'sm' },
@@ -34,7 +36,15 @@ if (!values['skip-build']) {
 await rm(site, { recursive: true, force: true })
 for (const target of targets) {
   const to = path.join(site, target.path)
-  await cp(path.join(root, target.output), to, { recursive: true })
+  await cp(path.join(root, target.output), to, {
+    recursive: true,
+    filter: (source, destination) => {
+      if (existsSync(destination) && !statSync(source).isDirectory()) {
+        throw new Error(`${target.name} would overwrite ${path.relative(site, destination)}`)
+      }
+      return true
+    },
+  })
   console.log(`✔ ${target.output} → ${path.relative(root, to) || '.'}`)
 }
 await writeFile(path.join(site, '.nojekyll'), '')
