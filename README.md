@@ -354,13 +354,13 @@ meta:
 
 ## 彩蛋 `@mirumo/easter-egg`
 
-把 ASCII 彩蛋藏在 HTML 註解裡的 Vite 外掛：打開網頁原始碼，`<!doctype html>` 下面就會看到。目前還沒有 app 使用，彩蛋設計好之後再加。
+把 ASCII 彩蛋藏在 HTML 註解裡的 Vite 外掛：打開網頁原始碼，`<!doctype html>` 下面就會看到。目前首頁（`apps/home`）使用 `defaults`。
 
 **彩蛋**：每個彩蛋是 `packages/easter-egg/eggs/` 裡的一個 `.txt`，檔名就是名稱（英數、`-`、`_`）。內容照原樣放進 `<!--` 與 `-->` 之間，只會去掉前後的空行、每行結尾的空白，以及把 Windows 換行換成 `\n`。
 
 ```sh
 pnpm --filter @mirumo/easter-egg eggs          # 在終端機印出所有彩蛋
-pnpm --filter @mirumo/easter-egg eggs mirumo   # 只印出 mirumo
+pnpm --filter @mirumo/easter-egg eggs defaults # 只印出 defaults
 ```
 
 **注入**：在 app 的 `vite.config.ts` 用名稱選一個：
@@ -368,13 +368,13 @@ pnpm --filter @mirumo/easter-egg eggs mirumo   # 只印出 mirumo
 ```ts
 import { easterEgg } from '@mirumo/easter-egg'
 
-plugins: [react(), tailwindcss(), easterEgg('mirumo')]
+plugins: [react(), tailwindcss(), easterEgg('defaults')]
 ```
 
 設定來自 explore / page 套件的 app（Apps 清單、專案清單、`apps/content`）用 `mergeConfig` 加上去：
 
 ```ts
-export default mergeConfig(config, { plugins: [easterEgg('mirumo')] })
+export default mergeConfig(config, { plugins: [easterEgg('defaults')] })
 ```
 
 | 選項       | 預設                        | 說明                                                                                          |
