@@ -13,22 +13,23 @@
 
 這是一個 pnpm workspace：
 
-| 路徑                     | 套件                    | 內容                               |
-| ------------------------ | ----------------------- | ---------------------------------- |
-| `apps/home`              | `@mirumo/home`          | 首頁（Vite + React）               |
-| `apps/apps-list`         | `@mirumo/apps-list`     | Apps 清單（Vite + React）          |
-| `apps/projects-list`     | `@mirumo/projects-list` | 專案清單（Vite + React）           |
-| `apps/sm`                | `@mirumo/sm`            | 全螢幕大字訊息（Vite + React）     |
-| `apps/mkedit`            | `@mirumo/mkedit`        | Markdown 編輯器與即時預覽          |
-| `apps/content`           | `@mirumo/content`       | 根目錄的 markdown 頁面（如關於頁） |
-| `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                     |
-| `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式        |
-| `packages/catppuccin-ui` | `@mirumo/catppuccin-ui` | Catppuccin 主題的 React 元件與樣式 |
-| `packages/explore`       | `@mirumo/explore`       | 可重複使用的 Apps 清單頁面         |
-| `packages/page`          | `@mirumo/page`          | 可重複使用的單頁 markdown 頁面     |
-| `packages/markdown`      | `@mirumo/markdown`      | markdown-it 設定與 React 顯示元件  |
-| `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 UI hooks      |
-| `packages/react-hooks`   | `@mirumo/react-hooks`   | 與 UI 無關的 React hooks           |
+| 路徑                     | 套件                    | 內容                                    |
+| ------------------------ | ----------------------- | --------------------------------------- |
+| `apps/home`              | `@mirumo/home`          | 首頁（Vite + React）                    |
+| `apps/apps-list`         | `@mirumo/apps-list`     | Apps 清單（Vite + React）               |
+| `apps/projects-list`     | `@mirumo/projects-list` | 專案清單（Vite + React）                |
+| `apps/sm`                | `@mirumo/sm`            | 全螢幕大字訊息（Vite + React）          |
+| `apps/mkedit`            | `@mirumo/mkedit`        | Markdown 編輯器與即時預覽               |
+| `apps/content`           | `@mirumo/content`       | 根目錄的 markdown 頁面（如關於頁）      |
+| `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                          |
+| `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式             |
+| `packages/catppuccin-ui` | `@mirumo/catppuccin-ui` | Catppuccin 主題的 React 元件與樣式      |
+| `packages/explore`       | `@mirumo/explore`       | 可重複使用的 Apps 清單頁面              |
+| `packages/page`          | `@mirumo/page`          | 可重複使用的單頁 markdown 頁面          |
+| `packages/markdown`      | `@mirumo/markdown`      | markdown-it 設定與 React 顯示元件       |
+| `packages/feat-ui`       | `@mirumo/feat-ui`       | 不帶樣式的功能元件與 UI hooks           |
+| `packages/react-hooks`   | `@mirumo/react-hooks`   | 與 UI 無關的 React hooks                |
+| `packages/easter-egg`    | `@mirumo/easter-egg`    | 在 HTML 註解裡藏 ASCII 彩蛋的 Vite 外掛 |
 
 每個 package 的資料夾依用途分開，入口檔（`index.ts`、`index.css` 等）直接放在 `src/`：
 
@@ -350,6 +351,41 @@ meta:
 - **元件**：`MarkdownPage` 是整個頁面；`PageHeader` 是標題與說明；`PageContent` 只有套上 `.page-markdown` 樣式與預設元件的 markdown 內文，explore 的內容頁也用它。`toPageMeta` 檢查 frontmatter，build 與 `apps/mkedit` 共用。
 - **樣式**：`@mirumo/page/index.css` 包含 Catppuccin 與 markdown 樣式；只要 markdown 樣式時引入 `@mirumo/page/markdown.css`。
 - **Vite**：跟清單一樣，指令要加 `--configLoader runner`。可以用 `page({ config: 'other.config.ts', content: 'docs' })` 指定別的設定檔與 markdown 資料夾。
+
+## 彩蛋 `@mirumo/easter-egg`
+
+把 ASCII 彩蛋藏在 HTML 註解裡的 Vite 外掛：打開網頁原始碼，`<!doctype html>` 下面就會看到。目前還沒有 app 使用，彩蛋設計好之後再加。
+
+**彩蛋**：每個彩蛋是 `packages/easter-egg/eggs/` 裡的一個 `.txt`，檔名就是名稱（英數、`-`、`_`）。內容照原樣放進 `<!--` 與 `-->` 之間，只會去掉前後的空行、每行結尾的空白，以及把 Windows 換行換成 `\n`。
+
+```sh
+pnpm --filter @mirumo/easter-egg eggs          # 在終端機印出所有彩蛋
+pnpm --filter @mirumo/easter-egg eggs mirumo   # 只印出 mirumo
+```
+
+**注入**：在 app 的 `vite.config.ts` 用名稱選一個：
+
+```ts
+import { easterEgg } from '@mirumo/easter-egg'
+
+plugins: [react(), tailwindcss(), easterEgg('mirumo')]
+```
+
+設定來自 explore / page 套件的 app（Apps 清單、專案清單、`apps/content`）用 `mergeConfig` 加上去：
+
+```ts
+export default mergeConfig(config, { plugins: [easterEgg('mirumo')] })
+```
+
+| 選項       | 預設                        | 說明                                                                                          |
+| ---------- | --------------------------- | --------------------------------------------------------------------------------------------- |
+| `egg`      | （必填）                    | 彩蛋名稱；只傳一個字串時就是它                                                                |
+| `position` | `'top'`                     | `'top'` 放在 doctype 後面（放在前面會讓頁面進入 quirks mode），`'bottom'` 放在 `</html>` 後面 |
+| `dir`      | `packages/easter-egg/eggs/` | 從別的資料夾找彩蛋，例如 app 自己的                                                           |
+
+- **檢查**：名稱不存在時會列出有哪些彩蛋；內容有 `-->`、`<!--` 或 `--!>` 會讓註解提早結束，都在建立外掛時就報錯。`pnpm test` 也會檢查 `eggs/` 裡的每個彩蛋。
+- **dev**：每次請求頁面都重新讀檔，存檔後瀏覽器會自動重新整理，可以邊改邊看。
+- **只有一個檔案**：`apps/home`、`apps/sm`、`apps/mkedit` 用 Vite 預設的方式載入設定，workspace 套件會直接交給 Node 執行 `.ts` 原始碼，而 Node 不會幫沒有副檔名的相對路徑補上 `.ts`。所以外掛整個寫在 `src/index.ts`，不拆檔案。
 
 ## 部署
 
