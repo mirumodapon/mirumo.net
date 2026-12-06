@@ -49,7 +49,7 @@ describe('eggs on disk', () => {
     expect(() => loadEgg('bad', dir)).toThrow('cannot contain "-->"')
   })
   it('ships eggs that are all safe to inject', () => {
-    expect(listEggs()).toContain('mirumo')
+    expect(listEggs()).toContain('defaults')
     for (const name of listEggs(eggsDir)) expect(() => loadEgg(name)).not.toThrow()
   })
 })

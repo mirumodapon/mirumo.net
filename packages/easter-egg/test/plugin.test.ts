@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { build } from 'vite'
 import { describe, expect, it } from 'vitest'
-import { easterEgg } from '../src'
+import { easterEgg, loadEgg } from '../src'
 
 async function buildWith(plugin: ReturnType<typeof easterEgg>) {
   const root = await mkdtemp(path.join(tmpdir(), 'easter-egg-'))
@@ -21,10 +21,8 @@ async function buildWith(plugin: ReturnType<typeof easterEgg>) {
 
 describe('easterEgg', () => {
   it('injects the chosen egg after the doctype of the built page', async () => {
-    const html = await buildWith(easterEgg('mirumo'))
-    expect(html).toMatch(/^<!doctype html>\n<!--\n {4}__ {2}_{11}/)
-    expect(html).toContain('嗨，被你發現了！')
-    expect(html.indexOf('-->')).toBeLessThan(html.indexOf('<html'))
+    const html = await buildWith(easterEgg('defaults'))
+    expect(html.startsWith(`<!doctype html>\n${loadEgg('defaults')}\n<html>`)).toBe(true)
   })
   it('takes eggs from another folder and can go at the bottom', async () => {
     const dir = await mkdtemp(path.join(tmpdir(), 'eggs-'))
