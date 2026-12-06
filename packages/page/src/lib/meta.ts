@@ -47,7 +47,6 @@ export function toPageMeta(file: string, data: Record<string, unknown>): PageMet
     if (value !== undefined) meta[key] = value
   }
   if (data.meta != null) meta.meta = metaTags(file, data.meta)
-  if (data.back !== undefined) fail(file, '`back` is set for every page in page.config.ts')
   if (data.labels != null) {
     if (!isRecord(data.labels)) fail(file, '`labels` must be a map')
     const { theme, ...rest } = data.labels

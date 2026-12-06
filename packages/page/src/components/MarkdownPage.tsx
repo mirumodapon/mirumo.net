@@ -14,11 +14,11 @@ export type MarkdownPageProps = {
 
 export function MarkdownPage({ config = {}, document }: MarkdownPageProps) {
   const [theme, setTheme] = useThemeMode(themeStorageKey)
-  const { back, themeLabels } = resolvePage(config, document)
+  const { themeLabels } = resolvePage(config, document)
   return (
     <div className={layout.shell}>
       <main className={layout.main}>
-        <PageHeader title={document.title} description={document.description} back={back} />
+        <PageHeader title={document.title} description={document.description} />
         <PageContent html={document.html} components={config.components} />
       </main>
       <div className={layout.theme}>

@@ -26,13 +26,6 @@ describe('MarkdownPage', () => {
       /<\/main><div class="ctp:fixed ctp:right-4 ctp:bottom-4[^"]*"><span[^>]*><button[^>]*aria-label="跟隨系統"[^>]*><i class="ti ti-device-desktop/,
     )
   })
-
-  it('links back when configured', () => {
-    const html = renderToStaticMarkup(
-      <MarkdownPage document={document} config={{ back: { href: '../', label: '首頁' } }} />,
-    )
-    expect(html).toMatch(/<a href="\.\.\/"[^>]*>.*首頁<\/a>/)
-  })
 })
 
 describe('PageContent', () => {

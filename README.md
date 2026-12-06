@@ -284,7 +284,7 @@ markdown 的版面樣式（`.page-markdown`）在 `@mirumo/page/markdown.css`，
 
 ## 單頁 `@mirumo/page`
 
-一份 markdown 就是一個頁面。版面是 Catppuccin：標題、說明與返回連結，下面是 markdown 內文；主題切換固定在右下角，捲動時也不會離開畫面。
+一份 markdown 就是一個頁面。版面是 Catppuccin：標題與說明，下面是 markdown 內文；主題切換固定在右下角，捲動時也不會離開畫面。
 
 `apps/content` 放網站根目錄的頁面，`pages/` 裡每個 `.md` 是一頁，路徑跟著檔名：
 
@@ -307,7 +307,6 @@ import { definePage } from '@mirumo/page/config'
 export default definePage({
   lang: 'zh-Hant',
   meta: { author: 'Mirumo', 'og:site_name': 'MIRUMO.NET' },
-  back: { href: '../', label: '首頁' },
   labels: { theme: { system: '跟隨系統' } },
   components: {},
 })
@@ -337,19 +336,18 @@ meta:
 | `documentTitle` | frontmatter         | 分頁標題與 `og:title`，預設跟 `title` 相同                                                               |
 | `lang`          | 兩邊                | `<html lang>`，預設 `zh-Hant`                                                                            |
 | `meta`          | 兩邊                | 額外的 `<meta>`，逐項合併；frontmatter 寫 `null` 可以拿掉全局的某一項                                    |
-| `back`          | `page.config.ts`    | 右上角的返回連結 `{ href, label }`，所有頁面都一樣；frontmatter 寫了會被擋下                             |
 | `labels.theme`  | 兩邊                | 主題切換的文字 `system`、`light`、`dark`，逐項合併                                                       |
 | `components`    | `page.config.ts`    | markdown 可以用的元件，預設已有 `CtpBadge`、`CtpButton`、`CtpCard`、`CtpEmptyState`、`CtpIcon`、`CtpTag` |
 
 - **meta 的寫法**：`og:`、`article:` 等 Open Graph 開頭的名稱寫成 `<meta property>`，其他寫成 `<meta name>`。值是清單時，`property` 會重複寫出多個標籤（例如多張 `og:image`），`name` 會用逗號接成一個（例如 `keywords`）。`description`、`og:title`、`og:description` 由標題與說明產生，`meta` 裡寫了同名的項目時以 `meta` 為準。
 - **og:image**：相對路徑（`./cover.png`）會由 Vite 打包並換成打包後的路徑，但社群網站的預覽需要完整網址，建議直接寫 `https://…`。
-- **`page.config.ts` 要從 `@mirumo/page/config` 引入**：build 時要先在 Node 讀取全局的 `meta`、`lang` 與 `back`，才能寫進 HTML；`@mirumo/page` 會載入 CSS，在 Node 裡無法執行。
-- **檢查**：型別寫錯、出現不認得的欄位，或在 frontmatter 寫了 `back` 時，build 會停下來並指出欄位。
+- **`page.config.ts` 要從 `@mirumo/page/config` 引入**：build 時要先在 Node 讀取全局的 `meta` 與 `lang`，才能寫進 HTML；`@mirumo/page` 會載入 CSS，在 Node 裡無法執行。
+- **檢查**：型別寫錯或出現不認得的欄位時，build 會停下來並指出欄位。
 
-- **內容先寫進 HTML**：build 時把標題與 markdown 內文直接放進 `index.html` 的 `#root`，搜尋引擎、連結預覽與關閉 JavaScript 的瀏覽器都看得到完整內容；JavaScript 載入後由 React 接手，加上主題切換與 markdown 裡的元件。`<title>`、返回連結與所有 meta 也都寫在 HTML 裡。
+- **內容先寫進 HTML**：build 時把標題與 markdown 內文直接放進 `index.html` 的 `#root`，搜尋引擎、連結預覽與關閉 JavaScript 的瀏覽器都看得到完整內容；JavaScript 載入後由 React 接手，加上主題切換與 markdown 裡的元件。`<title>` 與所有 meta 也都寫在 HTML 裡。
 - **主題**：選擇存在 localStorage 的 `page:theme`。
 - **開發**：dev server 的 `/` 列出所有頁面；監看 `pages/` 與 `page.config.ts`，新增或修改後自動重新整理。
-- **元件**：`MarkdownPage` 是整個頁面；`PageHeader` 是標題、說明與返回連結；`PageContent` 只有套上 `.page-markdown` 樣式與預設元件的 markdown 內文，explore 的內容頁也用它。`toPageMeta` 檢查 frontmatter，build 與 `apps/mkedit` 共用。
+- **元件**：`MarkdownPage` 是整個頁面；`PageHeader` 是標題與說明；`PageContent` 只有套上 `.page-markdown` 樣式與預設元件的 markdown 內文，explore 的內容頁也用它。`toPageMeta` 檢查 frontmatter，build 與 `apps/mkedit` 共用。
 - **樣式**：`@mirumo/page/index.css` 包含 Catppuccin 與 markdown 樣式；只要 markdown 樣式時引入 `@mirumo/page/markdown.css`。
 - **Vite**：跟清單一樣，指令要加 `--configLoader runner`。可以用 `page({ config: 'other.config.ts', content: 'docs' })` 指定別的設定檔與 markdown 資料夾。
 

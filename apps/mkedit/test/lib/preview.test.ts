@@ -21,14 +21,6 @@ describe('renderPreview', () => {
     expect(result.problem).toBeUndefined()
     expect(result.html).not.toContain('title:')
   })
-  it('reports a back link because only the page config sets it', async () => {
-    const result = await preview('---\ntitle: T\nback:\n  label: 返回\n---\n')
-    expect(result.problem).toEqual({
-      kind: 'field',
-      message: '`back` is set for every page in page.config.ts',
-    })
-    expect(result.header).toEqual({ title: 'T', description: undefined })
-  })
   it('has no header or problem without frontmatter', async () => {
     const result = await preview('# Hi\n')
     expect(result.header).toBeUndefined()

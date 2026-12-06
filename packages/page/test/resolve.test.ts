@@ -10,12 +10,6 @@ describe('resolvePage', () => {
     expect(themeLabels).toEqual({ system: '跟隨系統', light: 'Light', dark: '暗' })
   })
 
-  it('takes the back link from the config only', () => {
-    expect(resolvePage({}, { title: 'x' }).back).toBeUndefined()
-    const back = { href: '../', label: '首頁' }
-    expect(resolvePage({ back }, { title: 'x' }).back).toBe(back)
-  })
-
   it('lets the title and description tags be replaced by the page meta', () => {
     const { meta } = resolvePage(
       { meta: { 'og:title': 'global' } },

@@ -5,7 +5,7 @@ import { withFlavors } from '../catppuccin/flavors'
 const meta = {
   title: 'Page/PageHeader',
   component: PageHeader,
-  args: { title: '關於', description: '嗨，我是咪路', back: { href: '#', label: '首頁' } },
+  args: { title: '關於', description: '嗨，我是咪路' },
   decorators: [withFlavors],
 } satisfies Meta<typeof PageHeader>
 
@@ -15,5 +15,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const TitleOnly: Story = {
-  args: { description: undefined, back: undefined },
+  args: { description: undefined },
 }

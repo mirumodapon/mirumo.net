@@ -40,7 +40,6 @@ describe('toPageMeta', () => {
     expect(bad({ description: 1 })).toThrow('`description` must be a string')
     expect(bad({ meta: ['a'] })).toThrow('`meta` must be a map')
     expect(bad({ meta: { a: { b: 1 } } })).toThrow('`meta.a` must be text')
-    expect(bad({ back: false })).toThrow('`back` is set for every page in page.config.ts')
     expect(bad({ labels: { theme: { dim: 'x' } } })).toThrow(
       '`labels.theme.dim` is not a known field',
     )
@@ -51,7 +50,6 @@ describe('toPageMeta', () => {
 describe('pageHtml', () => {
   const config: PageConfig = {
     meta: { author: 'Mirumo', 'og:site_name': 'MIRUMO.NET' },
-    back: { href: '../', label: '首頁' },
   }
   const render = (page: Parameters<typeof toPageMeta>[1], content = '<p>body</p>') => {
     const meta = toPageMeta('a.md', page)
@@ -78,12 +76,10 @@ describe('pageHtml', () => {
     expect(html).toContain('<meta property="og:image" content="./b.png" />')
   })
 
-  it('prerenders the title, back link and content inside the root, without scripts', () => {
+  it('prerenders the title and content inside the root, without scripts', () => {
     const html = render({ title: 'A & B' })
-    expect(html).toMatch(/<div id="root">.*<h1[^>]*>A &amp; B<\/h1>/)
-    expect(html).toMatch(
-      /<a href="\.\.\/"[^>]*><i class="ti ti-arrow-left[^"]*"[^>]*><\/i>首頁<\/a>/,
-    )
+    expect(html).toMatch(/<div id="root">.*<h1[^>]*>A &amp; B<\/h1><\/div><\/header>/)
+    expect(html).not.toContain('<a ')
     expect(html).toContain('<div class="page-markdown"><p>body</p></div>')
     expect(html).not.toContain('<script')
   })

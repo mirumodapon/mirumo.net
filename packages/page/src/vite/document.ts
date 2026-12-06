@@ -50,9 +50,6 @@ export function pageHtml(page: PageMeta, resolved: ResolvedPage, content: string
   const description = page.description
     ? `<p class="${layout.description}">${escapeHtml(page.description)}</p>`
     : ''
-  const back = resolved.back
-    ? `<a href="${escapeHtml(resolved.back.href)}" class="${layout.back}"><i class="ti ti-arrow-left ${layout.backIcon}" aria-hidden="true"></i>${escapeHtml(resolved.back.label)}</a>`
-    : ''
   return `<!doctype html>
 <html lang="${escapeHtml(resolved.lang)}">
   <head>
@@ -61,7 +58,7 @@ export function pageHtml(page: PageMeta, resolved: ResolvedPage, content: string
     ${head.join('\n    ')}
   </head>
   <body>
-    <div id="root"><div class="${layout.shell}"><main class="${layout.main}"><header class="${layout.header}"><div class="${layout.heading}"><h1 class="${layout.title}">${escapeHtml(page.title)}</h1>${description}</div>${back}</header><div class="${layout.content}">${content}</div></main></div></div>
+    <div id="root"><div class="${layout.shell}"><main class="${layout.main}"><header class="${layout.header}"><div class="${layout.heading}"><h1 class="${layout.title}">${escapeHtml(page.title)}</h1>${description}</div></header><div class="${layout.content}">${content}</div></main></div></div>
   </body>
 </html>
 `

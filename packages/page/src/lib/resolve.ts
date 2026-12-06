@@ -1,11 +1,10 @@
 import type { CtpThemeLabels } from '@mirumo/catppuccin-ui'
-import { defaultThemeLabels, type PageConfig, type PageLink } from '../config'
+import { defaultThemeLabels, type PageConfig } from '../config'
 import type { PageMeta } from './document'
 
 export type ResolvedPage = {
   lang: string
   documentTitle: string
-  back?: PageLink
   themeLabels: CtpThemeLabels
   meta: [name: string, value: string][]
 }
@@ -30,7 +29,6 @@ export function resolvePage(config: PageConfig, page: PageMeta): ResolvedPage {
   return {
     lang: page.lang ?? config.lang ?? 'zh-Hant',
     documentTitle: page.documentTitle ?? page.title,
-    back: config.back,
     themeLabels: { ...defaultThemeLabels, ...config.labels?.theme, ...page.labels?.theme },
     meta,
   }
