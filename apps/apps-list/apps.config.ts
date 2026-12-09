@@ -31,6 +31,14 @@ export default defineExplore({
       badges: ['alpha'],
     },
     {
+      name: 'Sync Board',
+      url: 'https://mirumo.net/sync-board/',
+      icon: 'scoreboard',
+      description: '可遠端操作的計時器與計分板',
+      tags: ['工具'],
+      badges: ['RC'],
+    },
+    {
       name: 'Screen Message',
       url: '../sm/',
       icon: 'message-2',
