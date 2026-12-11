@@ -11,6 +11,7 @@ export const targets: Target[] = [
   { name: '@mirumo/content', output: 'apps/content/dist', path: '' },
   { name: '@mirumo/apps-list', output: 'apps/apps-list/dist', path: 'apps' },
   { name: '@mirumo/projects-list', output: 'apps/projects-list/dist', path: 'projects' },
+  { name: '@mirumo/likes-list', output: 'apps/likes-list/dist', path: 'likes' },
   { name: '@mirumo/sm', output: 'apps/sm/dist', path: 'sm' },
   { name: '@mirumo/mkedit', output: 'apps/mkedit/dist', path: 'mkedit' },
   { name: '@mirumo/storybook', output: 'apps/storybook/storybook-static', path: 'storybook' },
