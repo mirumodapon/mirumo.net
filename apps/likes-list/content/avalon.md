@@ -26,17 +26,16 @@ tags: [Board Game]
 
 ### 角色
 
-| 陣營 | 角色     | 能力                                     |
-| ---- | -------- | ---------------------------------------- |
+| 陣營 | 角色     | 能力                                               |
+| ---- | -------- | -------------------------------------------------- |
 | 正義 | 梅林     | 知道邪惡方是誰（看不到莫德雷德），但不能被刺客認出 |
-| 正義 | 派西維爾 | 知道誰是梅林，但會被魔甘娜混淆           |
-| 正義 | 忠臣     | 沒有特殊資訊                             |
-| 邪惡 | 刺客     | 正義方勝利後可以刺殺梅林                 |
-| 邪惡 | 魔甘娜   | 在派西維爾眼中看起來像梅林               |
-| 邪惡 | 莫德雷德 | 梅林看不到他                             |
-| 邪惡 | 奧伯倫   | 邪惡方彼此看不到他，他也看不到同伴       |
-| 邪惡 | 爪牙     | 沒有特殊能力                             |
-
+| 正義 | 派西維爾 | 知道誰是梅林，但會被魔甘娜混淆                     |
+| 正義 | 忠臣     | 沒有特殊資訊                                       |
+| 邪惡 | 刺客     | 正義方勝利後可以刺殺梅林                           |
+| 邪惡 | 魔甘娜   | 在派西維爾眼中看起來像梅林                         |
+| 邪惡 | 莫德雷德 | 梅林看不到他                                       |
+| 邪惡 | 奧伯倫   | 邪惡方彼此看不到他，他也看不到同伴                 |
+| 邪惡 | 爪牙     | 沒有特殊能力                                       |
 
 ## English
 
@@ -59,13 +58,13 @@ The first side to win 3 quests wins. Even when Good completes 3 quests, the **As
 
 ### Characters
 
-| Side | Character        | Ability                                                     |
-| ---- | ---------------- | ----------------------------------------------------------- |
-| Good | Merlin           | Knows the Evil players (except Mordred), but must stay hidden |
-| Good | Percival         | Knows who Merlin is, but may be confused by Morgana         |
-| Good | Loyal Servant    | No special information                                      |
-| Evil | Assassin         | May assassinate Merlin after Good wins 3 quests            |
-| Evil | Morgana          | Appears as Merlin to Percival                               |
-| Evil | Mordred          | Hidden from Merlin                                          |
-| Evil | Oberon           | Unknown to the other Evil players, and does not know them   |
-| Evil | Minion of Mordred | No special ability                                         |
+| Side | Character         | Ability                                                       |
+| ---- | ----------------- | ------------------------------------------------------------- |
+| Good | Merlin            | Knows the Evil players (except Mordred), but must stay hidden |
+| Good | Percival          | Knows who Merlin is, but may be confused by Morgana           |
+| Good | Loyal Servant     | No special information                                        |
+| Evil | Assassin          | May assassinate Merlin after Good wins 3 quests               |
+| Evil | Morgana           | Appears as Merlin to Percival                                 |
+| Evil | Mordred           | Hidden from Merlin                                            |
+| Evil | Oberon            | Unknown to the other Evil players, and does not know them     |
+| Evil | Minion of Mordred | No special ability                                            |
